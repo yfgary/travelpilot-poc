@@ -32,13 +32,26 @@ export function WeatherPanel() {
     {alertsUnavailable && <p className="weather-note">暫時未能取得警告資料；請自行查閱官方公告。</p>}
     <p className="weather-state" aria-live="polite">{!result || result.state === 'loading' ? (selected ? '載入天氣資料…' : '') : result.state === 'unconfigured' ? '此地區尚未有可用天氣供應商設定。' : result.state === 'unavailable' ? (navigator.onLine ? '暫時未能取得天氣資料' : '離線，尚未有已儲存天氣資料') : result.stale ? (navigator.onLine ? '正在使用較早前快取資料' : '離線，顯示已儲存天氣資料') : result.source === 'cache' ? '顯示已儲存天氣資料' : '天氣資料已更新'}</p>
     {forecast && current && region && <>
-      <div className="weather-current"><div><p className="weather-condition"><span aria-hidden="true">{condition.icon}</span> {condition.label}</p><p className="weather-temperature">{display(current.temperatureC, '°C')}</p><p>體感 {display(current.apparentC, '°C')}</p></div><div className="weather-update"><p>觀測／模型時間：{time(forecast.current.observedAt)}</p><p>更新時間：{time(forecast.fetchedAt)}</p><p>時區：{forecast.timezone}</p></div></div>
-      <dl className="weather-metrics">{metricLabels.map(([key, label, unit]) => <div key={key}><dt>{label}</dt><dd>{display(current[key], unit)}</dd></div>)}</dl>
-      <ScoreSummary score={scoreSuitability(config, current, { regionId: region.regionId })} />
+      <div className="weather-live">
+        <div className="weather-current">
+          <div className="weather-observation">
+            <span className="weather-symbol" aria-hidden="true">{condition.icon}</span>
+            <div><p className="weather-temperature">{display(current.temperatureC, '°C')}</p>
+              <p className="weather-condition">{condition.label} · 體感 {display(current.apparentC, '°C')}</p></div>
+          </div>
+          <div className="weather-update">
+            <p>觀測／模型時間：{time(forecast.current.observedAt)}</p>
+            <p>更新時間：{time(forecast.fetchedAt)} · 時區：{forecast.timezone}</p>
+          </div>
+        </div>
+        <ScoreSummary score={scoreSuitability(config, current, { regionId: region.regionId })} />
+        <dl className="weather-metrics">{metricLabels.map(([key, label, unit]) =>
+          <div key={key}><dt>{label}</dt><dd>{display(current[key], unit)}</dd></div>)}</dl>
+      </div>
       <WeatherForecast forecast={forecast} config={config} regionId={region.regionId} startDate={snapshot.trip.startDate} endDate={snapshot.trip.endDate} />
       <p className="weather-attribution">天氣來源：<a href={forecast.attribution.url} target="_blank" rel="noopener noreferrer">{forecast.attribution.label}</a> · 座標樣本預測</p>
       {result?.state === 'ready' && !result.cacheSaved && <p className="weather-note">此裝置暫時未能儲存離線天氣資料。</p>}
-      {[...region.operationNotes, ...config.operationNotes].map((note) => <p className="weather-note" key={note}>{note}</p>)}
+      {[...new Set([...region.operationNotes, ...config.operationNotes])].map((note) => <p className="weather-note" key={note}>{note}</p>)}
     </>}
   </section>
 }

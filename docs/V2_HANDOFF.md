@@ -1,5 +1,11 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 01/01/2027 — V1-style weather and layout review
+
+PR #21 is merged. The starting POC main is `96f4fab` (poc.46). The user approved a new Draft PR on `ui/poc47-v1-weather-density` for GitHub testing only. See the latest Current State and Issue #23. Inspect the first CI result and report any failure before further work. Keep the PR in draft for review. No merge, deployment, production, backend or trip data changes are authorized in this pass.
+
+Check both desktop and small screens with all three font sizes. Compare forecast rows, region scores, navigation, gallery crops, stay details and checklist targets. Weather in the isolated review remains simulated. The historical #21 handoffs below describe the earlier branch.
+
 This file exists so the project does not depend on chat memory.
 
 ## Latest handoff — 16/10/2026, PR #21 Draft-first CI
