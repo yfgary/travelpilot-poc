@@ -3,8 +3,10 @@ import type { TimelineItem } from '../../data/itinerary'
 import { formatDuration, timelineTypes } from '../../data/itinerary'
 import { timelineTiming, timelineTimeLabel } from '../../data/tripTime'
 import { AccommodationCard, HardCutCard, NavigationCard, PlaceCard, TransportCard } from './EntityCards'
+import { MapsAction } from './ContentActions'
+import { NativeName } from './NativeName'
 
-export function Timeline({ items, snapshot, onDetail }: { items: TimelineItem[]; snapshot: TripSnapshot; onDetail: (id: string) => void }) {
+export function Timeline({ items, snapshot, onDetail, summaryStayId }: { summaryStayId?: string; items: TimelineItem[]; snapshot: TripSnapshot; onDetail: (id: string) => void }) {
   if (!items.length) return null
   return <section className="day-timeline" aria-label="當日時間軸"><h3>當日行程</h3><ol className="timeline-list">
     {items.map((item) => {
@@ -23,12 +25,16 @@ export function Timeline({ items, snapshot, onDetail }: { items: TimelineItem[];
           <div className="timeline-badges"><span>{meta.icon} {meta.label}</span>
             {item.durationMinutes !== undefined && <span>◷ {formatDuration(item.durationMinutes)}</span>}
             {(item.optional || item.bonus) && <span className="optional-badge">可選／Bonus</span>}</div>
-          <h4>{item.title}</h4>{item.description && <p>{item.description}</p>}
+          {stay && stay.id === summaryStayId ? <>
+            <h4 className="entity-inline-title"><span>{item.title}</span><MapsAction entity={stay} name={stay.name} /></h4>
+            <NativeName entity={stay} />
+          </> : <h4>{item.title}</h4>}
+          {item.description && <p>{item.description}</p>}
           {item.warning && <p className="content-warning">⚠ 注意：{item.warning}</p>}
           {cut && <HardCutCard cut={cut} snapshot={snapshot} />}
           {place && <PlaceCard place={place} onDetail={onDetail} />}
           {transport && <TransportCard transport={transport} snapshot={snapshot} />}
-          {stay && <AccommodationCard stay={stay} compact />}
+          {stay && stay.id !== summaryStayId && <AccommodationCard stay={stay} compact />}
           {target && <NavigationCard target={target} />}
         </div>
       </li>

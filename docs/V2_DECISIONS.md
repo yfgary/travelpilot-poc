@@ -1,5 +1,11 @@
 # TravelPilot V2 — Decision Log
 
+## 01/01/2027 — V1 weather hierarchy for the shared V2 forecast
+
+The user prefers V1's weather design. Show conditions and high/low temperatures before suitability, experience, access and individual activity ratings. Align apparent temperatures and all ten daily measures across five columns. Keep days four and five visibly provisional. Use the forecast's own weather location ID for its label and the existing region weights for scoring. Keep full calendar dates, simulation labels, source and warning precedence. Narrow screens scroll within the forecast.
+
+A single day summary owns the complete stay details when its ID matches a timeline stop. Preserve the stop, directions, native name and warnings. Other stays still render independently. Size photo rows from available space so a portrait cannot force a large gap in the second column. Retain the real photo count and the existing shared scroll and checklist logic.
+
 ## 2026-10-17 — Preview-only acknowledged intent and reload recovery
 
 [Review6220020397](https://github.com/yfgary/travelpilot-poc/pull/21#issuecomment-6220020397) approves a bounded mitigation for the known acknowledgement gap, while historical CI loss stays ROOT INCONCLUSIVE. A Preview-only Provider/local manager replaces the shared cloud-sync Provider at build time; normal `src/` and its bundle/storage behavior stay byte-identical. The local adapter deliberately excludes cloud/auth/owner operations rather than copying the shared sync engine. Both isolated and packaged Review paths use identical output.

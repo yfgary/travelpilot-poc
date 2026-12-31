@@ -17,7 +17,7 @@ export function DayAccordion({ day, snapshot, open, onToggle, onDetail }: {
     <summary><div className="day-summary"><span className="day-number">DAY {day.dayNumber}</span>
       <time dateTime={day.date}>{formatTripDate(day.date)}</time><h2>{day.title}</h2><p>{day.routeSummary}</p></div><span className="day-toggle-icon" aria-hidden="true" /></summary>
     <div className="day-content"><DaySuitability dayId={day.id} date={day.date} /><DayHighlights day={day} snapshot={snapshot} /><DayGallery imageIds={day.imageIds} images={snapshot.images} />
-      <Timeline items={day.timeline} snapshot={snapshot} onDetail={onDetail} />
+      <Timeline summaryStayId={stay?.id} items={day.timeline} snapshot={snapshot} onDetail={onDetail} />
       {stay && <div className="day-accommodation"><AccommodationCard stay={stay} /></div>}
       {([{ key: 'optionalContent', label: '可選／Bonus' }, { key: 'backupContent', label: '備用行程' }] as const).map(({ key, label }) =>
         day[key].length > 0 && <details className={`extra-content ${key}`} key={key}><summary>{label}</summary><div>

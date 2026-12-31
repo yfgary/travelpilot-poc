@@ -23,14 +23,22 @@ export function PlaceCard({ place, onDetail }: { place: Place; onDetail: (id: st
     </div>
   </section>
 }
+// Translate known leading booking terms only. Preserve proper names and unrecognised descriptions.
+function lodgingText(value?: string) {
+  return value?.replace(/^King Bed\b/i, '特大雙人床')
+    .replace(/^Moderate Twin\b/i, '中型雙床房')
+    .replace(/^Renewal\s+/i, '翻新')
+    .replace(/^Pay later\b/i, '稍後付款')
+}
+
 export function AccommodationCard({ stay, compact = false, heading = '今日住宿' }: { stay: Accommodation; compact?: boolean; heading?: string }) {
   return <section className="entity-card accommodation-card" data-testid="accommodation-card" data-entity-id={stay.id}>
     <p className="entity-kicker">⌂ {compact ? '住宿' : heading}</p><h4 className="entity-inline-title"><span>{stay.name}</span><MapsAction entity={stay} name={stay.name} /></h4><NativeName entity={stay} />
     <div className={compact ? '' : 'accommodation-grid'}>
-      <Facts entries={[{ label: '類型', value: accommodationTypeLabel(stay.type) }, { label: '房型', value: stay.room }, { label: '餐飲', value: stay.mealPlan },
+      <Facts entries={[{ label: '類型', value: accommodationTypeLabel(stay.type) }, { label: '房型', value: lodgingText(stay.room) }, { label: '餐飲', value: stay.mealPlan },
         { label: '預訂狀態', value: stay.bookingState }, { label: '入住時間', value: stay.checkIn }, { label: '退房時間', value: stay.checkOut },
         { label: '住宿日期', value: compact ? undefined : `${formatTripDate(stay.stayStartDate)} – ${formatTripDate(stay.stayEndDate)}` }]} />
-      {!compact && <><Facts entries={[{ label: '付款狀態', value: stay.paymentState }, { label: '總價', value: formatMoney(stay.total) },
+      {!compact && <><Facts entries={[{ label: '付款狀態', value: lodgingText(stay.paymentState) }, { label: '總價', value: formatMoney(stay.total) },
         { label: '已付', value: formatMoney(stay.paid) }, { label: '到店支付', value: formatMoney(stay.arrivalPayment) }]} />
         <Facts entries={[{ label: '地址', value: stay.address }, { label: '電話', value: stay.phone },
           { label: '取消條款', value: stay.cancellation }, { label: '停車', value: stay.parking }]} /></>}

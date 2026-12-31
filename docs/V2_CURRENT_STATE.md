@@ -1,6 +1,16 @@
 # TravelPilot V2 — Current State
 
-Last updated: 17/10/2026 (Hong Kong)
+Last updated 01/01/2027 (Hong Kong)
+
+## 01/01/2027 — poc.47 shared weather and itinerary layout, Draft only
+
+The previous #21 work landed on POC main at `96f4fabb0db18bc4e561d1dea2c19b2798f72240` (poc.46). The user requested V1-style weather and authorized a new Draft pull request for CI. Branch `ui/poc47-v1-weather-density` changes the application version only. No deployment or UAT sign-off.
+
+- Five-day cards show a weather symbol, temperatures, regional suitability and activity scores followed by aligned readings. The desktop layout fits five days across. Smaller screens retain touch and keyboard scrolling. Weather providers, scoring, notices and the fixed preview data remain separate from presentation.
+- Move the scroll gutter to the viewport edge, compact the sticky controls, date selector, itinerary and checklists, and retain map links as labelled pins. Suppress duplicate stay facts only on matching IDs. Translate selected booking terms at display time. Size gallery tracks independently of portrait dimensions.
+- Chromium, same isolated itinerary and medium font. At 1440 px the weather section measured 1545 → 1125 px, the D3 photo gap 303 → 6 px and D1 accommodation 413 → 294 px. At 390 px weather measured 1976 → 1425 px. Seven widths from 320 to 1920 px at three font sizes showed no main overflow or metric row drift.
+- Local QA covers both app builds, Pages verification, source fingerprints, both demos and the isolated Japan review. One early 390 px gallery test saw zero figures during a concurrent rebuild. Both viewport checks passed against the completed build without changing assertions. Local Chromium 143 differs from CI. Independent full regression and manual review remain pending.
+- The source pins explicitly track shared presentation changes. No trip JSON, media, auth, stores, SQL, services or workflows changed. Keep Issue #22 open. Remaining work includes itinerary content and Bonus decisions, native names, journey prices and rest stops, missing photos including daytime castle imagery, place detail and camera evidence. Preserve published jp2027.1, production, live Supabase and the Step 15D boundary.
 
 ## 17/10/2026 — Preview-only durable-intent safeguard (Draft; CI pending)
 

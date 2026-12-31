@@ -14,3 +14,12 @@
 .checklist-group > ul { margin: 0.4rem 0 0; }
 .checklist-group li { margin: 0; }
 .checklist-group .itinerary-notes { margin: 0.2rem 0 0.45rem; }
+.checklist-definition .checklist-groups { align-items: start; gap: .38rem; }
+.checklist-definition .checklist-group { padding: .4rem .5rem; }
+.checklist-definition .checklist-group > ul { margin: .15rem 0 0; padding: 0; }
+.checklist-group > h4, .checklist-definition > h3 { margin-block: .15rem; }
+.checklist-group .checklist-item { padding: .18rem .25rem; align-items: center; gap: .45rem; line-height: 1.4; }
+.checklist-group .checklist-item input { margin: 0; }
+@media (min-width: 900px) {
+  .checklist-groups > .checklist-group:only-child > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 .5rem; }
+}
