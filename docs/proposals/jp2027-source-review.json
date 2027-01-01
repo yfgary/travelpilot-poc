@@ -62,7 +62,7 @@
       ],
       "facts": [
         "光影活動以松本城天守與石垣為投影背景，不等於晚間開放天守內部參觀。官方公佈本季為2026年12月12日至2027年2月14日，每晚18:00–22:00，免費觀賞；節目分季節更換，現場觀賞不必把所有場次看完。",
-        "保留D1原定20:20–21:00可選時段，並以交通、入住及體力為先；這不是必須趕到的入場預約。遇天氣或主辦安排變動，應以當日公告為準；繩手通另列未定時備案，不替代這個項目。"
+        "D1 預留 20:20–21:00 睇光雕投影，實際到場時間視乎列車同酒店入住進度。呢段時間並非預約時段，延誤或疲倦可跳過。活動如有變動，以主辦單位當日公告為準。"
       ],
       "notReverified": [
         "existing history/localImportance/whatToSee/takeaway",
@@ -1199,8 +1199,8 @@
     "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
     "originalSource": "https://www.flickr.com/photos/tsurutayosuke/49447661767/",
     "approvedThumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%E6%9D%BE%E6%9C%AC%E5%9F%8E_-_Matsumoto_Castle_-_Flickr_-_tsuruta_yosuke.jpg/960px-%E6%9D%BE%E6%9C%AC%E5%9F%8E_-_Matsumoto_Castle_-_Flickr_-_tsuruta_yosuke.jpg",
-    "status": "BLOCKED: exact GPT-6 approved thumbnail download returned HTTP 403 on 11/10/2026 (Asia/Hong_Kong); no JPEG bytes acquired, no image record or mapping added",
-    "verification": "Source/licence/content decision supplied by GPT-6 in Issue #22; Codex attempted approved binary retrieval only, no independent source research",
+    "status": "INSTALLED_IN_UNPUBLISHED_DRAFT",
+    "verification": "Exact previously approved Wikimedia thumbnail, HTTP 200. Visually verified daytime keep, moat and mountains. Thumbnail stored without further editing.",
     "attribution": "tsuruta yosuke / Wikimedia Commons / CC BY 2.0",
     "derivativeNotice": "Approved thumbnail is resized; record any further crop/resize if bytes later become available",
     "proposedUse": "Only D2 imageIds[0] and castle Place imageIds[0]; preserve D1/projection night image and every protected asset",
@@ -1221,7 +1221,15 @@
       "downloadResult": "Container original selected Wikimedia JPEG inaccessible due to network DNS/proxy restriction, no bytes/mime/visual approval",
       "status": "BLOCKED",
       "notChangedInDraft": true
-    }
+    },
+    "previousStatus": "BLOCKED: exact GPT-6 approved thumbnail download returned HTTP 403 on 11/10/2026 (Asia/Hong_Kong); no JPEG bytes acquired, no image record or mapping added",
+    "sha256": "7a2da3a545449de9c6afd1038f95effda45c821b43e1a81a1af7bea13f12bac1",
+    "asset": "assets/trips/shirakawago-shinhotaka-2027/matsumoto-castle-day.jpg",
+    "dimensions": [
+      960,
+      640
+    ],
+    "checkedOn": "2027-01-01"
   },
   "liveCams": {
     "existingRecords": [
@@ -2251,5 +2259,186 @@
       "status": "PARTIAL"
     },
     "independentCodexResearch": false
+  },
+  "navigationReview20270101": {
+    "checkedOn": "2027-01-01",
+    "priorCandidateSha256": "fe4f2dd90a2f3cb8c182ea93e7c231b2e30718af362cb2f6e590534ce560c458",
+    "names": {
+      "jp27-nav-times-matsumoto": "タイムズカー松本駅前店",
+      "jp27-nav-monkey-parking": "上林温泉 野猿公苑専用駐車場",
+      "jp27-nav-shinhotaka-parking": "新穂高温泉駐車場",
+      "jp27-nav-takayama-nakabashi": "中橋駐車場",
+      "jp27-nav-hida-cave-parking": "飛騨大鍾乳洞・大橋コレクション館 共用駐車場"
+    },
+    "sources": [
+      {
+        "id": "jp27-source-nav-times-matsumoto",
+        "title": "タイムズカー松本駅前店｜交通及位置",
+        "url": "https://rental.timescar.jp/nagano/shop/2003/",
+        "type": "official",
+        "entity": {
+          "type": "navigationTarget",
+          "id": "jp27-nav-times-matsumoto"
+        }
+      },
+      {
+        "id": "jp27-source-nav-monkey-parking",
+        "title": "上林温泉 野猿公苑専用駐車場｜交通及位置",
+        "url": "https://jigokudani-yaenkoen.co.jp/information/information-3165/",
+        "type": "official",
+        "entity": {
+          "type": "navigationTarget",
+          "id": "jp27-nav-monkey-parking"
+        }
+      },
+      {
+        "id": "jp27-source-nav-shinhotaka-parking",
+        "title": "新穂高温泉駐車場｜交通及位置",
+        "url": "https://shinhotaka-ropeway.jp/access/",
+        "type": "official",
+        "entity": {
+          "type": "navigationTarget",
+          "id": "jp27-nav-shinhotaka-parking"
+        }
+      },
+      {
+        "id": "jp27-source-nav-takayama-nakabashi",
+        "title": "中橋駐車場｜交通及位置",
+        "url": "https://jinya.gifu.jp/guide/access/",
+        "type": "official",
+        "entity": {
+          "type": "navigationTarget",
+          "id": "jp27-nav-takayama-nakabashi"
+        }
+      },
+      {
+        "id": "jp27-source-nav-hida-cave-parking",
+        "title": "飛騨大鍾乳洞・大橋コレクション館 共用駐車場｜交通及位置",
+        "url": "https://www.syonyudo.com/",
+        "type": "official",
+        "entity": {
+          "type": "navigationTarget",
+          "id": "jp27-nav-hida-cave-parking"
+        }
+      },
+      {
+        "id": "jp27-source-jan-d2-outlet",
+        "title": "NEXCO東日本｜姨捨SA（下り） 施設・サービス",
+        "url": "https://www.driveplaza.com/sapa/1820/1820041/2/shisetsu_service.html",
+        "type": "official",
+        "entity": {
+          "type": "timeline",
+          "id": "jp27-tl-d2-drive-outlet"
+        }
+      },
+      {
+        "id": "jp27-source-jan-d2-chikuma",
+        "title": "NEXCO東日本｜東部湯の丸SA（下り） 施設・サービス",
+        "url": "https://www.driveplaza.com/sapa/1810/1810056/2/shisetsu_service.html",
+        "type": "official",
+        "entity": {
+          "type": "timeline",
+          "id": "jp27-tl-d2-drive-chikuma"
+        }
+      }
+    ],
+    "notes": "洞窟停車場用兩個設施的日文名加上共用駐車場說明，方便問路。沒有假設獨立停車場的註冊名稱、當日開放或空位。",
+    "edits": [
+      {
+        "id": "jp27-tl-d1-projection",
+        "field": "title",
+        "before": "松本城冬季光影投影（Projection Mapping）",
+        "after": "松本城冬季光雕投影"
+      },
+      {
+        "id": "jp27-place-matsumoto-projection",
+        "field": "name",
+        "before": "松本城冬季光影投影（Projection Mapping 2026–2027）",
+        "after": "松本城冬季光雕投影（2026–2027）"
+      },
+      {
+        "id": "jp27-tl-d2-drive-outlet",
+        "field": "description",
+        "before": "冬季預鬆；道路慢行。",
+        "after": "冬季預鬆；道路慢行。\n可選休息站｜若導航沿 E19 長野自動車道往更埴，過麻績 IC 後、到更埴 IC 前可在姨捨 SA（下り）停車，去洗手間、伸展雙腳。若取道其他路線，毋須繞道。休息時間另計，抵達較遲就縮短購物時間。"
+      },
+      {
+        "id": "jp27-tl-d2-drive-chikuma",
+        "field": "description",
+        "before": "15:30前離開，冬季路況優先。",
+        "after": "15:30前離開，冬季路況優先。\n可選休息站｜若導航沿 E18 上信越自動車道往上田、上越方向，小諸 IC 與上田菅平 IC 之間有東部湯の丸 SA（下り），可停車及使用洗手間。若走一般道路就略過。原定 17:10 到達，休息或雪路延誤會推遲到埗時間，預計遲到先聯絡旅館。"
+      },
+      {
+        "id": "jp27-day-1",
+        "field": "optionalContent",
+        "before": [
+          {
+            "type": "place",
+            "id": "jp27-place-matsumoto-projection"
+          }
+        ],
+        "after": [
+          {
+            "type": "place",
+            "id": "jp27-place-nawate"
+          }
+        ]
+      },
+      {
+        "id": "jp27-day-1",
+        "field": "backupContent",
+        "before": [
+          {
+            "type": "place",
+            "id": "jp27-place-nawate"
+          }
+        ],
+        "after": []
+      },
+      {
+        "id": "jp27-day-1",
+        "field": "highlights",
+        "before": [
+          "06:45 HKT預留抵達香港機場T2及排隊Buffer；HK Express正常07:00開始於T2 U行辦理報到／寄艙，寄艙通常09:00截止、閘口09:30關閉，06:45唔代表櫃位已開。出發前按實際航班重新核對。",
+          "17:40–19:46 JR 特急しなの；16:35–17:35 預留名鐵轉 JR 及行李轉乘緩衝。",
+          "19:50–20:10 先辦酒店入住；松本城光影投影為原定可選 Bonus，繩手通另作無固定時間後備。"
+        ],
+        "after": [
+          "06:45 HKT預留抵達香港機場T2及排隊Buffer；HK Express正常07:00開始於T2 U行辦理報到／寄艙，寄艙通常09:00截止、閘口09:30關閉，06:45唔代表櫃位已開。出發前按實際航班重新核對。",
+          "17:40–19:46 JR 特急しなの；16:35–17:35 預留名鐵轉 JR 及行李轉乘緩衝。",
+          "19:50–20:10 先辦酒店入住。20:20–21:00 可選松本城冬季光雕投影。松本・繩手通另列 Bonus，唔設固定時間，太夜或攰就跳過。"
+        ]
+      },
+      {
+        "id": "jp27-place-nawate",
+        "field": "summary",
+        "before": "松本城周邊女鳥羽川旁的青蛙主題行人街。僅作D1獨立後備；如JR延誤、太夜、天氣不佳或疲倦就取消，不影響原定光影投影及酒店入住。",
+        "after": "D1 可選散步點。繩手通沿女鳥羽川伸展，街上有青蛙造型同特色小店。夜晚未必有店舖營業。"
+      },
+      {
+        "id": "jp27-place-nawate",
+        "field": "whyVisit",
+        "before": "僅在完成酒店入住、原有可選光影活動安排後，仍有充裕時間與體力時才考慮；不是必去行程，也不是投影活動的替代。",
+        "after": "辦好入住後，如果仲有時間同體力，可以沿河行一小段，留意街口嘅青蛙造型。唔使為咗行完整條街而趕時間。"
+      },
+      {
+        "id": "jp27-place-nawate",
+        "field": "takeaway",
+        "before": "D1 只作低壓力後備步行景點，切勿壓縮休息、入住及翌日行程。",
+        "after": "繩手通冇指定到訪時間。遇上列車延誤、天氣欠佳或者太攰，直接返酒店休息。"
+      },
+      {
+        "id": "jp27-place-matsumoto-projection",
+        "field": "summary",
+        "before": "旅程期間舉行的免費冬季夜間光影活動，將天守與石垣變成短時間、低體力的D1 Bonus。",
+        "after": "冬季夜間活動以天守及石垣作投影背景。D1 預留 20:20–21:00 自由觀賞，毋須入天守。"
+      },
+      {
+        "id": "jp27-place-matsumoto-projection",
+        "field": "longDescription",
+        "before": "光影活動以松本城天守與石垣為投影背景，不等於晚間開放天守內部參觀。官方公佈本季為2026年12月12日至2027年2月14日，每晚18:00–22:00，免費觀賞；節目分季節更換，現場觀賞不必把所有場次看完。\n\n保留D1原定20:20–21:00可選時段，並以交通、入住及體力為先；這不是必須趕到的入場預約。遇天氣或主辦安排變動，應以當日公告為準；繩手通另列未定時備案，不替代這個項目。",
+        "after": "光影活動以松本城天守與石垣為投影背景，不等於晚間開放天守內部參觀。官方公佈本季為2026年12月12日至2027年2月14日，每晚18:00–22:00，免費觀賞；節目分季節更換，現場觀賞不必把所有場次看完。\n\nD1 預留 20:20–21:00 睇光雕投影，實際到場時間視乎列車同酒店入住進度。呢段時間並非預約時段，延誤或疲倦可跳過。活動如有變動，以主辦單位當日公告為準。"
+      }
+    ]
   }
 }

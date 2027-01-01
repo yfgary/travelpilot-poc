@@ -2,6 +2,24 @@
 
 Last updated 01/01/2027 (Hong Kong)
 
+## 01/01/2027 — poc.49 daytime castle photograph
+
+The user authorized one further change followed by merging PR #25 to the POC after validation. Draft 13 adds the approved 960 × 640 JPEG for D2 and the castle Place. D1 and the projection Place retain their night photograph. Both builds carry the image locally. The isolated review alone references the new candidate. No published trip, production, service, booking or timing changes.
+
+Source and attribution are in the proposal ledger. The two asset inventories retain every existing fingerprint and add the new JPEG. Reversing the two references and one new image record recovers the exact draft 12 digest before testing earlier packets. Draft 12 passed 3,650 checks on GitHub at 91d0c18. Check the latest PR and Pages runs for draft 13 status.
+
+## 01/01/2027 — poc.47 deployed, poc.48 unpublished Japan review
+
+[PR #24](https://github.com/yfgary/travelpilot-poc/pull/24) merged as `a258c50` and [Pages deployment](https://github.com/yfgary/travelpilot-poc/actions/runs/53011869083) passed. The normal account route and isolated review both showed poc.47. The normal route requires sign-in or a cached trip.
+
+Draft 12 adds Japanese navigation labels for the five remaining targets and seven source records. D1 uses Chinese event titles. D2 lists two optional service areas conditional on the direction and road. The source ledger records the exact changes so tests reconstruct draft 11 before validating older revisions. The published Schema 5 trip, bookings, costs, map URLs, times, media and live backend are untouched.
+
+Local validation passed TypeScript, both builds, Pages verification and 9 data checks. The first 16 focused checks had one initial loading timeout at 390 px. After adding the existing exact-trip readiness check before the unchanged version assertion, 8/8 native-name checks passed at 390 and 1440 px. No full CI or release for draft 12 yet. The user approved moving Nawate to the untimed D1 Bonus and retaining the optional 20:20–21:00 projection in the timeline. Draft PR and CI only.
+
+After the D1 update, the first 26 focused cases had four failures. Reverting the airport packet changed a shared highlights array, producing the same wrong checksum in later camera and road checks. Clone restored values and verify repeated restoration in a dedicated regression test. The original draft 11 checksum remains pinned.
+
+The two flight prices have no confirmed totals. Do not infer a price from the other transport entries. No new day photographs or camera streams in this change. Do not promote the draft to Supabase or begin Step 15D.
+
 ## 01/01/2027 — poc.47 shared weather and itinerary layout, Draft only
 
 The previous #21 work landed on POC main at `96f4fabb0db18bc4e561d1dea2c19b2798f72240` (poc.46). The user requested V1-style weather and authorized a new Draft pull request for CI. Branch `ui/poc47-v1-weather-density` changes the application version only. No deployment or UAT sign-off.

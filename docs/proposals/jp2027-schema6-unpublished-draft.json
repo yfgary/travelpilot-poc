@@ -126,7 +126,7 @@
       "highlights": [
         "06:45 HKT預留抵達香港機場T2及排隊Buffer；HK Express正常07:00開始於T2 U行辦理報到／寄艙，寄艙通常09:00截止、閘口09:30關閉，06:45唔代表櫃位已開。出發前按實際航班重新核對。",
         "17:40–19:46 JR 特急しなの；16:35–17:35 預留名鐵轉 JR 及行李轉乘緩衝。",
-        "19:50–20:10 先辦酒店入住；松本城光影投影為原定可選 Bonus，繩手通另作無固定時間後備。"
+        "19:50–20:10 先辦酒店入住。20:20–21:00 可選松本城冬季光雕投影。松本・繩手通另列 Bonus，唔設固定時間，太夜或攰就跳過。"
       ],
       "imageIds": [
         "jp27-image-centrair",
@@ -238,7 +238,7 @@
         {
           "id": "jp27-tl-d1-projection",
           "type": "activity",
-          "title": "松本城冬季光影投影（Projection Mapping）",
+          "title": "松本城冬季光雕投影",
           "optional": true,
           "startTime": "20:20",
           "endTime": "21:00",
@@ -251,15 +251,10 @@
       "optionalContent": [
         {
           "type": "place",
-          "id": "jp27-place-matsumoto-projection"
-        }
-      ],
-      "backupContent": [
-        {
-          "type": "place",
           "id": "jp27-place-nawate"
         }
-      ]
+      ],
+      "backupContent": []
     },
     {
       "id": "jp27-day-2",
@@ -274,7 +269,7 @@
         "17:30前抵達溫泉旅館"
       ],
       "imageIds": [
-        "jp27-image-matsumoto",
+        "jp27-image-matsumoto-day",
         "jp27-image-outlet"
       ],
       "accommodationId": "jp27-stay-chikumakan",
@@ -337,7 +332,7 @@
           "optional": false,
           "startTime": "11:25",
           "endTime": "13:15",
-          "description": "冬季預鬆；道路慢行。",
+          "description": "冬季預鬆；道路慢行。\n可選休息站｜若導航沿 E19 長野自動車道往更埴，過麻績 IC 後、到更埴 IC 前可在姨捨 SA（下り）停車，去洗手間、伸展雙腳。若取道其他路線，毋須繞道。休息時間另計，抵達較遲就縮短購物時間。",
           "durationMinutes": 110,
           "transportId": "jp27-transport-rental-car"
         },
@@ -360,7 +355,7 @@
           "optional": false,
           "startTime": "15:30",
           "endTime": "17:10",
-          "description": "15:30前離開，冬季路況優先。",
+          "description": "15:30前離開，冬季路況優先。\n可選休息站｜若導航沿 E18 上信越自動車道往上田、上越方向，小諸 IC 與上田菅平 IC 之間有東部湯の丸 SA（下り），可停車及使用洗手間。若走一般道路就略過。原定 17:10 到達，休息或雪路延誤會推遲到埗時間，預計遲到先聯絡旅館。",
           "durationMinutes": 100,
           "transportId": "jp27-transport-rental-car",
           "hardCutId": "jp27-cut-d2-chikumakan"
@@ -1421,7 +1416,7 @@
       "type": "attraction",
       "summary": "現存木造國寶天守；黑色外觀、護城河與北阿爾卑斯背景係松本最具代表性的歷史景觀。",
       "imageIds": [
-        "jp27-image-matsumoto"
+        "jp27-image-matsumoto-day"
       ],
       "activityProfileIds": [
         "jp27-profile-historic-outdoor"
@@ -1457,10 +1452,10 @@
     },
     {
       "id": "jp27-place-matsumoto-projection",
-      "name": "松本城冬季光影投影（Projection Mapping 2026–2027）",
+      "name": "松本城冬季光雕投影（2026–2027）",
       "regionId": "jp27-region-matsumoto",
       "type": "attraction",
-      "summary": "旅程期間舉行的免費冬季夜間光影活動，將天守與石垣變成短時間、低體力的D1 Bonus。",
+      "summary": "冬季夜間活動以天守及石垣作投影背景。D1 預留 20:20–21:00 自由觀賞，毋須入天守。",
       "imageIds": [
         "jp27-image-matsumoto"
       ],
@@ -1489,7 +1484,7 @@
       "mapURL": "https://www.google.com/maps/search/?api=1&query=Matsumoto%20Castle",
       "officialURL": "https://visitmatsumoto.com/en/event/detail_3003.html",
       "localName": "松本城プロジェクションマッピング2026-2027",
-      "longDescription": "光影活動以松本城天守與石垣為投影背景，不等於晚間開放天守內部參觀。官方公佈本季為2026年12月12日至2027年2月14日，每晚18:00–22:00，免費觀賞；節目分季節更換，現場觀賞不必把所有場次看完。\n\n保留D1原定20:20–21:00可選時段，並以交通、入住及體力為先；這不是必須趕到的入場預約。遇天氣或主辦安排變動，應以當日公告為準；繩手通另列未定時備案，不替代這個項目。"
+      "longDescription": "光影活動以松本城天守與石垣為投影背景，不等於晚間開放天守內部參觀。官方公佈本季為2026年12月12日至2027年2月14日，每晚18:00–22:00，免費觀賞；節目分季節更換，現場觀賞不必把所有場次看完。\n\nD1 預留 20:20–21:00 睇光雕投影，實際到場時間視乎列車同酒店入住進度。呢段時間並非預約時段，延誤或疲倦可跳過。活動如有變動，以主辦單位當日公告為準。"
     },
     {
       "id": "jp27-place-karuizawa-outlet",
@@ -2496,14 +2491,14 @@
       "localName": "縄手通り",
       "regionId": "jp27-region-matsumoto",
       "type": "attraction",
-      "summary": "松本城周邊女鳥羽川旁的青蛙主題行人街。僅作D1獨立後備；如JR延誤、太夜、天氣不佳或疲倦就取消，不影響原定光影投影及酒店入住。",
+      "summary": "D1 可選散步點。繩手通沿女鳥羽川伸展，街上有青蛙造型同特色小店。夜晚未必有店舖營業。",
       "longDescription": "松本市官方觀光網站介紹，繩手通在松本城南側護城河與女鳥羽川之間，有青蛙造型和多種特色小店，並全年設為行人專用區。個別商店夜間開門時間不同；如果抵達時間太晚，只考慮路面散步，不假定商店營業。",
-      "whyVisit": "僅在完成酒店入住、原有可選光影活動安排後，仍有充裕時間與體力時才考慮；不是必去行程，也不是投影活動的替代。",
+      "whyVisit": "辦好入住後，如果仲有時間同體力，可以沿河行一小段，留意街口嘅青蛙造型。唔使為咗行完整條街而趕時間。",
       "whatToSee": [
         "青蛙主題街道入口",
         "女鳥羽川與街道景觀"
       ],
-      "takeaway": "D1 只作低壓力後備步行景點，切勿壓縮休息、入住及翌日行程。",
+      "takeaway": "繩手通冇指定到訪時間。遇上列車延誤、天氣欠佳或者太攰，直接返酒店休息。",
       "imageIds": [],
       "activityProfileIds": [
         "jp27-profile-historic-outdoor"
@@ -2934,7 +2929,8 @@
       "mapQuery": "Times Car Rental Matsumoto Station",
       "mapURL": "https://www.google.com/maps/search/?api=1&query=Times%20Car%20Rental%20Matsumoto%20Station",
       "description": "D2取車、D9還車同一店。",
-      "warning": "取車確認4WD＋雪軚、雪刷、油量、ETC／導航；還車前入滿油並保留單據。"
+      "warning": "取車確認4WD＋雪軚、雪刷、油量、ETC／導航；還車前入滿油並保留單據。",
+      "localName": "タイムズカー松本駅前店"
     },
     {
       "id": "jp27-nav-monkey-parking",
@@ -2944,7 +2940,8 @@
       "mapQuery": "Snow Monkey Park parking Kanbayashi",
       "mapURL": "https://www.google.com/maps/search/?api=1&query=Snow%20Monkey%20Park%20parking%20Kanbayashi",
       "description": "泊車後步行約30–35分鐘冬季林道入公苑。",
-      "warning": "1月不要跟舊路由澀溫泉駛入冬季封閉林道；按公苑官方Access及現場指示。"
+      "warning": "1月不要跟舊路由澀溫泉駛入冬季封閉林道；按公苑官方Access及現場指示。",
+      "localName": "上林温泉 野猿公苑専用駐車場"
     },
     {
       "id": "jp27-nav-iwatake-base",
@@ -2974,7 +2971,8 @@
       "placeId": "jp27-place-shinhotaka",
       "mapQuery": "Shinhotaka Ropeway Parking",
       "mapURL": "https://www.google.com/maps/search/?api=1&query=Shinhotaka%20Ropeway%20Parking",
-      "description": "冬季以官方當日開放停車安排為準，步行往第一纜車站。"
+      "description": "冬季以官方當日開放停車安排為準，步行往第一纜車站。",
+      "localName": "新穂高温泉駐車場"
     },
     {
       "id": "jp27-nav-takayama-nakabashi",
@@ -2983,7 +2981,8 @@
       "placeId": "jp27-place-takayama-jinya",
       "mapQuery": "中橋駐車場 高山",
       "mapURL": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%A9%8B%E9%A7%90%E8%BB%8A%E5%A0%B4%20%E9%AB%98%E5%B1%B1",
-      "description": "泊車後步行到高山陣屋、中橋及三町古街。"
+      "description": "泊車後步行到高山陣屋、中橋及三町古街。",
+      "localName": "中橋駐車場"
     },
     {
       "id": "jp27-nav-hida-cave-parking",
@@ -2992,7 +2991,8 @@
       "placeId": "jp27-place-hida-cave",
       "mapQuery": "Hida Great Limestone Cave",
       "mapURL": "https://www.google.com/maps/search/?api=1&query=Hida%20Great%20Limestone%20Cave",
-      "description": "官方一般車停車場免費。"
+      "description": "官方一般車停車場免費。",
+      "localName": "飛騨大鍾乳洞・大橋コレクション館 共用駐車場"
     },
     {
       "id": "jp27-nav-aeon-matsumoto",
@@ -6244,6 +6244,14 @@
       "id": "jp27-image-matsumoto-station",
       "url": "assets/trips/shirakawago-shinhotaka-2027/matsumoto-station.jpg",
       "alt": "松本站"
+    },
+    {
+      "id": "jp27-image-matsumoto-day",
+      "url": "assets/trips/shirakawago-shinhotaka-2027/matsumoto-castle-day.jpg",
+      "alt": "日間松本城天守、護城河與遠山",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E6%9C%AC%E5%9F%8E_-_Matsumoto_Castle_-_Flickr_-_tsuruta_yosuke.jpg",
+      "attribution": "松本城 · tsuruta yosuke / Wikimedia Commons",
+      "licenseNote": "CC BY 2.0 · 960px 縮圖 · https://creativecommons.org/licenses/by/2.0/"
     }
   ],
   "sources": [
@@ -7671,6 +7679,76 @@
       "entity": {
         "type": "liveCam",
         "id": "jp27-cam-matsumoto-castle-official"
+      }
+    },
+    {
+      "id": "jp27-source-nav-times-matsumoto",
+      "title": "タイムズカー松本駅前店｜交通及位置",
+      "url": "https://rental.timescar.jp/nagano/shop/2003/",
+      "type": "official",
+      "entity": {
+        "type": "navigationTarget",
+        "id": "jp27-nav-times-matsumoto"
+      }
+    },
+    {
+      "id": "jp27-source-nav-monkey-parking",
+      "title": "上林温泉 野猿公苑専用駐車場｜交通及位置",
+      "url": "https://jigokudani-yaenkoen.co.jp/information/information-3165/",
+      "type": "official",
+      "entity": {
+        "type": "navigationTarget",
+        "id": "jp27-nav-monkey-parking"
+      }
+    },
+    {
+      "id": "jp27-source-nav-shinhotaka-parking",
+      "title": "新穂高温泉駐車場｜交通及位置",
+      "url": "https://shinhotaka-ropeway.jp/access/",
+      "type": "official",
+      "entity": {
+        "type": "navigationTarget",
+        "id": "jp27-nav-shinhotaka-parking"
+      }
+    },
+    {
+      "id": "jp27-source-nav-takayama-nakabashi",
+      "title": "中橋駐車場｜交通及位置",
+      "url": "https://jinya.gifu.jp/guide/access/",
+      "type": "official",
+      "entity": {
+        "type": "navigationTarget",
+        "id": "jp27-nav-takayama-nakabashi"
+      }
+    },
+    {
+      "id": "jp27-source-nav-hida-cave-parking",
+      "title": "飛騨大鍾乳洞・大橋コレクション館 共用駐車場｜交通及位置",
+      "url": "https://www.syonyudo.com/",
+      "type": "official",
+      "entity": {
+        "type": "navigationTarget",
+        "id": "jp27-nav-hida-cave-parking"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d2-outlet",
+      "title": "NEXCO東日本｜姨捨SA（下り） 施設・サービス",
+      "url": "https://www.driveplaza.com/sapa/1820/1820041/2/shisetsu_service.html",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d2-drive-outlet"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d2-chikuma",
+      "title": "NEXCO東日本｜東部湯の丸SA（下り） 施設・サービス",
+      "url": "https://www.driveplaza.com/sapa/1810/1810056/2/shisetsu_service.html",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d2-drive-chikuma"
       }
     }
   ],

@@ -7,9 +7,53 @@ export const nativePacket = JSON.parse(readFileSync('tests/fixtures/japan-native
   priorCandidateSha256: string; fields: { kind:'transport'|'navigationTarget'; id:string; localName:string }[];
   sources: TripSnapshot['sources']; sourceInsertBeforeLastCount: number;
 }
+export const navigationReview = JSON.parse(readFileSync('docs/proposals/jp2027-source-review.json','utf8')).navigationReview20270101 as {
+  edits: { id: string; field: string; before: unknown; after: unknown }[]
+  priorCandidateSha256: string; names: Record<string, string>; sources: TripSnapshot['sources']
+}
+
+export function restoreDaylightPhoto<T extends TripSnapshot>(snapshot:T):T {
+  const r = structuredClone(snapshot)
+  expect(r.images.pop()?.id).toBe('jp27-image-matsumoto-day')
+  for (const target of [r.days[1], r.places.find(place => place.id === 'jp27-place-matsumoto-castle')!]) {
+    expect(target.imageIds[0]).toBe('jp27-image-matsumoto-day')
+    target.imageIds[0] = 'jp27-image-matsumoto'
+  }
+  expect(createHash('sha256').update(JSON.stringify(r,null,2)+'\n').digest('hex')).toBe('ff459bffec70deda9b4ebdea39a35f51e6a2bd1e03b2bdc64abfac95b434cd86')
+  return r
+}
+
+export function restoreJanuaryReview<T extends TripSnapshot>(snapshot:T):T {
+  const r = restoreDaylightPhoto(snapshot)
+  expect(navigationReview.sources).toHaveLength(7)
+  expect(Object.keys(navigationReview.names)).toHaveLength(5)
+  expect(r.sources.slice(-7)).toEqual(navigationReview.sources)
+  r.sources.splice(-7)
+  for (const [id, label] of Object.entries(navigationReview.names)) {
+    const target = r.navigationTargets.find(item => item.id === id)! as {localName?:string}
+    expect(target.localName).toBe(label)
+    expect(navigationReview.sources).toContainEqual(expect.objectContaining({
+      entity: {type: 'navigationTarget', id}, type: 'official', url: expect.stringMatching(/^https:\/\//),
+    }))
+    delete target.localName
+  }
+  const entities = [...r.days, ...r.days.flatMap(day => day.timeline), ...r.places]
+  for (const {id, field, before, after} of navigationReview.edits) {
+    const item = entities.find(entry => entry.id === id)!
+    expect(Object.hasOwn(item, field)).toBe(true)
+    expect(Reflect.get(item, field)).toEqual(after)
+    // Older packets edit restored highlights in place. Keep ledger arrays independent.
+    Reflect.set(item, field, structuredClone(before))
+  }
+  // Reconstruct draft 11 before running the existing packet chain.
+  expect(navigationReview.priorCandidateSha256).toBe('fe4f2dd90a2f3cb8c182ea93e7c231b2e30718af362cb2f6e590534ce560c458')
+  expect(createHash('sha256').update(JSON.stringify(r,null,2)+'\n').digest('hex')).toBe(navigationReview.priorCandidateSha256)
+  return r
+}
+
 export function restoreNativeNamesPacket9<T extends TripSnapshot>(snapshot:T):T {
   expect(nativePacket.priorCandidateSha256).toBe('a7dbb7207bd2c5b29a8b87f6b03f7a39a3584eb21fc1b9ee63028b1ecbd9c67e')
-  const r=structuredClone(snapshot)
+  const r=restoreJanuaryReview(snapshot)
   for(const f of nativePacket.fields){
     const target=(f.kind==='transport'?r.transport:r.navigationTargets).find(e=>e.id===f.id)! as {localName?:string}
     expect(target.localName).toBe(f.localName)

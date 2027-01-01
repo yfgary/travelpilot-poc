@@ -1,5 +1,13 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 01/01/2027 — PR #25 release scope
+
+The user authorized the extra castle daylight change followed by a POC merge. Check the latest PR #25 head and Pages run. The Japan review route uses draft 13, while the normal account route still reads published trip data. Do not infer approval for Supabase, production or Step 15D.
+
+## 01/01/2027 — after PR #24
+
+POC main at `a258c50` is deployed. Work on `content/poc48-japan-review` applies only to the isolated Japan draft and its validation. Check the latest Current State and the draft manifest before continuing. The previous PR merge approval covered #24 only.
+
 ## 01/01/2027 — V1-style weather and layout review
 
 PR #21 is merged. The starting POC main is `96f4fab` (poc.46). The user approved a new Draft PR on `ui/poc47-v1-weather-density` for GitHub testing only. See the latest Current State and Issue #23. Inspect the first CI result and report any failure before further work. Keep the PR in draft for review. No merge, deployment, production, backend or trip data changes are authorized in this pass.

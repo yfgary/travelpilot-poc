@@ -1,4 +1,5 @@
 import { waitForInitialTrip } from './tripReadiness'
+import { restoreDaylightPhoto } from './japanNativeNamesPacketData'
 import { readFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { test as base, expect } from './fixtures'
@@ -37,7 +38,8 @@ test('unpublished Japan candidate validates strict Schema6 and preserves canonic
   }
   const dayOne = draft.days[0]
   expect(dayOne.timeline.find((x: { id: string }) => x.id === 'jp27-tl-d1-projection')).toMatchObject({ startTime: '20:20', endTime: '21:00', optional: true })
-  expect(dayOne.backupContent).toContainEqual({ type: 'place', id: 'jp27-place-nawate' })
+  expect(dayOne.optionalContent).toEqual([{ type: 'place', id: 'jp27-place-nawate' }])
+  expect(dayOne.backupContent).toEqual([])
   expect(dayOne.timeline.some((x: { placeId?: string }) => x.placeId === 'jp27-place-nawate')).toBe(false)
   for (const image of draft.images) if (image.url?.startsWith('assets/')) expect(existsSync(image.url), image.id).toBe(true)
   expect(manifest).toMatchObject({ published: false, isCurrent: false, authorizedForSupabaseWrite: false, parentDataVersion: 'jp2027.1' })
@@ -59,7 +61,7 @@ test('content evidence covers original 36 Places and qualifies prices/media with
     expect(draft.sources.some((s: { url: string; entity?: { id: string } }) => entry.urls.includes(s.url) && s.entity?.id === place.id)).toBe(true)
     expect(entry.notReverified).toContain('existing fee/opening/lastEntry/closing')
   }
-  expect(draft.images).toEqual(original.images)
+  expect(restoreDaylightPhoto(draft).images).toEqual(original.images)
   expect(restoreOperationsPacket(draft).liveCams).toEqual(original.liveCams)
   expect(draft.navigationTargets.map(({localName, ...target}:{localName?:string;[key:string]:unknown})=>target)).toEqual(original.navigationTargets)
   for (const key of ['regions', 'weather', 'hardCuts', 'checklists']) expect(draft[key]).toEqual(original[key])
@@ -77,7 +79,14 @@ test('content evidence covers original 36 Places and qualifies prices/media with
     expect(transport.price).toMatchObject({ amount: 1430, currency: 'JPY' })
     expect(transport.price.notes).toContain('不是已付款金額或2027年1月報價')
   }
-  expect(review.daytimePhoto.status).toContain('HTTP 403')
+  expect(review.daytimePhoto.previousStatus).toContain('HTTP 403')
+  expect(review.daytimePhoto.status).toBe('INSTALLED_IN_UNPUBLISHED_DRAFT')
+  const photo = draft.images.at(-1)
+  expect(photo.url).toBe(review.daytimePhoto.asset)
+  expect(photo.sourceURL).toBe(review.daytimePhoto.filePage)
+  expect(photo.licenseNote).toContain(review.daytimePhoto.licenseURL)
+  expect(photo.attribution).toContain(review.daytimePhoto.author)
+  expect(createHash('sha256').update(readFileSync(photo.url)).digest('hex')).toBe('7a2da3a545449de9c6afd1038f95effda45c821b43e1a81a1af7bea13f12bac1')
   expect(review.liveCams.additionalCandidate.playbackVerified).toBe(false)
   expect(createHash('sha256').update(readFileSync('docs/proposals/jp2027-schema6-unpublished-draft.json')).digest('hex')).toBe(manifest.draftSha256)
   expect(readFileSync('src/data/trips.ts', 'utf8')).not.toContain('proposals')
@@ -206,6 +215,26 @@ test('unpublished itinerary preserves D1 choice and D1/D9 exact datetime semanti
     }
   }
   const dayOne = page.locator('details[data-day-id="jp27-day-1"]')
-  await expect(dayOne).toContainText('繩手通')
+  await expect(dayOne.locator('.optionalContent .place-card')).toHaveCount(1)
+  await expect(dayOne.locator('.optionalContent')).toContainText('松本・繩手通')
+  await expect(dayOne.locator('.backupContent')).toHaveCount(0)
   await expect(dayOne).toContainText('20:20')
+})
+
+test('January itinerary has Chinese event titles and direction-specific optional D2 stops', async ({page}) => {
+  await seedAuth(page)
+  await mockJapan(page, { versions: [version()] })
+  await page.goto(`#/trip/${draft.trip.slug}/itinerary`)
+  await waitForInitialTrip(page, draft.trip.slug)
+  const first = page.locator('.itinerary-day').first()
+  await expect(first.locator('.day-timeline')).toContainText('松本城冬季光雕投影')
+  await expect(first).not.toContainText('Projection Mapping')
+  const second = page.locator('.itinerary-day').nth(1)
+  if (await second.getAttribute('open') === null) await second.locator('summary').first().press('Enter')
+  for (const [leg, stop] of [['松本 → 輕井澤', '姨捨 SA（下り）'], ['輕井澤 → 千曲', '東部湯の丸 SA（下り）']]) {
+    const row = second.locator('.timeline-event').filter({ hasText: leg })
+    await expect(row).toContainText('可選休息站')
+    await expect(row).toContainText(stop)
+  }
+  expect(await page.locator('main').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 })
