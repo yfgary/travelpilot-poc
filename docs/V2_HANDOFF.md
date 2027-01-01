@@ -1,5 +1,9 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 02/01/2027 — poc.60 place guides for item 23
+
+Review the six sections in each Place dialog, including the backup stops and Nawate. Confirm the seasonal details again before travel. The placeGuides60 evidence entry preserves the previous fields and added sources for exact draft 15 reconstruction. Check PR validation before merge. Item 23 awaits manual acceptance. No production or Supabase update.
+
 ## 02/01/2027 — poc.57–59 camera playback, fares and rest stops
 
 Check PR #30 and its exact deployment SHA. Recheck the two players and Gifu stills on the deployed review. Player loading and successful decoding alone cannot establish live status. Record actual playback separately. The corrected review data shows the optional timed projection and separate untimed Nawate Bonus. Both flight amounts exclude the unallocated pass. The content ledger records the route evidence and earlier draft checksum. Item 23 remains outstanding.

@@ -17,8 +17,35 @@ export const routeReview = JSON.parse(readFileSync('docs/proposals/jp2027-source
   segmentCharges: Record<string, { currency:string; amount:number; notes:string }>
 }
 
-export function restoreDraft14<T extends TripSnapshot>(snapshot:T):T {
+export const guideReview = JSON.parse(readFileSync('docs/proposals/jp2027-source-review.json','utf8')).placeGuides60 as {
+  priorCandidateSha256: string
+  previous: { id: string; fields: Record<string, unknown> }[]
+  sources: TripSnapshot['sources']
+}
+
+export function restoreDraft15<T extends TripSnapshot>(snapshot:T):T {
   const r = structuredClone(snapshot)
+  expect(r.sources.splice(-guideReview.sources.length)).toEqual(guideReview.sources)
+  expect(guideReview.previous.map(p => p.id)).toEqual(r.places.map(p => p.id))
+  r.places.forEach((place, index) => {
+    const { fields } = guideReview.previous[index]
+    for (const key of ['longDescription', 'whyVisit', 'history', 'localImportance', 'takeaway', 'whatToSee', 'sourceIds']) {
+      if (Object.hasOwn(fields, key)) Reflect.set(place, key, structuredClone(fields[key]))
+      else Reflect.deleteProperty(place, key)
+    }
+    if (place.id === 'jp27-place-matsumoto-projection') {
+      expect(place.closing).toBe('21:30')
+      expect(fields.closing).toBe('22:00')
+      place.closing = '22:00'
+    }
+  })
+  expect(guideReview.priorCandidateSha256).toBe('03afbd92edb0c754fffb7ab95c39e3b14b001bdfc19fc261a7cfb2d32a5abfb4')
+  expect(createHash('sha256').update(JSON.stringify(r,null,2)+'\n').digest('hex')).toBe(guideReview.priorCandidateSha256)
+  return r
+}
+
+export function restoreDraft14<T extends TripSnapshot>(snapshot:T):T {
+  const r = restoreDraft15(snapshot)
   const projection = r.days[0].timeline.find(item => item.id === 'jp27-tl-d1-projection')!
   expect(projection).toMatchObject({ optional: true, bonus: false })
   projection.bonus = true
