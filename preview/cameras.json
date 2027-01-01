@@ -1,0 +1,546 @@
+{
+  "tripId": "349442d2-7bf3-426b-9f57-163e2272e909",
+  "sources": [
+    {
+      "id": "media-1",
+      "label": "松本城及北阿爾卑斯",
+      "routeDayIds": [
+        "jp27-day-1",
+        "jp27-day-2",
+        "jp27-day-8",
+        "jp27-day-9"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/3pfpRzVgtoE",
+      "officialURL": "https://www.youtube.com/watch?v=3pfpRzVgtoE",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-2",
+      "label": "美之原高原・王之頭方向",
+      "routeDayIds": [
+        "jp27-day-1",
+        "jp27-day-9"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/W7kZdoqGfTg",
+      "officialURL": "https://www.youtube.com/watch?v=W7kZdoqGfTg",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-3",
+      "label": "國道18號・追分",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/Y4KAMd2eGuU",
+      "officialURL": "https://www.youtube.com/watch?v=Y4KAMd2eGuU",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-4",
+      "label": "國道18號繞道・消防署附近",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/YiUnKdAq424",
+      "officialURL": "https://www.youtube.com/watch?v=YiUnKdAq424",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-5",
+      "label": "輕井澤町公所前・湯川故鄉公園",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/fic_lTH_4KY",
+      "officialURL": "https://www.youtube.com/watch?v=fic_lTH_4KY",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-6",
+      "label": "新輕井澤西交叉口",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/GkoIAnOeazM",
+      "officialURL": "https://www.youtube.com/watch?v=GkoIAnOeazM",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-7",
+      "label": "王子通",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/8VbOUB-dplM",
+      "officialURL": "https://www.youtube.com/watch?v=8VbOUB-dplM",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-8",
+      "label": "輕井澤站北口",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/1adPpHlPg5M",
+      "officialURL": "https://www.youtube.com/watch?v=1adPpHlPg5M",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-9",
+      "label": "育兒支援中心附近",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/3Q7Yos70-sQ",
+      "officialURL": "https://www.youtube.com/watch?v=3Q7Yos70-sQ",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-10",
+      "label": "輕井澤中學附近",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/y2xaFSo83aM",
+      "officialURL": "https://www.youtube.com/watch?v=y2xaFSo83aM",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-11",
+      "label": "舊輕井澤迴旋處",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/iLfmRhMarWM",
+      "officialURL": "https://www.youtube.com/watch?v=iLfmRhMarWM",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-12",
+      "label": "雲場池",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/q-81YL3MAZI",
+      "officialURL": "https://www.youtube.com/watch?v=q-81YL3MAZI",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-13",
+      "label": "千曲川・平和橋",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "image",
+      "sourceURL": "https://www.hrr.mlit.go.jp/bosai/img/741029.jpg",
+      "officialURL": "https://www.hrr.mlit.go.jp/chikuma/livecamera/",
+      "tags": [],
+      "sourceLabel": "道路／河川圖片"
+    },
+    {
+      "id": "media-14",
+      "label": "上田市區",
+      "routeDayIds": [
+        "jp27-day-2"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/rNQoJqymsKQ",
+      "officialURL": "https://www.youtube.com/watch?v=rNQoJqymsKQ",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-15",
+      "label": "小布施橋",
+      "routeDayIds": [
+        "jp27-day-3"
+      ],
+      "sourceType": "image",
+      "sourceURL": "https://www.hrr.mlit.go.jp/bosai/img/741013.jpg",
+      "officialURL": "https://www.hrr.mlit.go.jp/chikuma/livecamera/c1_obuse.html",
+      "tags": [],
+      "sourceLabel": "道路／河川圖片"
+    },
+    {
+      "id": "media-16",
+      "label": "北信州山之內道之驛",
+      "routeDayIds": [
+        "jp27-day-3"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/9t7uFd290qY",
+      "officialURL": "https://www.youtube.com/watch?v=9t7uFd290qY",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-17",
+      "label": "湯田中站前",
+      "routeDayIds": [
+        "jp27-day-3"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/lAWdqnXJ0w0",
+      "officialURL": "https://www.youtube.com/watch?v=lAWdqnXJ0w0",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-18",
+      "label": "澀溫泉街",
+      "routeDayIds": [
+        "jp27-day-3"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/nOdZW9irJrE",
+      "officialURL": "https://www.youtube.com/watch?v=nOdZW9irJrE",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-19",
+      "label": "地獄谷野猿公苑巴士候車室",
+      "routeDayIds": [
+        "jp27-day-4"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/zbQvhlnQC9U",
+      "officialURL": "https://www.youtube.com/watch?v=zbQvhlnQC9U",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-20",
+      "label": "須坂長野東交流道",
+      "routeDayIds": [
+        "jp27-day-4"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/hlKxhMVdE_0",
+      "officialURL": "https://www.youtube.com/watch?v=hlKxhMVdE_0",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-21",
+      "label": "長野站",
+      "routeDayIds": [
+        "jp27-day-4"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/-LxeC1RhMrU",
+      "officialURL": "https://www.youtube.com/watch?v=-LxeC1RhMrU",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-22",
+      "label": "白馬岩岳",
+      "routeDayIds": [
+        "jp27-day-5"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/e3EliJKC6z8",
+      "officialURL": "https://www.youtube.com/watch?v=e3EliJKC6z8",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-23",
+      "label": "白馬八方尾根阿爾卑斯四人吊椅",
+      "routeDayIds": [
+        "jp27-day-5"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/21HCv58C99o",
+      "officialURL": "https://www.youtube.com/watch?v=21HCv58C99o",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-24",
+      "label": "白馬八方尾根兔平",
+      "routeDayIds": [
+        "jp27-day-5"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/9ej1bDX8Kd8",
+      "officialURL": "https://www.youtube.com/watch?v=9ej1bDX8Kd8",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-25",
+      "label": "白馬八方尾根白樺纜車站",
+      "routeDayIds": [
+        "jp27-day-5"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/hMY3VnL4Pyk",
+      "officialURL": "https://www.youtube.com/watch?v=hMY3VnL4Pyk",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-26",
+      "label": "白馬八方尾根第三停車場",
+      "routeDayIds": [
+        "jp27-day-5"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/BHo4tHKIDow",
+      "officialURL": "https://www.youtube.com/watch?v=BHo4tHKIDow",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-27",
+      "label": "白馬47滑雪場",
+      "routeDayIds": [
+        "jp27-day-5"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/4ppkv2HsdEY",
+      "officialURL": "https://www.youtube.com/watch?v=4ppkv2HsdEY",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-28",
+      "label": "白馬五龍阿爾卑斯平北側",
+      "routeDayIds": [
+        "jp27-day-5"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/5LbQtmFr1Ws",
+      "officialURL": "https://www.youtube.com/watch?v=5LbQtmFr1Ws",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-29",
+      "label": "白馬五龍阿爾卑斯平西側",
+      "routeDayIds": [
+        "jp27-day-5"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/aoBkllBoMWQ",
+      "officialURL": "https://www.youtube.com/watch?v=aoBkllBoMWQ",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-30",
+      "label": "白馬五龍山腳廣場",
+      "routeDayIds": [
+        "jp27-day-5"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/xHLUcjh_0NQ",
+      "officialURL": "https://www.youtube.com/watch?v=xHLUcjh_0NQ",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-31",
+      "label": "白馬五龍第二停車場",
+      "routeDayIds": [
+        "jp27-day-5"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/itaV65JiPSs",
+      "officialURL": "https://www.youtube.com/watch?v=itaV65JiPSs",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-32",
+      "label": "白馬五龍遠見站",
+      "routeDayIds": [
+        "jp27-day-5"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/D8wGuRhf7EQ",
+      "officialURL": "https://www.youtube.com/watch?v=D8wGuRhf7EQ",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-33",
+      "label": "高山中橋",
+      "routeDayIds": [
+        "jp27-day-5",
+        "jp27-day-6"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/rRJo8uVlAGo",
+      "officialURL": "https://www.youtube.com/watch?v=rRJo8uVlAGo",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-34",
+      "label": "新穗高纜車・西穗高口",
+      "routeDayIds": [
+        "jp27-day-6",
+        "jp27-day-7",
+        "jp27-day-8"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/jXrh_mQxwl8",
+      "officialURL": "https://www.youtube.com/watch?v=jXrh_mQxwl8",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-35",
+      "label": "國道158號・丹生川町茶屋野（往平湯）",
+      "routeDayIds": [
+        "jp27-day-6"
+      ],
+      "sourceType": "image",
+      "sourceURL": "https://douro.pref.gifu.lg.jp/img/camera/douro_070_0062.jpg",
+      "officialURL": "https://douro.pref.gifu.lg.jp/",
+      "tags": [],
+      "sourceLabel": "道路／河川圖片"
+    },
+    {
+      "id": "media-36",
+      "label": "國道158號・丹生川町久手（往平湯）",
+      "routeDayIds": [
+        "jp27-day-6",
+        "jp27-day-7"
+      ],
+      "sourceType": "image",
+      "sourceURL": "https://douro.pref.gifu.lg.jp/img/camera/douro_070_0091.jpg",
+      "officialURL": "https://douro.pref.gifu.lg.jp/",
+      "tags": [],
+      "sourceLabel": "道路／河川圖片"
+    },
+    {
+      "id": "media-37",
+      "label": "國道158號・平湯（往高山）",
+      "routeDayIds": [
+        "jp27-day-6",
+        "jp27-day-7",
+        "jp27-day-8"
+      ],
+      "sourceType": "image",
+      "sourceURL": "https://douro.pref.gifu.lg.jp/img/camera/douro_080_0181.jpg",
+      "officialURL": "https://douro.pref.gifu.lg.jp/",
+      "tags": [],
+      "sourceLabel": "道路／河川圖片"
+    },
+    {
+      "id": "media-38",
+      "label": "國道158號・大瀧橋（往平湯）",
+      "routeDayIds": [
+        "jp27-day-6"
+      ],
+      "sourceType": "image",
+      "sourceURL": "https://douro.pref.gifu.lg.jp/img/camera/douro_080_0081.jpg",
+      "officialURL": "https://douro.pref.gifu.lg.jp/",
+      "tags": [],
+      "sourceLabel": "道路／河川圖片"
+    },
+    {
+      "id": "media-39",
+      "label": "高山陣屋前",
+      "routeDayIds": [
+        "jp27-day-6"
+      ],
+      "sourceType": "embed",
+      "sourceURL": "https://www.youtube-nocookie.com/embed/fbY0VRfHsS8",
+      "officialURL": "https://www.youtube.com/watch?v=fbY0VRfHsS8",
+      "tags": [],
+      "sourceLabel": "YouTube"
+    },
+    {
+      "id": "media-40",
+      "label": "國道158號・丹生川町茶屋野（往高山）",
+      "routeDayIds": [
+        "jp27-day-6"
+      ],
+      "sourceType": "image",
+      "sourceURL": "https://douro.pref.gifu.lg.jp/img/camera/douro_070_0061.jpg",
+      "officialURL": "https://douro.pref.gifu.lg.jp/",
+      "tags": [],
+      "sourceLabel": "道路／河川圖片"
+    },
+    {
+      "id": "media-41",
+      "label": "國道156號・岩瀨橋（往白川村）",
+      "routeDayIds": [
+        "jp27-day-7",
+        "jp27-day-8"
+      ],
+      "sourceType": "image",
+      "sourceURL": "https://douro.pref.gifu.lg.jp/img/camera/douro_070_0042.jpg",
+      "officialURL": "https://douro.pref.gifu.lg.jp/",
+      "tags": [],
+      "sourceLabel": "道路／河川圖片"
+    },
+    {
+      "id": "media-42",
+      "label": "國道156號・福島（往莊川）",
+      "routeDayIds": [
+        "jp27-day-7",
+        "jp27-day-8"
+      ],
+      "sourceType": "image",
+      "sourceURL": "https://douro.pref.gifu.lg.jp/img/camera/douro_070_0071.jpg",
+      "officialURL": "https://douro.pref.gifu.lg.jp/",
+      "tags": [],
+      "sourceLabel": "道路／河川圖片"
+    },
+    {
+      "id": "media-43",
+      "label": "國道156號・椿原（往莊川）",
+      "routeDayIds": [
+        "jp27-day-7",
+        "jp27-day-8"
+      ],
+      "sourceType": "image",
+      "sourceURL": "https://douro.pref.gifu.lg.jp/img/camera/douro_070_0011.jpg",
+      "officialURL": "https://douro.pref.gifu.lg.jp/",
+      "tags": [],
+      "sourceLabel": "道路／河川圖片"
+    },
+    {
+      "id": "media-44",
+      "label": "國道158號・乘鞍山道入口（往高山）",
+      "routeDayIds": [
+        "jp27-day-8"
+      ],
+      "sourceType": "image",
+      "sourceURL": "https://douro.pref.gifu.lg.jp/img/camera/douro_070_0132.jpg",
+      "officialURL": "https://douro.pref.gifu.lg.jp/",
+      "tags": [],
+      "sourceLabel": "道路／河川圖片"
+    }
+  ]
+}

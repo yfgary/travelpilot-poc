@@ -1,5 +1,9 @@
 # TravelPilot V2 — Decision Log
 
+## 01/01/2027 — poc.53 on-demand Live Cam directory
+
+Optional media records use the same camera schema with trip identity and day reference validation at the loader. The review catalogue is separate from the immutable candidate, and only the associated review trip receives it. Render a single requested resource at a time. No initial third-party media requests or automatic refresh. Requested frames use strict-origin referrers with the existing sandbox and fullscreen permission. Ordinary frames retain no-referrer. Treat a frame load as unconfirmed and keep the original source action available.
+
 ## 01/01/2027 — poc.52 Today navigation and time limits
 
 In Today Mode, a car record shared across multiple travel legs cannot identify a unique destination for each leg. Use explicit targets, places or stays in those cases. Single-leg car links remain available. Keep the original wording of each time limit to distinguish departure, arrival and scheduled services. Highlight imminent limits only on the operational day.

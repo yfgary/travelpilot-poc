@@ -3,11 +3,12 @@ import { cameraActions, cameraPresentation, cameraPriorityLabels, type ResolvedC
 import { resolveMaps } from '../../data/itinerary'
 import { ExternalLink, MapsAction } from '../itinerary/ContentActions'
 
-function CameraMedia({ item }: { item: ResolvedCamera }) {
+export function CameraMedia({ item, requested = false }: { item: ResolvedCamera; requested?: boolean }) {
   const { cam } = item
   const presentation = cameraPresentation(cam)
   const [failed, setFailed] = useState(false)
   const [online, setOnline] = useState(navigator.onLine)
+  const [refreshURL, setRefreshURL] = useState<string>()
   const [attempt, setAttempt] = useState(0)
   const [status, setStatus] = useState<'pending' | 'loading' | 'document-loaded' | 'unconfirmed'>('pending')
   const [loadedAt, setLoadedAt] = useState<Date | null>(null)
@@ -33,13 +34,24 @@ function CameraMedia({ item }: { item: ResolvedCamera }) {
     return () => { observer.disconnect(); window.clearTimeout(timer) }
   }, [online, failed, attempt, presentation.mode])
   const image = presentation.mode === 'image' ? presentation.source : presentation.mode === 'external' ? presentation.preview : undefined
-  function retry() { setFailed(false); setStatus('pending'); setLoadedAt(null); setAttempt((value) => value + 1) }
+  function retry() {
+    // Replacing an img with the same URL may fire load from cache without a request.
+    // Leave provider query strings (including signed URLs) and source links intact.
+    if (requested && image && presentation.mode === 'image') {
+      const url = new URL(image)
+      if (!url.search) {
+        url.searchParams.set('tp_refresh', crypto.randomUUID())
+        setRefreshURL(url.href)
+      }
+    }
+    setFailed(false); setStatus('pending'); setLoadedAt(null); setAttempt(value => value + 1)
+  }
   function loaded() { setStatus('document-loaded'); if (image) setLoadedAt(new Date()) }
   return <>
     <div ref={ref} className="camera-media">
       {!online ? <p>目前離線；連線後可開啟來源查看畫面。</p> : failed ? <p>暫時未能載入畫面，請使用下方來源連結。</p> : presentation.mode === 'embed' ?
-        <iframe key={attempt} src={presentation.source} title={cam.label} loading="lazy" allowFullScreen allow="fullscreen" sandbox="allow-scripts allow-presentation" referrerPolicy="no-referrer" onLoad={loaded} onError={() => setFailed(true)} /> : image ?
-          <img key={attempt} src={image} alt={cam.label} loading="lazy" referrerPolicy="no-referrer" onLoad={loaded} onError={() => setFailed(true)} /> :
+        <iframe key={attempt} src={presentation.source} title={cam.label} loading="lazy" allowFullScreen allow="fullscreen" sandbox="allow-scripts allow-presentation" referrerPolicy={requested ? 'strict-origin' : 'no-referrer'} onLoad={loaded} onError={() => setFailed(true)} /> : image ?
+          <img key={attempt} src={refreshURL ?? image} alt={cam.label} loading="lazy" referrerPolicy="no-referrer" onLoad={loaded} onError={() => setFailed(true)} /> :
           <p>此來源請在官方／來源頁面開啟。{cam.sourceType !== 'external' && <> HTTP 來源不會在此嵌入。</>}</p>}
     </div>
     {online && !failed && presentation.mode === 'embed' && <p className="camera-note" data-testid="camera-frame-status" aria-live="polite">
@@ -48,8 +60,9 @@ function CameraMedia({ item }: { item: ResolvedCamera }) {
     {presentation.mode === 'embed' && <p className="camera-note">部分來源可能拒絕嵌入；瀏覽器無法可靠判定跨網站播放器是否可用。若畫面未能顯示，請開啟下方官方／來源頁面。</p>}
     {image && <p className="camera-note">{presentation.mode === 'image' ? '靜止畫面不會自動刷新' : '此為預覽圖片，不代表即時直播'}，請留意來源的更新時間。裝置載入時間不代表拍攝或來源更新時間。</p>}
     {loadedAt && <p className="camera-note">此裝置載入時間：<time dateTime={loadedAt.toISOString()}>{new Intl.DateTimeFormat('zh-HK', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(loadedAt)}</time></p>}
-    {online && (presentation.mode === 'embed' || (image && failed)) && <div className="camera-media-controls">
+    {online && (presentation.mode === 'embed' || (image && (failed || requested))) && <div className="camera-media-controls">
       {failed ? <button className="itinerary-action" onClick={retry}>重新嘗試載入</button> : <>
+        {image && requested && <button className="itinerary-action" onClick={retry}>重新載入圖片</button>}
         {presentation.mode === 'embed' && <button className="itinerary-action" onClick={() => setFailed(true)}>畫面未能播放</button>}
 
       </>}
