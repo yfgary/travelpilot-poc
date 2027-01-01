@@ -87,3 +87,15 @@
 
 /* Shared five-day comparison needs the full operational grid width. */
 .today-five-day-weather { grid-column: 1 / -1; min-width: 0; }
+
+.today-day-summary h3 { margin:.8rem 0 .35rem; font-size:.95rem; }
+.today-travel { margin-top:.75rem; padding:.7rem .85rem; background:#eff8fd; border-radius:12px; color:#194e74; }
+.today-travel h3 { margin-top:0; }
+.today-travel ol, .today-day-summary .today-highlights { list-style:none; margin:0; padding:0; }
+.today-travel li { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:.75rem; padding:.35rem 0; }
+.today-travel li + li { border-top:1px solid #cde2ef; }
+.today-travel strong { min-width:3.5em; font-size:1.1rem; font-variant-numeric:tabular-nums; }
+.today-travel span { flex:1 1 10rem; }
+.today-travel b { display:inline-block; font-size:.8rem; margin-right:.45rem; padding:.1rem .4rem; border-radius:6px; background:#d9ecf7; }
+.today-travel summary { padding:.65rem 0; cursor:pointer; font-weight:700; font-size:.9rem; }
+.today-highlights { display:flex; flex-wrap:wrap; gap:.35rem .85rem; color:#205f56; }

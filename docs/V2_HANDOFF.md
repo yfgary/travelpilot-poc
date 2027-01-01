@@ -1,5 +1,9 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 01/01/2027 — poc.51 Today transport summary
+
+Check the ui/poc51-today-summary Draft and its first QA result before continuing. The POC base is .50 at efccaa4. Japan draft 13, published data, Supabase and production are unchanged. PR #26 approval was for that release only.
+
 ## 01/01/2027 — poc.50 mobile photo captions, local QA
 
 The latest verified deployment is .49 at 670f533. The mobile gallery change is on ui/poc50-mobile-gallery locally. Check GitHub for a later draft before continuing. The prior merge approval covered PR #25 only. No published data changes.

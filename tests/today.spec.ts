@@ -203,3 +203,11 @@ test('all fonts fit five responsive widths, controls clear the status dock and d
   expect(button!.height).toBeGreaterThanOrEqual(44)
   await expect(page.getByRole('status')).toBeVisible()
 })
+
+test('Today transport omits optional journeys without hiding them in full activities', async ({ page }) => {
+  const fixture = todayFixture()
+  fixture.days[0].timeline[0].optional = true
+  await openToday(page, fixture)
+  await expect(page.locator('.today-activities')).toContainText('計劃出發')
+  await expect(page.locator('.today-travel')).toHaveCount(0)
+})

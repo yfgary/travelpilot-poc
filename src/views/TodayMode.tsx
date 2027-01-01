@@ -13,7 +13,7 @@ import { RichText } from '../components/itinerary/RichText'
 import { deriveToday, isOperationalDay, type TodayStop } from '../data/today'
 import { calendarDate, formatTripDate } from '../data/tripDates'
 import { timelineTiming, timelineStartInstant, timelineTimeLabel, plannedDelta, tripTime } from '../data/tripTime'
-import { hardCutTime, severityLabels, timelineTypes, type TimelineItem } from '../data/itinerary'
+import { hardCutTime, severityLabels, transportTypes, timelineTypes, type TimelineItem } from '../data/itinerary'
 import { navigationTypes } from '../data/tripInformation'
 import '../styles/itinerary.css'
 import '../styles/today.css'
@@ -38,6 +38,14 @@ export function TodayMode() {
   const clock = <div className="today-clock" aria-live="off"><p>旅程當地時間 · {snapshot.trip.timezone}</p><time dateTime={now.toISOString()}><span>{formatTripDate(date)}</span><strong>{tripTime(now, snapshot.trip.timezone, true)}</strong></time></div>
   if (!model || !day) return <div className="today-page" data-testid="today-mode"><section className="today-card"><PageHeading title="今日模式" />{clock}</section><EmptyState title="未有行程" description="此旅程尚未加入每日行程。" /><ScreenAwake /></div>
   const { actualToday, manual, position, nextStop, navigation, accommodation, finalStop } = model
+  const travel = day.timeline.filter(item => item.type === 'travel' && !item.optional && !item.bonus)
+  const transportRow = (item: TimelineItem) => {
+    const mode = snapshot.transport.find(entry => entry.id === item.transportId)?.type
+    return <li key={item.id}>
+      <strong>{timelineTimeLabel(item, 'start')}</strong>
+      <span>{mode && <b>{transportTypes[mode]}</b>}{item.title}</span>
+    </li>
+  }
   const focusLabel = !actualToday ? '預覽焦點' : manual ? '手動焦點' : '目前（按計劃時間）'
   const activityStop = (item: TimelineItem | null) => model.activities.find((entry) => entry.item.id === item?.id)?.stop
   const planItem = position.current && timelineStartInstant(position.current, day.date, snapshot.trip.timezone) !== undefined ? position.current : position.next
@@ -53,7 +61,15 @@ export function TodayMode() {
     </section>
     <ContentNavigation label="今日模式行程日期">{days.map((entry) => <button key={entry.id} className="itinerary-action" aria-pressed={entry.id === day.id} onClick={() => selectDay(entry.id)} title={entry.title}>D{entry.dayNumber}{isOperationalDay(snapshot, entry, now) && ' · 今日'}</button>)}</ContentNavigation>
     <section className="today-card today-day-summary"><p className="today-kicker">D{day.dayNumber} · <time dateTime={day.date}>{formatTripDate(day.date)}</time></p><h2>{day.title}</h2><p>{day.routeSummary}</p>
-      {day.highlights.length > 0 && <ul className="today-highlights">{day.highlights.map((highlight, i) => <li key={i}>✦ {highlight}</li>)}</ul>}
+      {travel.length > 0 && <section className="today-travel" aria-label="交通時間表">
+        <h3>交通安排 · 計劃開始時間</h3>
+        <ol>{travel.slice(0, 2).map(transportRow)}</ol>
+        {travel.length > 2 && <details key={day.id}><summary>其餘 {travel.length - 2} 項交通安排</summary>
+          <ol start={3}>{travel.slice(2).map(transportRow)}</ol>
+        </details>}
+      </section>}
+      {day.highlights.length > 0 && <><h3>行程重點</h3><ul className="today-highlights">{day.highlights.map((highlight, i) => <li key={i}>✦ {highlight}</li>)}</ul></>}
+      {(day.warnings.length > 0 || day.constraints.length > 0) && <h3>注意事項</h3>}
       {day.warnings.map((warning, i) => <p className="content-warning" key={`warning-${i}`}>⚠ 注意：{warning}</p>)}{day.constraints.map((constraint, i) => <p className="content-warning" key={`constraint-${i}`}>⚑ 限制：{constraint}</p>)}
     </section>
     {model.driving && <p className="today-driving">駕駛期間請由乘客操作；司機要操作手機請先安全停車。</p>}
