@@ -270,7 +270,8 @@
       ],
       "imageIds": [
         "jp27-image-matsumoto-day",
-        "jp27-image-outlet"
+        "jp27-image-outlet",
+        "jp27-image-shiraito-gallery"
       ],
       "accommodationId": "jp27-stay-chikumakan",
       "primaryWeatherRegionId": "jp27-weather-karuizawa",
@@ -957,7 +958,8 @@
       ],
       "imageIds": [
         "jp27-image-shinhotaka",
-        "jp27-image-hida-furukawa"
+        "jp27-image-hida-furukawa",
+        "jp27-image-takayama-gallery"
       ],
       "accommodationId": "jp27-stay-residence",
       "primaryWeatherRegionId": "jp27-weather-shinhotaka",
@@ -1110,7 +1112,8 @@
       ],
       "imageIds": [
         "jp27-image-takayama",
-        "jp27-image-hida-cave"
+        "jp27-image-hida-cave",
+        "jp27-image-daio-gallery"
       ],
       "accommodationId": "jp27-stay-iroha",
       "primaryWeatherRegionId": "jp27-weather-takayama",
@@ -6208,12 +6211,12 @@
     {
       "id": "jp27-image-shinhotaka",
       "url": "assets/trips/shirakawago-shinhotaka-2027/shinhotaka-ropeway.jpg",
-      "alt": "新穗高纜車雪山景"
+      "alt": "新穗高雙層纜車"
     },
     {
       "id": "jp27-image-takayama",
       "url": "assets/trips/shirakawago-shinhotaka-2027/takayama-old-town.jpg",
-      "alt": "冬季高山古街"
+      "alt": "高山古街"
     },
     {
       "id": "jp27-image-hida-furukawa",
@@ -6252,6 +6255,21 @@
       "sourceURL": "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E6%9C%AC%E5%9F%8E_-_Matsumoto_Castle_-_Flickr_-_tsuruta_yosuke.jpg",
       "attribution": "松本城 · tsuruta yosuke / Wikimedia Commons",
       "licenseNote": "CC BY 2.0 · 960px 縮圖 · https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "id": "jp27-image-shiraito-gallery",
+      "url": "assets/trips/shirakawago-shinhotaka-2027/shiraito-falls.jpg",
+      "alt": "後備景點・輕井澤白絲瀑布"
+    },
+    {
+      "id": "jp27-image-takayama-gallery",
+      "url": "assets/trips/shirakawago-shinhotaka-2027/takayama-old-town.jpg",
+      "alt": "住宿城市・高山古街"
+    },
+    {
+      "id": "jp27-image-daio-gallery",
+      "url": "assets/trips/shirakawago-shinhotaka-2027/daio-wasabi-farm.jpg",
+      "alt": "後備景點・大王山葵農場"
     }
   ],
   "sources": [

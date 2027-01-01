@@ -1,5 +1,9 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 01/01/2027 — poc.54 daily galleries
+
+Check content/poc54-day-galleries and the first QA result for .54. Latest verified POC deployment is .53, PR #28. Gallery changes are limited to Japan review draft 14. No promotion of published data, Supabase or production change. Live Cam verification remains open.
+
 ## 01/01/2027 — poc.53 manual camera refresh
 
 PR #28 is still draft. Run 53148142541 failed on the initial .53 head. Check the latest branch SHA and its own QA before considering a POC merge. Keep #22 item 25 open for real playback and route verification.

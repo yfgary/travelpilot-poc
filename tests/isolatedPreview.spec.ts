@@ -369,3 +369,37 @@ test('Today route keeps parking separate from the shared rental office and shows
   await expect(route).toContainText('最遲離開輕井澤 Outlet')
   await expect(route).toContainText('最遲抵達千曲館')
 })
+
+test('review galleries show nine complete sets of three local photos with accurate context', async ({ page }) => {
+  await trip(page, 'itinerary')
+  const days = page.locator('.itinerary-day')
+  await expect(days).toHaveCount(9)
+  const captions = new Map([[2, '後備景點・輕井澤白絲瀑布'], [7, '住宿城市・高山古街'], [8, '後備景點・大王山葵農場']])
+  for (let n = 1; n <= 9; n++) {
+    const day = days.nth(n - 1)
+    if (await day.getAttribute('open') === null) await day.locator('summary').first().press('Enter')
+    const gallery = day.getByTestId('day-gallery')
+    await expect(gallery.locator('img')).toHaveCount(3)
+    const photos = await gallery.locator('img').evaluateAll(async nodes => Promise.all(nodes.map(async node => {
+      const img = node as HTMLImageElement
+      await img.decode()
+      const { x, y, width, bottom } = img.getBoundingClientRect()
+      return { src: img.src, x, y, width, bottom, caption: img.nextElementSibling!.getBoundingClientRect().top }
+    })))
+    expect(new Set(photos.map(p => p.src)).size).toBe(3)
+    expect(photos.every(p => p.src.startsWith(site + 'assets/') && p.width > 0)).toBe(true)
+    const [lead, a, b] = photos
+    expect(lead.width).toBeGreaterThan(a.width)
+    if (page.viewportSize()!.width <= 700) {
+      expect(a.y).toBeGreaterThan(lead.bottom)
+      expect(Math.abs(a.y - b.y)).toBeLessThan(2)
+      expect(photos.every(p => p.caption >= p.bottom - 1)).toBe(true)
+    } else {
+      expect(a.x).toBeGreaterThan(lead.x)
+      expect(Math.abs(a.x - b.x)).toBeLessThan(2)
+      expect(Math.abs(lead.bottom - b.bottom)).toBeLessThan(2)
+    }
+    if (captions.has(n)) await expect(gallery.locator('figcaption').last()).toHaveText(captions.get(n)!)
+  }
+  expect(await page.locator('main').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+})

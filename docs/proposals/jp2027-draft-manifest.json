@@ -1,6 +1,6 @@
 {
   "status": "UNPUBLISHED_REVIEW_ONLY",
-  "candidateLabel": "jp2027-schema6-review-draft-13",
+  "candidateLabel": "jp2027-schema6-review-draft-14",
   "proposedDataVersion": "jp2027.2-DRAFT-UNPUBLISHED",
   "published": false,
   "isCurrent": false,
@@ -353,14 +353,14 @@
     "Separate user authorization before any Supabase write/publication",
     "Step15D stays blocked"
   ],
-  "draftSha256": "b5caff01bcd03d029f4af86e932d70938b4563caa1f4ea01128379f20bd97af7",
+  "draftSha256": "3ae7f7ce9fd9a1e5e83d65535e562d580ed051ed165a30285900306590cb5d5c",
   "sourceReview": "jp2027-source-review.json",
   "validation": {
-    "result": "Draft 13 pending independent review",
+    "result": "Draft 14 pending independent review",
     "checkedAt": "2027-01-01",
-    "candidateSha256": "b5caff01bcd03d029f4af86e932d70938b4563caa1f4ea01128379f20bd97af7",
-    "priorCandidateSha256": "ff459bffec70deda9b4ebdea39a35f51e6a2bd1e03b2bdc64abfac95b434cd86",
-    "previousFullRegression": "3650 passed for poc.48 draft 12",
+    "candidateSha256": "3ae7f7ce9fd9a1e5e83d65535e562d580ed051ed165a30285900306590cb5d5c",
+    "priorCandidateSha256": "b5caff01bcd03d029f4af86e932d70938b4563caa1f4ea01128379f20bd97af7",
+    "previousFullRegression": "3685 passed for poc.53 draft 13",
     "newFullRegression": "NOT YET VERIFIED",
     "publicationApproval": false,
     "supabaseWrites": false,
@@ -529,5 +529,29 @@
     "fullRegressionCases": 3015,
     "fullRegressionResult": "3015/3015 PASS, 0 FAIL",
     "checkedAt": "2026-10-14"
+  },
+  "galleryReview": {
+    "issue": 10,
+    "items": [
+      {
+        "dayId": "jp27-day-2",
+        "imageId": "jp27-image-shiraito-gallery",
+        "reuses": "jp27-image-shiraito",
+        "caption": "後備景點・輕井澤白絲瀑布"
+      },
+      {
+        "dayId": "jp27-day-7",
+        "imageId": "jp27-image-takayama-gallery",
+        "reuses": "jp27-image-takayama",
+        "caption": "住宿城市・高山古街"
+      },
+      {
+        "dayId": "jp27-day-8",
+        "imageId": "jp27-image-daio-gallery",
+        "reuses": "jp27-image-daio",
+        "caption": "後備景點・大王山葵農場"
+      }
+    ],
+    "notes": "Existing local photographs. Remove unsupported snow and season descriptions on the ropeway and old town. Activities, bookings and photo files remain unchanged."
   }
 }

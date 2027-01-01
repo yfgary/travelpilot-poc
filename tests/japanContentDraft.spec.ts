@@ -81,7 +81,7 @@ test('content evidence covers original 36 Places and qualifies prices/media with
   }
   expect(review.daytimePhoto.previousStatus).toContain('HTTP 403')
   expect(review.daytimePhoto.status).toBe('INSTALLED_IN_UNPUBLISHED_DRAFT')
-  const photo = draft.images.at(-1)
+  const photo = draft.images.find((image: { id: string }) => image.id === 'jp27-image-matsumoto-day')
   expect(photo.url).toBe(review.daytimePhoto.asset)
   expect(photo.sourceURL).toBe(review.daytimePhoto.filePage)
   expect(photo.licenseNote).toContain(review.daytimePhoto.licenseURL)

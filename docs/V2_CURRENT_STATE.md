@@ -2,6 +2,12 @@
 
 Last updated 01/01/2027 (Hong Kong)
 
+## 01/01/2027 — poc.54 daily galleries
+
+PR #28 merged at b7d7ed2. Pages passed 3,685 checks and five smoke tests for .53. For Issue #22 item 10, draft 14 fills D2, D7 and D8 using existing V1 photos. Shiraito Falls and Daio Wasabi Farm are labelled backups. Takayama is the overnight city on D7 and the old town is visited on D8. The 27 slots use 25 unique photographs, with the airport and Takayama each used on two days. Captions no longer imply snowy mountains in the ropeway shot or a particular season in the old town.
+
+No shared UI, schedule, booking, camera, image file, published snapshot or service change. The regression check reverses the three insertions and two caption corrections to recover the exact draft 13 digest before checking prior revisions. Both builds and Pages verification passed locally. All 55 focused checks passed across five widths after caption review.
+
 ## 01/01/2027 — poc.53 manual camera refresh
 
 Run 53148142541 at 5bfde35 passed 3,680 checks and failed all five widths of the new image reload test. The browser fired load without the third image request. In a local cacheable-image reproduction two mounts of the same URL produced one server request, while distinct query values reached the server and returned different image widths. This reproduces the symptom without proving the exact CI cache mechanism.
