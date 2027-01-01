@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { test, expect } from './fixtures'
 import { validateTripSnapshot } from '../src/data/schema/trip'
 import { roadSafetyPacket as packet, restoreRoadSafetyPacket } from './japanRoadSafetyPacketData'
-import { nativePacket, restoreNativeNamesPacket9 } from './japanNativeNamesPacketData'
+import { navigationReview, nativePacket, restoreNativeNamesPacket9 } from './japanNativeNamesPacketData'
 import { matsumotoPacket } from './japanMatsumotoCameraPacketData'
 import { mockJapan, japanVersion } from './japanFixtures'
 import { seedAuth } from './tripFixtures'
@@ -15,7 +15,7 @@ const ledger = JSON.parse(readFileSync('docs/proposals/jp2027-source-review.json
 test('Packet7 exact source/highlight/descriptions reconstruct Packet5 SHA with all routes/times immutable', () => {
   expect(validateTripSnapshot(draft)).toMatchObject({ valid: true })
   expect(createHash('sha256').update(bytes).digest('hex')).toBe(manifest.draftSha256)
-  expect(manifest).toMatchObject({candidateLabel:'jp2027-schema6-review-draft-11',published:false,isCurrent:false,authorizedForSupabaseWrite:false})
+  expect(manifest).toMatchObject({candidateLabel:'jp2027-schema6-review-draft-12',published:false,isCurrent:false,authorizedForSupabaseWrite:false})
   expect(packet.fields).toHaveLength(3)
   expect(packet.sources).toHaveLength(8)
   expect(packet.highlight).toMatchObject({dayId:'jp27-day-8',index:2,after:'下午直接向東返松本'})
@@ -37,9 +37,9 @@ test('Packet7 exact source/highlight/descriptions reconstruct Packet5 SHA with a
       for (const key of ['id','type','startTime','endTime','durationMinutes','timing','placeId','transportId','accommodationId','navigationTargetId','hardCutId']) expect(actual[key],t.id+'.'+key).toEqual(t[key])
     }
   }
-  // The restoration chain removes Packet9 → Packet8 → Packet7 sources.
+  // The restoration chain removes January navigation sources → Packet9 → Packet8 → Packet7 sources.
   // Derive the complete delta from their exact fixtures, not fixed counts.
-  const removedSources = [...nativePacket.sources, matsumotoPacket.source, ...packet.sources]
+  const removedSources = [...navigationReview.sources, ...nativePacket.sources, matsumotoPacket.source, ...packet.sources]
   expect(restoreRoadSafetyPacket(draft).sources).toHaveLength(draft.sources.length - removedSources.length)
 })
 for (const view of ['itinerary','today']) for (const font of ['small','medium','large']) test('R158 safety in '+view+' '+font, async({page},info)=>{

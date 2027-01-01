@@ -1,6 +1,6 @@
 {
   "status": "UNPUBLISHED_REVIEW_ONLY",
-  "candidateLabel": "jp2027-schema6-review-draft-11",
+  "candidateLabel": "jp2027-schema6-review-draft-12",
   "proposedDataVersion": "jp2027.2-DRAFT-UNPUBLISHED",
   "published": false,
   "isCurrent": false,
@@ -9,7 +9,7 @@
   "parentSchemaVersion": 5,
   "draftSchemaVersion": 6,
   "publishedArchiveSha256": "09a0bc1a5b75e50b579fd5ec4596912026cf8311fdf262df0c14ca6e235ea57e",
-  "approvedDecision": "D1 Projection Mapping retained; Nawate Street separately in backupContent with no fixed timeline slot",
+  "approvedDecision": "D1 Nawate Street is the untimed Bonus. Matsumoto Castle projection remains optional on the timeline from 20:20 to 21:00.",
   "sourcedChanges": [
     {
       "area": "D1 Nawate",
@@ -261,6 +261,25 @@
         "jp27-source-gpt6-native-transport-shinano-return"
       ],
       "confidence": "Operator/JR current native labels only; no booking or 2027 timetable claims"
+    },
+    {
+      "area": "D2 optional rest stops",
+      "official": [
+        "https://www.driveplaza.com/sapa/1820/1820041/2/shisetsu_service.html",
+        "https://www.driveplaza.com/sapa/1810/1810056/2/shisetsu_service.html"
+      ],
+      "confidence": "Conditional on expressway and direction. No scheduled stop or claim about day-of operation."
+    },
+    {
+      "area": "Navigation labels, 2027-01-01",
+      "official": [
+        "https://rental.timescar.jp/nagano/shop/2003/",
+        "https://jigokudani-yaenkoen.co.jp/information/information-3165/",
+        "https://shinhotaka-ropeway.jp/access/",
+        "https://jinya.gifu.jp/guide/access/",
+        "https://www.syonyudo.com/"
+      ],
+      "confidence": "洞窟停車場用兩個設施的日文名加上共用駐車場說明，方便問路。沒有假設獨立停車場的註冊名稱、當日開放或空位。"
     }
   ],
   "photoCandidate": {
@@ -326,14 +345,14 @@
     "Separate user authorization before any Supabase write/publication",
     "Step15D stays blocked"
   ],
-  "draftSha256": "fe4f2dd90a2f3cb8c182ea93e7c231b2e30718af362cb2f6e590534ce560c458",
+  "draftSha256": "ff459bffec70deda9b4ebdea39a35f51e6a2bd1e03b2bdc64abfac95b434cd86",
   "sourceReview": "jp2027-source-review.json",
   "validation": {
-    "result": "Packet9 GitHub Actions QA PENDING; Packet8 3015/3015 PASS",
-    "checkedAt": "2026-10-14",
-    "candidateSha256": "fe4f2dd90a2f3cb8c182ea93e7c231b2e30718af362cb2f6e590534ce560c458",
-    "priorCandidateSha256": "a7dbb7207bd2c5b29a8b87f6b03f7a39a3584eb21fc1b9ee63028b1ecbd9c67e",
-    "previousFullRegression": "3015/3015 PASS parent 4a916b7 only",
+    "result": "Draft 12 pending independent review",
+    "checkedAt": "2027-01-01",
+    "candidateSha256": "ff459bffec70deda9b4ebdea39a35f51e6a2bd1e03b2bdc64abfac95b434cd86",
+    "priorCandidateSha256": "fe4f2dd90a2f3cb8c182ea93e7c231b2e30718af362cb2f6e590534ce560c458",
+    "previousFullRegression": "3640 passed for poc.47, draft 11 only",
     "newFullRegression": "NOT YET VERIFIED",
     "publicationApproval": false,
     "supabaseWrites": false,

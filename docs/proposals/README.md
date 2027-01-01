@@ -2,6 +2,14 @@
 
 **Review-only; no runtime import, publication, merge or deployment.** This candidate does not replace `jp2027.1`, update Supabase or begin Step 15D. `jp2027.2-DRAFT-UNPUBLISHED` is a review label, not a reserved or activated version.
 
+## January review, draft 12
+
+The isolated review uses the checked draft through preview/inputs.json. The normal site still reads account data. Draft 12 covers all 11 navigation labels, Chinese titles for the Matsumoto projection and two conditional D2 breaks. Source evidence and reversible edits are in navigationReview20270101. The cave parking text describes a shared car park, without claiming a separate official proper name. The service areas are options only when approaching from the listed direction.
+
+D1 now lists Nawate Street as the untimed Bonus. The projection stays in the optional 20:20–21:00 timeline slot only. This supersedes earlier backup placement.
+
+The notes below record earlier versions.
+
 ## Preserved decisions and data
 
 D1 retains optional **松本城 Projection Mapping**, 20:20–21:00. **松本・繩手通（縄手通り）** remains a separate, untimed `backupContent` Place, not a replacement or additional scheduled stop. Original nine dates/routes, timeline identities/order/timing, D1/D9 offset datetimes, fixed D6 白川鄉 / D7 新穗高 / D8 飛驒大鐘乳洞 → 松本, bookings/payments, weather, checklists, navigation, five camera records and image mappings are preserved.
