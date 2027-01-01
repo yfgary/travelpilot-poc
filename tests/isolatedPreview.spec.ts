@@ -146,6 +146,23 @@ for (const font of ['small', 'medium', 'large']) for (const view of ['home', 'se
   }
   await expect(page.locator('html')).toHaveAttribute('data-font-size', font)
   await layout(page)
+  if (view === 'itinerary' && page.viewportSize()!.width <= 700) {
+    await page.locator('.itinerary-day').evaluateAll(days => {
+      for (const day of days) (day as HTMLDetailsElement).open = true
+    })
+    await page.evaluate(() => document.fonts.ready.then(() => true))
+    const gallery = page.locator('.day-gallery')
+    await expect(page.locator('.gallery-2, .gallery-3').first()).toBeVisible()
+    expect(await gallery.locator('figure').evaluateAll(cards => cards.flatMap(card => {
+      const img = card.querySelector('img')!, caption = card.querySelector('figcaption')!
+      const photo = img.getBoundingClientRect(), label = caption.getBoundingClientRect()
+      const link = caption.querySelector('a')?.getBoundingClientRect()
+      return photo.height > 0 && label.top >= photo.bottom - 1 &&
+        caption.scrollWidth <= caption.clientWidth && label.bottom <= card.getBoundingClientRect().bottom + 1 &&
+        (!link || (link.height >= 44 && link.bottom <= label.bottom + 1)) ? [] : [img.alt]
+    }))).toEqual([])
+    await layout(page)
+  }
   if (['width-390', 'width-1440'].includes(info.project.name) && font === 'medium' && ['home', 'today'].includes(view) || info.project.name === 'width-320' && font === 'large' && ['home', 'info'].includes(view)) {
     await page.screenshot({ path: info.outputPath(`preview-${view}-${font}.png`) })
   }

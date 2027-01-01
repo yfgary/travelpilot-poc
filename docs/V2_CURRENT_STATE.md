@@ -2,6 +2,12 @@
 
 Last updated 01/01/2027 (Hong Kong)
 
+## 01/01/2027 — poc.50 mobile photo captions, local QA
+
+[PR #25](https://github.com/yfgary/travelpilot-poc/pull/25) merged as 670f533. [Pages](https://github.com/yfgary/travelpilot-poc/actions/runs/53107981073) passed 3,655 tests and five smoke checks for .49.
+
+For issue #22 item 10, .50 moves captions and source links below mobile photos through 700px across trips. The desktop overlay stays in place. Only the shared itinerary CSS fingerprint changed in the runtime baseline. Both builds and Pages verification passed locally. Chromium 143 passed 35 focused tests over five widths, three font sizes and three trips. D2 also checked at 700 and 701px. No trip data or assets changed. User acceptance remains open.
+
 ## 01/01/2027 — poc.49 daytime castle photograph
 
 The user authorized one further change followed by merging PR #25 to the POC after validation. Draft 13 adds the approved 960 × 640 JPEG for D2 and the castle Place. D1 and the projection Place retain their night photograph. Both builds carry the image locally. The isolated review alone references the new candidate. No published trip, production, service, booking or timing changes.

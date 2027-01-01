@@ -1,5 +1,9 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 01/01/2027 — poc.50 mobile photo captions, local QA
+
+The latest verified deployment is .49 at 670f533. The mobile gallery change is on ui/poc50-mobile-gallery locally. Check GitHub for a later draft before continuing. The prior merge approval covered PR #25 only. No published data changes.
+
 ## 01/01/2027 — PR #25 release scope
 
 The user authorized the extra castle daylight change followed by a POC merge. Check the latest PR #25 head and Pages run. The Japan review route uses draft 13, while the normal account route still reads published trip data. Do not infer approval for Supabase, production or Step 15D.

@@ -93,7 +93,7 @@
   .highlights-grid, .accommodation-grid { grid-template-columns: 1fr; }
   .day-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .day-gallery figure { min-height: 6rem; }
-  .day-gallery.gallery-3 figure:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; }
+  .day-gallery.gallery-3 figure:first-child { grid-column: 1 / -1; grid-row: auto; }
   .day-gallery.gallery-1 figure { aspect-ratio: 16 / 9; }
   .timeline-row { grid-template-columns: minmax(0, 1fr); padding-left: 0.8rem; gap: 0.35rem; }
   .timeline-row::before { left: 0; }
@@ -158,11 +158,18 @@
   .day-jump button { width: 8.6rem; }
   .day-content, .itinerary-day > summary { padding: .7rem; }
   .day-gallery.gallery-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .day-gallery.gallery-3 figure:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; }
-  .day-gallery.gallery-3 figure:not(:first-child) { aspect-ratio: 4 / 3; }
-  .day-gallery.gallery-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .day-gallery.gallery-2 figure { aspect-ratio: 4 / 3; height: auto; }
-  .day-gallery.gallery-2 figure:first-child { aspect-ratio: 4 / 3; }
+  .day-gallery.gallery-3 figure:first-child { grid-column: 1 / -1; grid-row: auto; }
+  /* Keep captions and attribution links clear of the photo at every text size. */
+  .day-gallery.gallery-1 figure, .day-gallery.gallery-2 figure, .day-gallery.gallery-3 figure {
+    display: flex; flex-direction: column; aspect-ratio: auto; background: #f3f8fb;
+  }
+  .day-gallery img { position: static; height: auto; aspect-ratio: 4 / 3; }
+  .day-gallery.gallery-1 img, .day-gallery.gallery-3 figure:first-child img { aspect-ratio: 16 / 9; }
+  .day-gallery figcaption {
+    position: static; flex: 1; display: flex; flex-direction: column;
+    background: none; color: var(--tp-deep); padding: .4rem .55rem; font-size: .8rem;
+  }
+  .day-gallery figcaption a { margin: auto 0 0; color: #075e90; }
   .timeline-row::before { left: 0; }
 }
 
