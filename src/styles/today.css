@@ -87,3 +87,30 @@
 
 /* Shared five-day comparison needs the full operational grid width. */
 .today-five-day-weather { grid-column: 1 / -1; min-width: 0; }
+
+.today-day-summary h3 { margin:.8rem 0 .35rem; font-size:.95rem; }
+.today-travel { margin-top:.75rem; padding:.7rem .85rem; background:#eff8fd; border-radius:12px; color:#194e74; }
+.today-travel h3 { margin-top:0; }
+.today-travel ol, .today-day-summary .today-highlights { list-style:none; margin:0; padding:0; }
+.today-travel li { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:.75rem; padding:.35rem 0; }
+.today-travel li + li { border-top:1px solid #cde2ef; }
+.today-travel strong { min-width:3.5em; font-size:1.1rem; font-variant-numeric:tabular-nums; }
+.today-travel span { flex:1 1 10rem; }
+.today-travel b { display:inline-block; font-size:.8rem; margin-right:.45rem; padding:.1rem .4rem; border-radius:6px; background:#d9ecf7; }
+.today-travel summary { padding:.65rem 0; cursor:pointer; font-weight:700; font-size:.9rem; }
+.today-highlights { display:flex; flex-wrap:wrap; gap:.35rem .85rem; color:#205f56; }
+
+.today-route { display:grid; gap:.8rem; min-width:0; align-items:start; grid-template-columns:minmax(0,1fr); }
+.today-route .today-card { padding:.9rem; }
+.today-route .today-place-type { display:inline-block; background:#ddf4e9; color:#135236; font-weight:700; padding:.2rem .6rem; border-radius:8px; }
+.today-route .today-planned-time { font-size:.95rem; color:#245479; }
+.today-route .today-next-stop h2 { font-size:1.25rem; }
+.today-route .today-navigation h2 { font-size:.96rem; }
+.today-navigation > .itinerary-action { display:flex; justify-content:center; min-height:48px; margin-top:.6rem; color:#115939; background:#edf9f2; border-color:#48926e; }
+.today-route .today-hard-cuts { border-top:4px solid #c38118; }
+.today-route .today-hard-cut { margin-top:.45rem; padding:.65rem; }
+.today-route .today-hard-cut h3 { font-size:1rem; }
+.today-route .today-hard-cut p { margin:.18rem 0; font-size:.9rem; }
+.today-route .today-hard-cut .today-kicker { font-size:1rem; font-variant-numeric:tabular-nums; color:#253e52; }
+.today-route [data-upcoming] { border-left:5px solid #be521d; }
+@media (min-width:900px) { .today-route:has(> :nth-child(2)) { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); } }

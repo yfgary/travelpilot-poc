@@ -43,11 +43,23 @@ export function automaticPosition(items: readonly TimelineItem[], time: number |
   const next = timed.find((entry) => entry.start > clockValue && (!previous || entry.index > previous.index))
   return { previous: previous?.item ?? null, current: null, next: previous ? items[previous.index + 1] ?? null : next?.item ?? null, index: previous?.index ?? -1 }
 }
+// A rental booking shared across legs identifies the supplier, not each destination.
+// Keep explicit item targets, places and stays, even for a shared vehicle.
+function legTransport(snapshot: TripSnapshot, item: TimelineItem) {
+  const transport = snapshot.transport.find(entry => entry.id === item.transportId)
+  if (item.type === 'travel' && transport?.type === 'car') {
+    let legs = 0
+    for (const day of snapshot.days) for (const other of day.timeline) {
+      if (other.type === 'travel' && other.transportId === transport.id && ++legs > 1) return undefined
+    }
+  }
+  return transport
+}
 export function resolveTodayStop(snapshot: TripSnapshot, item: TimelineItem): TodayStop | undefined {
   const target = snapshot.navigationTargets.find((target) => target.id === item.navigationTargetId)
   const place = snapshot.places.find((place) => place.id === item.placeId)
   const stay = snapshot.accommodations.find((stay) => stay.id === item.accommodationId)
-  const transport = snapshot.transport.find((transport) => transport.id === item.transportId)
+  const transport = legTransport(snapshot, item)
   const candidates = [
     ...(target ? [{ entity: target, name: target.title, target }] : []),
     ...(place ? [{ entity: place, name: place.name }] : []),
@@ -64,7 +76,7 @@ export function resolveTodayStop(snapshot: TripSnapshot, item: TimelineItem): To
 export function resolveTodayNavigation(snapshot: TripSnapshot, item: TimelineItem): NavigationTarget | undefined {
   const explicit = snapshot.navigationTargets.find((target) => target.id === item.navigationTargetId)
   if (explicit) return explicit
-  const transport = snapshot.transport.find((transport) => transport.id === item.transportId)
+  const transport = legTransport(snapshot, item)
   return transport?.navigationTargetIds.flatMap((id) => { const target = snapshot.navigationTargets.find((target) => target.id === id); return target ? [target] : [] })[0]
 }
 export function deriveToday(snapshot: TripSnapshot, day: TripDay, now: Date, manualId?: string | null) {
@@ -80,7 +92,7 @@ export function deriveToday(snapshot: TripSnapshot, day: TripDay, now: Date, man
   const forward = activities.slice(Math.max(0, position.current ? position.index : position.index + 1))
   const candidates = forward.flatMap((entry) => entry.stop ? [entry.stop] : [])
   const nextStop = candidates.find((stop) => !stop.item.optional && !stop.item.bonus) ?? candidates[0]
-  const navigation = forward.find((entry) => entry.navigation && !entry.item.optional && !entry.item.bonus)?.navigation ?? forward.find((entry) => entry.navigation)?.navigation
+  const guidance = forward.find((entry) => entry.navigation && !entry.item.optional && !entry.item.bonus) ?? forward.find((entry) => entry.navigation)
   const hardCuts = dayHardCuts(snapshot, day).map((cut) => ({ cut, instant: hardCutInstant(cut, snapshot, day) }))
     .sort((a, b) => (a.instant ?? Infinity) - (b.instant ?? Infinity) || b.cut.priority - a.cut.priority || ['critical', 'warning', 'info'].indexOf(a.cut.severity) - ['critical', 'warning', 'info'].indexOf(b.cut.severity) || a.cut.id.localeCompare(b.cut.id))
   const stayId = day.accommodationId ?? [...day.timeline].reverse().find((item) => item.accommodationId)?.accommodationId
@@ -88,5 +100,5 @@ export function deriveToday(snapshot: TripSnapshot, day: TripDay, now: Date, man
   const finalStop = [...activities].reverse().find((entry) => entry.stop)?.stop
   const driving = [...day.timeline.flatMap((item) => item.transportId ? [item.transportId] : []), ...[...day.optionalContent, ...day.backupContent].filter((ref) => ref.type === 'transport').map((ref) => ref.id)]
     .some((id) => snapshot.transport.some((transport) => transport.id === id && transport.type === 'car'))
-  return { day, actualToday, manual, position, activities, nextStop, navigation, hardCuts, accommodation, finalStop, driving }
+  return { day, actualToday, manual, position, activities, nextStop, navigation: guidance?.navigation, navigationItem: guidance?.item, hardCuts, accommodation, finalStop, driving }
 }

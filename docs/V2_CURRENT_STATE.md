@@ -2,6 +2,14 @@
 
 Last updated 01/01/2027 (Hong Kong)
 
+## 01/01/2027 — poc.52 Today navigation and time limits
+
+PR #27 passed 3,665 checks at ea09836 (.51). The .52 update moves navigation and canonical time limits above the daily summary, labels separate parking links by activity, and removes shared car booking fallbacks on individual legs. No schema, trip data, service or asset changes. Initial local testing exposed a transport link regression (10 failures). After restricting the filter to shared travel legs, all 80 focused checks passed across five widths. Both builds and Pages verification passed. Verify the new PR head and Pages workflow separately.
+
+## 01/01/2027 — poc.51 Today transport summary
+
+PR #26 merged at efccaa4 (.50). The .51 Today summary shows the first two required travel entries in timeline order and expands the remainder. It preserves exact endpoint time zones, labels linked modes, and keeps highlights and daily cautions visible. Optional and Bonus entries stay in the full list. No inference of wheels-up or driving time from check-in or pickup. Only TodayMode.tsx and today.css changed at runtime. Both Pages builds and artifact verification passed locally. Chromium passed 55 focused checks at 320, 390, 430, 1024 and 1440px across three trips.
+
 ## 01/01/2027 — poc.50 mobile photo captions, local QA
 
 [PR #25](https://github.com/yfgary/travelpilot-poc/pull/25) merged as 670f533. [Pages](https://github.com/yfgary/travelpilot-poc/actions/runs/53107981073) passed 3,655 tests and five smoke checks for .49.
