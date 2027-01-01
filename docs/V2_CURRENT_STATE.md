@@ -2,6 +2,10 @@
 
 Last updated 02/01/2027 (Hong Kong)
 
+## 02/01/2027 — poc.60 place guides for item 23
+
+Review draft 16 covers all 37 places including the untimed Nawate Bonus. Each guide has five two-paragraph sections and at least four tips. The review adds 23 official source records and corrects the projection closing time to 21:30. The D1 visit stays at 20:20–21:00. Only review data changed in the app. The shared renderer, other trips, bookings and publication state are unchanged.
+
 ## 02/01/2027 — poc.57–59 camera playback, fares and rest stops
 
 PR #30 passed 3,700 checks at 834fc6b for .56. The combined .59 build includes the .57 camera changes, .58 Bonus and segment charges, and .59 route notes. Review draft 15 adds conditional rest information on 13 more legs. D2 and the existing D7 and D8 outbound advice remain intact. All 17 driving legs have rest guidance, excluding vehicle collection. Timings, publication flags and the normal trip remain unchanged.

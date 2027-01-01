@@ -2605,5 +2605,800 @@
       }
     ],
     "routeScope": "Conditional planning only. Retain existing D2, D7 outbound and D8 eastbound guidance. Collection is not a driving leg. Recheck snow, opening and restrictions on each day."
+  },
+  "placeGuides60": {
+    "priorCandidateSha256": "03afbd92edb0c754fffb7ab95c39e3b14b001bdfc19fc261a7cfb2d32a5abfb4",
+    "reviewedOn": "2027-01-02",
+    "scope": "Item 23. Six authored sections for 37 places. Earlier facts retained as historical evidence. Site interpretation and viewing suggestions are editorial. Check seasonal operations before travel.",
+    "previous": [
+      {
+        "id": "jp27-place-matsumoto-castle",
+        "fields": {
+          "longDescription": "松本城的天守外觀以黑白對比及護城河景觀見稱；現存建築為五重六階，而非現代仿古的觀景塔。參觀可先從外圍辨認天守羣，再留意登城後木構空間與防禦用途的關係。\n\n官方普通開城時間08:30–17:00，最後入城16:30；成人電子日時指定票¥1,200、即日紙票¥1,300，核對日為11/10/2026。登城約140級樓梯、最陡61度，無升降機並須脫鞋；樓梯禁止拍攝。2027臨時營運公告仍須出發前確認。",
+          "whyVisit": "白天入天守可觀察木構與城內空間，與前一晚外牆光影觀賞分開；登樓須能應付陡梯。",
+          "history": "1590年代石川氏大規模整備城郭與天守。明治後曾面臨拆除及傾斜危機，靠地方保存運動及修復才保留至今；五棟天守建築1952年按現行制度指定為國寶。",
+          "localImportance": "係日本少數現存天守之一，也是研究戰國末期城郭發展的重要實物。",
+          "takeaway": "由黒門入城；天守無升降機、需脫鞋，樓梯不准拍攝，不能把外圍散步視作已登城。",
+          "whatToSee": [
+            "護城河與天守外觀",
+            "天守內木構與六層空間",
+            "約140級、最陡61度的樓梯（注意腳下）"
+          ],
+          "sourceIds": [
+            "jp27-source-matsumoto-castle",
+            "jp27-source-draft-matsumoto-castle",
+            "jp27-source-followup-matsumoto-castle"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-matsumoto-projection",
+        "fields": {
+          "longDescription": "光影活動以松本城天守與石垣為投影背景，不等於晚間開放天守內部參觀。官方公佈本季為2026年12月12日至2027年2月14日，每晚18:00–22:00，免費觀賞；節目分季節更換，現場觀賞不必把所有場次看完。\n\nD1 預留 20:20–21:00 睇光雕投影，實際到場時間視乎列車同酒店入住進度。呢段時間並非預約時段，延誤或疲倦可跳過。活動如有變動，以主辦單位當日公告為準。",
+          "whyVisit": "D1約19:46到松本後正常天守已關，但18:00–22:00仍可看投影；航班或JR延誤就即時取消。",
+          "takeaway": "夜間活動只補充城市氣氛，真正建築體驗留D2日間。",
+          "whatToSee": [
+            "天守外牆與石垣投影",
+            "護城河附近完整視角"
+          ],
+          "sourceIds": [
+            "jp27-source-matsumoto-projection",
+            "jp27-source-projection-ja",
+            "jp27-source-draft-matsumoto-projection"
+          ],
+          "closing": "22:00"
+        }
+      },
+      {
+        "id": "jp27-place-karuizawa-outlet",
+        "fields": {
+          "longDescription": "這是輕井澤車站旁的購物設施，官方資訊分列店舖、餐飲、設施服務與停車指引。行程可先按想買的品類選區域，避免在廣闊商場反覆走回頭路；不是以文化財參觀為主的景點。\n\n冬季購物應把用餐、停車及回車位置一起安排。網站當前營業時間不代表2027年1月每間店的時間，本草稿不新增保證；優惠、庫存與個別店營業需臨行確認。",
+          "whyVisit": "一次過處理品牌、戶外用品、生活雜貨同餐飲，避免後面晚晚搵商場。",
+          "takeaway": "呢站係行程物流站，15:30離開Hard Cut比逛完整個Mall重要。",
+          "whatToSee": [
+            "先攻最想買品牌",
+            "留意開放式商場冬季保暖"
+          ],
+          "sourceIds": [
+            "jp27-source-karuizawa-outlet",
+            "jp27-source-draft-karuizawa-outlet"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-shiraito",
+        "fields": {
+          "longDescription": "白絲瀑布位於湯川源頭，地下水沿約70米寬、約3米高的巖壁流出，特色是許多細白水線，而非單一高落差瀑布。欣賞時可留意沿巖壁分佈的出水位置及瀑布整體弧形。\n\n這是短程自然觀察點，冬季步道條件須現場確認。來源介紹的是瀑布地形，不保證指定日期結冰、積雪或有夜間活動；本草稿不加入未核實的冬季演出或通行承諾。",
+          "whyVisit": "自然景觀回報高而停留短，但現已降為D2 Backup；只有Highland Way路況安全、時間非常鬆先考慮。",
+          "takeaway": "白絲瀑布本質係一個大型地下水出口。",
+          "whatToSee": [
+            "完整橫向水簾",
+            "岩縫滲水與冰柱",
+            "雪地、綠苔與流水層次"
+          ],
+          "sourceIds": [
+            "jp27-source-shiraito",
+            "jp27-source-draft-shiraito"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-onioshidashi",
+        "fields": {
+          "longDescription": "鬼押出園以岩石景觀與步行遊園為主，官方網站另列入園、交通及季節營運資訊。參觀重點是沿園內路線觀察不同形態的巖羣與山地環境，不宜把全區視為平坦的短捷徑。\n\n官方目前普通成人入園¥700，08:00–17:00、最後入園16:30；但明示季節可改時或休園，並非保證2027年1月運作。原有火山年代敘述未在這輪重核，出發前另查冬季步道及道路狀態。",
+          "whyVisit": "景觀類型同古城、雪村、溫泉完全不同，但現只做D2 Backup，唔應該為佢壓縮Outlet或千曲入住時間。",
+          "takeaway": "成個園區係1783年火山災害留低的地表記錄。",
+          "whatToSee": [
+            "熔岩裂縫與扭曲形狀",
+            "淺間山方向",
+            "雪覆熔岩黑白對比"
+          ],
+          "sourceIds": [
+            "jp27-source-onioshidashi",
+            "jp27-source-draft-onioshidashi",
+            "jp27-source-followup-onioshidashi"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-obuse",
+        "fields": {
+          "longDescription": "小布施觀光協會把栗子商店、北齋館及中心街區串連為步行路線。這個項目代表街區漫步，不是一張門票涵蓋的單一景點；可按商店與館舍位置，把購物、休息及文化參觀分開安排。\n\n慄之小徑與街區適合慢行，冬季仍需顧及路面及店舖各自的營業時間。不要因官方推薦路線而假定所有商店同時開門；原定行程時段不因這份內容補充而改動。",
+          "whyVisit": "主角係街景、栗菓子同地方食物；唔需要為美術館犧牲溫泉旅館節奏。",
+          "takeaway": "小布施可以用「栗子＋北齋＋町家」去理解。",
+          "whatToSee": [
+            "栗之小徑",
+            "町屋與庭園",
+            "栗おこわ／栗菓子"
+          ],
+          "sourceIds": [
+            "jp27-source-obuse",
+            "jp27-source-draft-obuse"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-hokusai",
+        "fields": {
+          "longDescription": "北齋館以葛飾北齋作品為核心，收藏與展示涵蓋畫作、版畫及祭屋臺天井繪。除了熟悉的版畫形象，也可留意龍、鳳凰及波浪題材，理解北齋晚年與小布施的連結。\n\n官方「北斎づくし」後期為09/12/2026–17/01/2027，涵蓋原定11/01/2027到訪日；成人¥1,200，09:00–17:00、最後入館16:30。作品會因保存需要換展，仍須查看臨時公告；不新增活動預約或改動原有時段。",
+          "whyVisit": "以北齋作品、版畫與肉筆畫了解其藝術面貌，配合小布施街區及岩松院參觀。",
+          "history": "北齋晚年多次受高井鴻山邀請到小布施，留下肉筆畫及祭屋台天井畫。",
+          "takeaway": "本次旅程日期落在已公布展期內；個別作品會因保存需求換展，不保證每件名作同時展示。",
+          "whatToSee": [
+            "北斎づくし當期展覽",
+            "富嶽三十六景、瀑布及橋樑版畫題材（按展期換展）",
+            "肉筆畫及祭屋臺天井繪收藏"
+          ],
+          "sourceIds": [
+            "jp27-source-hokusai",
+            "jp27-source-draft-hokusai",
+            "jp27-source-followup-hokusai"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-oranche",
+        "fields": {
+          "longDescription": "Oranche是中野地區的農產直賣設施，可認識當地蔬果及農產，而不是固定菜單的景點餐廳。官方觀光介紹把它列為地方購物點，適合在路程中補充食品或查看當季產品。\n\n一月的實際供應取決於季節及當日入貨，不保證夏秋水果或特定低價品。若購買需要冷藏的食品，要考慮車程和住宿保存條件；本草稿不新增任何未核實單價。",
+          "whyVisit": "比純旅客手信店更接近地方日常價錢與農產；順路去澀溫泉前補貨。",
+          "takeaway": "中野係長野重要水果與菇菌產地，Oranche係最直接的地方農產窗口。",
+          "whatToSee": [
+            "菇菌與蘋果",
+            "地元加工品",
+            "當日100円市／新鮮農產（如有）"
+          ],
+          "sourceIds": [
+            "jp27-source-oranche",
+            "jp27-source-draft-oranche"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-shibu-onsen",
+        "fields": {
+          "longDescription": "澀溫泉以溫泉街及九座共同浴場見稱，共同浴場由地方維護，並非路過旅客可自由進入的免費設施。官方說明住宿旅客可經旅館取得巡湯安排，實際資格與使用方法應向入住旅館確認。\n\n散步可看街巷與浴場外觀，再按旅館指引決定是否巡湯。不要把「九湯」理解為必須全部泡完，也不要向未確認的日遊旅客承諾取匙資格；原住宿及晚餐安排保持不變。",
+          "whyVisit": "今程唯一真正「住在溫泉街入面」的傳統體驗，日落前後穿浴衣慢行最有氣氛。",
+          "takeaway": "澀溫泉重點係住客身份帶來的溫泉街生活體驗。",
+          "whatToSee": [
+            "石板街與木造旅館",
+            "九個外湯不同泉源",
+            "祈願印章"
+          ],
+          "sourceIds": [
+            "jp27-source-shibu",
+            "jp27-source-draft-shibu-onsen"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-ganshoin",
+        "fields": {
+          "longDescription": "巖松院的觀看重點是北齋天井繪「八方睨み鳳凰図」，作品覆蓋約21疊的空間，從不同位置觀看可感受鳳凰視線的構圖效果。它與北齋館是不同場所：前者在寺院中看固定大幅作品，後者看館藏與展覽。\n\n11/10/2026核對官方一般拝觀料為¥600，不沿用舊¥500；12月至3月通常09:30–15:30，仍須查當日正式開門公告。個人參拜約40分鐘，本堂禁止拍攝、飲食與通話；法會或臨時休館可能改變安排。",
+          "whyVisit": "近距離仰看北齋天井鳳凰圖，與北齋館的展覽形成不同觀看方式。",
+          "takeaway": "一般參拜約40分鐘；本堂禁止拍攝、飲食、通話與喧嘩，不能把冬季時間套用夏季開門表。",
+          "whatToSee": [
+            "本堂天井八方睨み鳳凰図",
+            "開門30分鐘後起、每半小時一次的日語解說（有例外）",
+            "本堂其他展示及庭園"
+          ],
+          "sourceIds": [
+            "jp27-source-obuse",
+            "jp27-source-draft-ganshoin",
+            "jp27-source-followup-ganshoin"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-snow-monkey",
+        "fields": {
+          "longDescription": "野猿公苑觀察的是自由活動的野生猴羣，不是動物園定時表演。冬季可觀察牠們在寒冷環境中的行為，但到場數目、出現時間及是否浸溫泉都不能保證；保持距離，不餵食、不觸摸。\n\n官方冬季11月至3月09:00–16:00，建議關門前30分鐘到達，並未公告15:30是嚴格最後入場時間。2026/12/01起成人一般入苑¥1,000，Web指定日期票¥880；12月至4月Web票有優先入苑安排，但不能保證猴群必定出現或沒有等候。天氣、野生猴群或人數管制可能導致臨時改變安排，出發前再查官方。",
+          "whyVisit": "雪地步行＋野生動物觀察係今程獨特體驗；真正限制係結冰步道、猴群行動及官方臨時開閉園。",
+          "takeaway": "這是野生動物觀察，不是保證「雪猴浸溫泉」表演。",
+          "whatToSee": [
+            "雪地林道",
+            "猴群自然互動",
+            "溫泉邊活動（不保證入浴）"
+          ],
+          "sourceIds": [
+            "jp27-source-snow-monkey",
+            "jp27-source-draft-snow-monkey",
+            "jp27-source-followup-snow-monkey",
+            "jp27-source-gpt6-snow-monkey-fee-table"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-aeon-suzaka",
+        "fields": {
+          "longDescription": "AEON Mall須坂是餐飲、購物及旅途補給的室內設施，官方網站提供各店與服務資訊。它在行程中的功能是休息和採買，與須坂歷史街區的文化參觀不同。\n\n可先確認想用的餐廳及商店所在區域，減少反覆行走。店舖和餐飲營業可能不同，本草稿不把網站當前全館時間套用到2027年，也不新增未核實的商場歷史。",
+          "whyVisit": "前幾日多是旅遊小鎮與溫泉街，留長一點Mall時間可用較貼近當地的價格補貨，也避開傍晚戶外低溫。",
+          "sourceIds": [
+            "jp27-source-aeon-suzaka",
+            "jp27-source-draft-aeon-suzaka"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-suzaka-kura",
+        "fields": {
+          "longDescription": "須坂觀光協會以「蔵の町並み」介紹保留倉房及老建築的街區，地方發展與養蠶、製絲產業有關。街上觀看重點是倉房牆面、商家尺度及仍在使用的建築，而非必須逐棟入內。\n\n冬季漫步可縮短路線，選擇公開開放的設施停留；私人建築不可因歷史外觀而自行進入。個別館舍與店舖時間待臨行確認，本草稿不新增未查證的建築年份。",
+          "whyVisit": "同AEON同市，繞路少；用30–45分鐘補一個生活化舊街，而唔壓縮主Shopping。",
+          "sourceIds": [
+            "jp27-source-suzaka",
+            "jp27-source-draft-suzaka-kura"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-hakuba-iwatake",
+        "fields": {
+          "longDescription": "白馬巖嶽冬季官方頁把雪場、山上景觀及設施資訊分開列示。這是受季節、積雪與索道營運影響的山地項目，不應用綠季的營業或體驗承諾冬季同樣可用。\n\n核對日11/10/2026，冬季票頁仍列2025–26季，綠季¥2,900亦不證明2027冬季價格。本草稿不保留未獲當季確認的數字；到訪前核對2026–27觀光票、運行時間及天氣停運公告，不把網頁可讀視作運行保證。",
+          "whyVisit": "北阿爾卑斯視野回報極高；但風、雲量與Gondola運行會直接影響價值，所以Weather Score同官方運行狀態要一齊看。",
+          "takeaway": "「岩岳＝整個Resort；MOUNTAIN HARBOR＝山頂其中一個觀景點」。",
+          "whatToSee": [
+            "Gondola上山視野",
+            "白馬三山全景",
+            "MOUNTAIN HARBOR",
+            "WHITE PARK雪地活動"
+          ],
+          "sourceIds": [
+            "jp27-source-iwatake",
+            "jp27-source-iwatake-rates",
+            "jp27-source-draft-hakuba-iwatake",
+            "jp27-source-followup-hakuba-iwatake"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-hida-no-sato",
+        "fields": {
+          "longDescription": "飛驒之裏把舊民居移築成戶外民俗展示，可比較合掌屋與其他地方民居的屋頂、生活空間和農具。觀看重點不只外觀拍照，也包括爐火、工作器具及屋內如何適應山地生活。\n\n這與仍有人居住的白川鄉村落不同：前者是展示設施，後者是生活聚落。冬季留意屋與屋之間步道狀態；館內可進入範圍及活動以現場公告為準。",
+          "whyVisit": "D5很早到高山先加；唔為呢個Backup變成夜間長途駕駛。",
+          "sourceIds": [
+            "jp27-source-takayama-tourism",
+            "jp27-source-draft-hida-no-sato"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-yatai-kaikan",
+        "fields": {
+          "longDescription": "屋臺會館位於櫻山八幡宮一帶，輪換展出秋季高山祭的實物屋臺。館內觀看可留意雕刻、金工與裝飾如何集中在可移動的祭典車體上，而不是把它們當成一般模型。\n\n展品會輪替，不能保證指定屋臺於一月展出。室內觀看不等於遇上祭典巡遊；這次行程是常設參觀，沒有新增任何一月祭典活動。",
+          "whyVisit": "補完整高山祭文化，適合作D5/D8時間鬆時Backup。",
+          "sourceIds": [
+            "jp27-source-takayama-tourism",
+            "jp27-source-draft-yatai-kaikan"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-shirakawago",
+        "fields": {
+          "longDescription": "白川鄉荻町屬1995年列入世界遺產的合掌造聚落之一。建築形式與山地環境、農村社會及養蠶經濟共同相關，不只是一種陡屋頂的拍照造型；觀察時可看屋頂、樓層與聚落佈局。\n\n村內仍有住戶生活，只進入明確開放的館舍並遵從拍照及道路規定。D6保持白川鄉，不因這份草稿或天氣敘述調換到其他日；雪況與各設施開放仍須當日確認。",
+          "whyVisit": "冬季厚雪令合掌屋結構原因一眼可見；配合和田家內部與荻町展望台三個尺度，先真正理解聚落。",
+          "history": "荻町與五箇山合掌造聚落1995年列入UNESCO世界文化遺產。大型茅葺屋頂上層過去亦支援養蠶等生產活動。",
+          "localImportance": "世界遺產重點係「聚落整體＋傳統建築＋持續生活」，不是單獨一間打卡屋。",
+          "takeaway": "白川鄉係建築點樣配合氣候、農業與生活的完整系統。",
+          "whatToSee": [
+            "村內近距離合掌屋與水渠",
+            "和田家內部木架",
+            "荻町展望台全村構圖",
+            "尊重私人物業與居民生活"
+          ],
+          "sourceIds": [
+            "jp27-source-shirakawago",
+            "jp27-source-shirakawago-access",
+            "jp27-source-draft-shirakawago"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-wada-house",
+        "fields": {
+          "longDescription": "和田家是荻町大型合掌造民居及重要文化財，家族歷史與村中行政、關卡及硝石交易有關。參觀可從室內生活尺度與上層空間理解合掌屋用途，補足外面只看屋頂的印象。\n\n官方介紹和田家曾任村中名主、關所職務並經營硝石交易；現在仍有人居住，僅公開一、二樓。11/10/2026核對成人¥400、現金支付，通常09:00–17:00且不定休；尊重非公開生活空間。",
+          "whyVisit": "進屋看合掌家屋內部，與在村外拍攝屋頂的體驗不同。",
+          "history": "和田家在江戶時代擔任村中名主及關所職務，並經營硝石交易；官方介紹其為村內大型合掌家屋之一。",
+          "localImportance": "國家重要文化財，同時仍是有人居住的家屋，保育與日常生活並存。",
+          "takeaway": "只進入公開區域，尊重仍居住的家人；備現金，不能假定不定休代表每天開放。",
+          "whatToSee": [
+            "開放參觀的一樓與二樓",
+            "二樓所見村落景觀",
+            "合掌家屋內部空間"
+          ],
+          "sourceIds": [
+            "jp27-source-wada",
+            "jp27-source-draft-wada-house",
+            "jp27-source-followup-wada-house"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-ogimachi-view",
+        "fields": {
+          "longDescription": "展望臺位於荻町城跡一帶，從較高位置看合掌屋羣、農地與山谷關係。這個視角有助理解聚落佈局，與村內街道近看民居互補，不需要把每個屋頂當成獨立打卡點。\n\n官方另有展望臺停車場自2023年12月28日起封閉的公告；不能據此安排開車直達停車。步行或接駁方式及冬季通行須另查，本草稿不新增車輛導航目標或固定接駁時間。",
+          "whyVisit": "先在村內步行、入和田家，最後上展望台由高位總結整個聚落，會比只影一張全景有意思。",
+          "takeaway": "展望台把「一間屋」變成「一個聚落系統」。",
+          "whatToSee": [
+            "合掌屋屋脊方向",
+            "村內道路與田地",
+            "山谷與聚落尺度"
+          ],
+          "sourceIds": [
+            "jp27-source-shirakawago",
+            "jp27-source-shirakawago-access",
+            "jp27-source-draft-ogimachi-view"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-shinhotaka",
+        "fields": {
+          "longDescription": "新穗高纜車以兩層車廂及海拔逾二千米的山景見稱，旅程的核心是索道上山與展望，而不是保證可進行任意山地步行。乘車前應看清各段服務狀態與山上可開放範圍。\n\n山區強風、天氣與維修可影響營運，不能憑前一日天氣或相機畫面保證開車。D7保持新穗高，原有時間不改；實際可達範圍以運營方當日公告為準。",
+          "whyVisit": "非登山客亦可以安全接近2,000米以上高地視野；D7固定去，但仍以官方Operation Status及Live Cam決定是否值得上山。",
+          "takeaway": "票種須分清第1＋第2線和第2線單獨票；先查運行公告，不能把購票頁可讀等同當日纜車運行。",
+          "whatToSee": [
+            "西穗高口展望台360度山景",
+            "雙層纜車",
+            "山脊與谷地高差",
+            "出發前先看官方Live Cam"
+          ],
+          "sourceIds": [
+            "jp27-source-shinhotaka",
+            "jp27-source-draft-shinhotaka",
+            "jp27-source-followup-shinhotaka"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-hirayu-no-mori",
+        "fields": {
+          "longDescription": "平湯之森以多座露天浴池為主要特色，官方介紹各池溫度與混濁程度有所不同。這裏是泡湯休息項目，不是醫療療效承諾；依身體狀況選擇停留時間。\n\n使用前確認日歸入浴規則、男女區域及當日開放。冬天往返更衣與露天區注意溫差和地面；本草稿沒有新增票價、療效或2027年營業保證。",
+          "whyVisit": "如果新穗高完成得早、道路與體力都好，可將雪山觀景延伸成真正雪見露天溫泉。",
+          "sourceIds": [
+            "jp27-source-takayama-tourism",
+            "jp27-source-draft-hirayu-no-mori"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-bear-park",
+        "fields": {
+          "longDescription": "奧飛驒熊牧場為觀察熊的設施，官方提供園內活動與指定餵食安排。與野生猴觀察不同，這裡是管理設施中的動物參觀，任何餵食都要按園方指定方式進行。\n\n當前官網的小熊合照活動有2026年春至秋季期間，不能套用到2027年1月。舊來源網頁已失效，草稿改用經覈對的運營方網址；不承諾冬季可合照或所有活動開放。",
+          "whyVisit": "只有對熊展示有興趣、D7時間非常鬆先去，優先級低過新穗高與冬季道路安全。",
+          "sourceIds": [
+            "jp27-source-takayama-tourism",
+            "jp27-source-draft-bear-park"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-miyagawa",
+        "fields": {
+          "longDescription": "宮川朝市沿鍛冶橋到彌生橋一帶的宮川東岸展開，地方介紹列有農產、漬物及手作等攤販。它是早市與地方日常購物場景，不是固定清單的美食套餐。\n\n高山市朝市傳統整體可追溯1820年前後的桑市，1894年後有蔬菜市，並非指現時宮川河畔市集自1820年已在同址開設。官方冬季12–3月08:00–12:00，雪天攤檔通常比夏秋少，食物以味噌、漬物、餅等保存食品較具季節特色；實際出攤和售罄時間逐日變動。D8原定09:00–09:40不變。",
+          "whyVisit": "D8固定高山市區早段，節奏短而有生活感；冬季官方旅遊資料一般為08:00–12:00。",
+          "sourceIds": [
+            "jp27-source-takayama-tourism",
+            "jp27-source-draft-miyagawa",
+            "jp27-source-gpt6-miyagawa-winter-place"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-takayama-jinya",
+        "fields": {
+          "longDescription": "高山陣屋與1692年飛驒納入幕府直接管轄有關，是地方官署而非天守城堡。參觀可留意政務、司法及倉儲空間，理解統治制度如何落到日常行政。\n\n官方11月至3月開館08:45–16:30、最後入場16:00，普通個人¥500；核對日11/10/2026。室內須脫鞋，宜自備鞋袋；冬季無暖氣且不借拖鞋，年末年始、荒天及設施原因可能閉館。",
+          "whyVisit": "從辦公、審理及儲藏空間了解地方行政，比只看外牆更完整。",
+          "history": "1692年飛驒成為幕府直轄地，高山陣屋用作地方官署；至1868年幕府派任官員管治，之後仍作行政用途直到1969年。",
+          "localImportance": "從官署、審理與米倉等空間了解地方行政，而非以城堡天守為中心的參觀。",
+          "takeaway": "入屋脫鞋並自備鞋袋；冬季無暖氣、亦不借拖鞋，可備厚襪或室內鞋。",
+          "whatToSee": [
+            "政務及審理空間",
+            "保存的米倉",
+            "室內木構與疊敷空間"
+          ],
+          "sourceIds": [
+            "jp27-source-jinya",
+            "jp27-source-draft-takayama-jinya",
+            "jp27-source-followup-takayama-jinya",
+            "jp27-source-followup-jinya-history"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-sanmachi",
+        "fields": {
+          "longDescription": "高山古街保留城下町商人街的尺度，格子門窗、檐下水路及酒藏杉玉是觀察重點。商店、酒藏與街道仍承擔日常用途，不是一座收票進入的封閉博物館。\n\n散步時分清街道公共範圍與商家內部，試飲和消費依各店規則。中橋與酒藏可作爲路線上不同節點，但個別營業、品項與價格不在本次驗證範圍。",
+          "whyVisit": "D8用約80–90分鐘完整行一次，比之前幾日只在晚餐時經過更有意義。",
+          "takeaway": "高山古街反映城下町商業生活，而唔只是旅客手信街。",
+          "whatToSee": [
+            "古町家立面",
+            "中橋",
+            "酒藏杉玉",
+            "飛驒地元食品與手信"
+          ],
+          "sourceIds": [
+            "jp27-source-takayama-tourism",
+            "jp27-source-draft-sanmachi"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-hida-cave",
+        "fields": {
+          "longDescription": "飛驒大鐘乳洞官網介紹洞內約800米、分段通行，後段有較陡的上行，可按體力選擇出口。觀看重點是地下水與石灰岩形成的洞穴結構及鐘乳石，而不是把全程當成平路散步。\n\n官方冬季09:00–16:00受理、16:30閉館，成人¥1,100為大鐘乳洞與大橋收藏館共通票。05/08/2026公告第三洞改修、目標12月中旬，第一及第二洞照常；不把目標視作確定重開，2027到訪前再核對。",
+          "whyVisit": "觀察洞內岩石形態與高山地下環境，按體力選出口，不需走完全部洞段。",
+          "takeaway": "第二出口後有陡坡；第三洞曾因改修閉鎖，官方目標12月中旬不等於確認重開，2027須再查。",
+          "whatToSee": [
+            "當日開放的第一、第二洞",
+            "洞內岩石形態與照明",
+            "大橋收藏館（共通入場票）"
+          ],
+          "sourceIds": [
+            "jp27-source-hida-cave",
+            "jp27-source-draft-hida-cave",
+            "jp27-source-followup-hida-cave"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-hida-furukawa",
+        "fields": {
+          "longDescription": "飛驒古川這一區以瀨戶川水道及白壁土倉街景見稱，適合看水路、倉房與日常街區如何相連。它與高山三町是兩個不同城鎮，不應把照片或店鋪資料混用。\n\n官方說明錦鯉在深秋至初春移到越冬池，故一月不保證水道有魚。冬季可看白壁與街景，未補上不真實的錦鯉觀賞承諾；各店營業需另查。",
+          "whyVisit": "可以同1月15日三寺まいり一次完成；唔參加夜祭亦可用45–60分鐘日落前短行。",
+          "sourceIds": [
+            "jp27-source-hida-furukawa",
+            "jp27-source-draft-hida-furukawa"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-santera",
+        "fields": {
+          "longDescription": "三寺參拜是飛驒古川每年1月15日的傳統，涉及円光寺、真宗寺與本光寺，地方介紹將它連結到親鸞紀念及延續的參拜文化。它是當地節令活動，不等同普通夜間燈光園區。\n\n目前查到的具體燈燭時段屬於2026年活動，不把它寫成2027年已公佈安排。原行程日期不改，但2027年舉行方式、天氣與時間仍爲待覈實字段。",
+          "whyVisit": "一期一會價值高，但夜間駕駛安全、體力與2027正式活動時間優先；任何一項唔理想就取消。",
+          "history": "三寺まいり有超過200年傳統，每年1月15日參拜圓光寺、真宗寺、本光寺；亦與昔日飛驒女工返鄉盛裝參拜的歷史連結。",
+          "takeaway": "這是地方長期冬夜傳統，不是純燈飾活動。",
+          "whatToSee": [
+            "大和蠟燭",
+            "雪像燈火",
+            "三寺參拜",
+            "古川冬夜街景"
+          ],
+          "sourceIds": [
+            "jp27-source-santera",
+            "jp27-source-draft-santera"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-daio-wasabi",
+        "fields": {
+          "longDescription": "大王山葵農場以湧水種植山葵爲特色，官方歷史區分1915年構想、1917年開始開墾與其後長期開發。水路、種植地與農場形成過程比單純購買山葵產品更能解釋這個場所。\n\n參觀可看種植景觀並按店鋪實際營業選購；不要把1917年說成全場當年建成。季節種植外觀、食品供應及2027年營業待確認，沒有新增價格保證。",
+          "whyVisit": "真正重點係北阿爾卑斯雪水形成湧水，支援山葵農業，而唔只是山葵食品。",
+          "sourceIds": [
+            "jp27-source-daio",
+            "jp27-source-draft-daio-wasabi"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-aeon-matsumoto",
+        "fields": {
+          "longDescription": "AEON Mall松本在行程中承擔用餐、購物與補給功能，官網分列店鋪及服務。它與松本城的文化財體驗不同，可按需要選擇餐飲或採購，避免把全館購物當成必須完成的景點。\n\n官方目前顯示AEON STYLE（超市／直營區）09:00–22:00、晴庭／風庭／空庭專門店10:00–21:00，部分個別商店不同。D9原有09:30–11:00內，前30分鐘只應預期超市已營業，專門店約10:00後才開始；11:00離開Hard Cut不可讓購物擠走入油、還車及JR時間。2027年1月出發前再核對。",
+          "whyVisit": "呢站重點係物流而唔係觀光；11:00離開後要入油、還車、食午餐再搭13:56規劃班次。",
+          "sourceIds": [
+            "jp27-source-jr",
+            "jp27-source-draft-aeon-matsumoto"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-kumoba",
+        "fields": {
+          "longDescription": "雲場池的觀看重點是池水與周圍林木，官方介紹環池約一公里步道。不同季節的倒影與植被變化很大，冬季不應套用秋季紅葉照片的期待。\n\n這仍是備選自然漫步點，不因補充說明而獲得固定時段。冬季步道是否結冰或開放要現場確認；沒有新增天鵝或結冰景觀必定出現的承諾。",
+          "sourceIds": [
+            "jp27-source-karuizawa-outlet",
+            "jp27-source-draft-kumoba"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-ueda-castle",
+        "fields": {
+          "longDescription": "上田城由真田昌幸於1583年建造，官方介紹強調它的平城及河流地形關係。今天的城跡公園適合從遺址、城門與周邊地形理解城防，而不是尋找松本城式完整天守。\n\n這是原有備選地點，不新增強制繞道或時間。參觀設施開放範圍與冬季路面待查；不同建築重建年代需獨立覈實，不把所有現存建築都寫成1583年原物。",
+          "sourceIds": [
+            "jp27-source-karuizawa-outlet",
+            "jp27-source-draft-ueda-castle"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-yanagimachi",
+        "fields": {
+          "longDescription": "柳町與北國街道的商旅歷史有關，街區現有酒藏、麪包店與其他商家。觀看可以從街道寬度、連續店屋和現代經營理解古道如何保留在城市生活中。\n\n這裏是街區而非統一營業的場館，不能保證所有店同時開放。仍維持未定時備選身份，沒有新增餐飲預約、價格或一月營業承諾。",
+          "sourceIds": [
+            "jp27-source-karuizawa-outlet",
+            "jp27-source-draft-yanagimachi"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-hie-shrine",
+        "fields": {
+          "longDescription": "日枝神社與春季高山祭的祭祀關係，是理解高山祭典文化的另一處節點。這裏與秋祭屋臺會館的祭典背景不同，參拜時可先辨認社殿與周邊環境。\n\n一月訪問不等於參與春祭，不能承諾看到祭典屋臺巡行。遵守參拜及攝影範圍；本次未新增未經獨立覈實的創社年份與宗教傳說。",
+          "sourceIds": [
+            "jp27-source-takayama-tourism",
+            "jp27-source-draft-hie-shrine"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-hida-toshogu",
+        "fields": {
+          "longDescription": "飛驒東照宮的地方介紹連結金森氏與德川家康祭祀，並說明本殿及唐門等文化財。參觀重點是神社建築和高山地方統治歷史，不應與日枝神社或屋臺會館混爲同一設施。\n\n冬季訪問先確認可進入範圍，不爲原有備選點增加固定時段。較詳細的建築年代、雕刻故事及內部開放規則仍待逐項覈實，草稿不以一般東照宮資料替代當地事實。",
+          "sourceIds": [
+            "jp27-source-takayama-tourism",
+            "jp27-source-draft-hida-toshogu"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-hirayu-shrine",
+        "fields": {
+          "longDescription": "奧飛驒官方地區地圖列出平湯神社，其位置可與平湯民俗館一帶結合認識。它是原有備選參拜點，與平湯之森入浴設施是不同實體，導航和內容不可互相替代。\n\n本次來源能支持名稱與地區位置，但不足以證明創社年代、祭神沿革或特殊儀式。故不添加歷史傳說，保留未覈實標記；沒有新增固定參觀時間或門票。",
+          "sourceIds": [
+            "jp27-source-takayama-tourism",
+            "jp27-source-draft-hirayu-shrine"
+          ]
+        }
+      },
+      {
+        "id": "jp27-place-nawate",
+        "fields": {
+          "longDescription": "松本市官方觀光網站介紹，繩手通在松本城南側護城河與女鳥羽川之間，有青蛙造型和多種特色小店，並全年設為行人專用區。個別商店夜間開門時間不同；如果抵達時間太晚，只考慮路面散步，不假定商店營業。",
+          "whyVisit": "辦好入住後，如果仲有時間同體力，可以沿河行一小段，留意街口嘅青蛙造型。唔使為咗行完整條街而趕時間。",
+          "takeaway": "繩手通冇指定到訪時間。遇上列車延誤、天氣欠佳或者太攰，直接返酒店休息。",
+          "whatToSee": [
+            "青蛙主題街道入口",
+            "女鳥羽川與街道景觀"
+          ],
+          "sourceIds": [
+            "jp27-source-nawate-official"
+          ]
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "jp27-source-guide-matsumoto-castle-1",
+        "title": "松本城｜天守五棟結構",
+        "url": "https://www.matsumoto-castle.jp/about/tower/details",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-matsumoto-castle"
+        }
+      },
+      {
+        "id": "jp27-source-guide-karuizawa-outlet-1",
+        "title": "王子酒店｜購物廣場發展沿革",
+        "url": "https://www.princehotels.co.jp/press/2014/pdf/top_release_140630_04.pdf#page=9",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-karuizawa-outlet"
+        }
+      },
+      {
+        "id": "jp27-source-guide-onioshidashi-1",
+        "title": "鬼押出園｜熔岩步道圖",
+        "url": "https://www.princehotels.co.jp/amuse/onioshidashi/map/imgs/yuho_map.pdf#page=1",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-onioshidashi"
+        }
+      },
+      {
+        "id": "jp27-source-guide-hokusai-1",
+        "title": "北齋館｜上町祭屋台",
+        "url": "https://hokusai-kan.com/collection/kanmachi/",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-hokusai"
+        }
+      },
+      {
+        "id": "jp27-source-guide-hokusai-2",
+        "title": "北齋館｜東町祭屋台",
+        "url": "https://hokusai-kan.com/collection/higashimachi/",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-hokusai"
+        }
+      },
+      {
+        "id": "jp27-source-guide-oranche-1",
+        "title": "JA 中野市｜菇菌種類",
+        "url": "https://www.ja-nakanoshi.iijan.or.jp/products/mushroom",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-oranche"
+        }
+      },
+      {
+        "id": "jp27-source-guide-shibu-onsen-1",
+        "title": "澀溫泉｜九湯巡禮",
+        "url": "https://shibuonsen.net/onsen/",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-shibu-onsen"
+        }
+      },
+      {
+        "id": "jp27-source-guide-snow-monkey-1",
+        "title": "野猿公苑｜開苑沿革",
+        "url": "https://jigokudani-yaenkoen.co.jp/about/",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-snow-monkey"
+        }
+      },
+      {
+        "id": "jp27-source-guide-aeon-suzaka-1",
+        "title": "AEON｜須坂開幕資料",
+        "url": "https://www.aeonmall.com/news/index/14420/",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-aeon-suzaka"
+        }
+      },
+      {
+        "id": "jp27-source-guide-suzaka-kura-1",
+        "title": "須坂市｜製絲業與土藏",
+        "url": "https://www.city.suzaka.nagano.jp/soshiki/5030/10/672.html",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-suzaka-kura"
+        }
+      },
+      {
+        "id": "jp27-source-guide-hakuba-iwatake-1",
+        "title": "岩岳｜山頂觀景台",
+        "url": "https://iwatake-mountain-resort.com/hmh",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-hakuba-iwatake"
+        }
+      },
+      {
+        "id": "jp27-source-guide-ogimachi-view-1",
+        "title": "白川鄉觀光協會｜接駁與地圖",
+        "url": "https://www.shirakawa-go.gr.jp/download/",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-ogimachi-view"
+        }
+      },
+      {
+        "id": "jp27-source-guide-shinhotaka-1",
+        "title": "新穗高纜車｜索道沿革",
+        "url": "https://shinhotaka-ropeway.jp/en/history/",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-shinhotaka"
+        }
+      },
+      {
+        "id": "jp27-source-guide-hirayu-no-mori-1",
+        "title": "奧飛驒溫泉鄉｜平湯歷史",
+        "url": "https://okuhida.or.jp/hot-springs/",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-hirayu-no-mori"
+        }
+      },
+      {
+        "id": "jp27-source-guide-bear-park-1",
+        "title": "奧飛驒溫泉鄉｜熊牧場",
+        "url": "https://okuhida.or.jp/p/sightseeing/%E5%A5%A5%E9%A3%9B%E9%A8%A8%E3%82%AF%E3%83%9E%E7%89%A7%E5%A0%B4/",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-bear-park"
+        }
+      },
+      {
+        "id": "jp27-source-guide-takayama-jinya-1",
+        "title": "高山陣屋｜御白洲與御藏",
+        "url": "https://jinya.gifu.jp/architecture/",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-takayama-jinya"
+        }
+      },
+      {
+        "id": "jp27-source-guide-aeon-matsumoto-1",
+        "title": "AEON｜松本開幕資料",
+        "url": "https://www.aeonmall.com/ch/ir/pdf/20170728.pdf#page=3",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-aeon-matsumoto"
+        }
+      },
+      {
+        "id": "jp27-source-guide-aeon-matsumoto-2",
+        "title": "AEON｜晴庭設計",
+        "url": "https://www.aeonmall.com/wp/wp-content/uploads/2022/09/970.pdf#page=10",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-aeon-matsumoto"
+        }
+      },
+      {
+        "id": "jp27-source-guide-kumoba-1",
+        "title": "輕井澤觀光協會｜雲場池由來",
+        "url": "https://karuizawa-kankokyokai.jp/information/92849/",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-kumoba"
+        }
+      },
+      {
+        "id": "jp27-source-guide-hirayu-shrine-1",
+        "title": "平湯觀光協會｜民俗館一帶",
+        "url": "https://www.hirayuonsen.or.jp/article.php?id=10177",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-hirayu-shrine"
+        }
+      },
+      {
+        "id": "jp27-source-guide-hirayu-shrine-2",
+        "title": "岐阜縣神社廳｜平湯神社沿革",
+        "url": "https://www.gifu-jinjacho.jp/syosai.php?shrno=1286",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-hirayu-shrine"
+        }
+      },
+      {
+        "id": "jp27-source-guide-hirayu-shrine-3",
+        "title": "平湯觀光協會｜神社與白猿",
+        "url": "https://www.hirayuonsen.or.jp/article.php?id=10180",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-hirayu-shrine"
+        }
+      },
+      {
+        "id": "jp27-source-guide-nawate-1",
+        "title": "松本市｜繩手通與女鳥羽川",
+        "url": "https://visitmatsumoto.com/en/spot/detail_1083.html",
+        "type": "official",
+        "entity": {
+          "type": "place",
+          "id": "jp27-place-nawate"
+        }
+      }
+    ]
   }
 }

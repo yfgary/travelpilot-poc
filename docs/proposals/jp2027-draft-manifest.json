@@ -1,6 +1,6 @@
 {
   "status": "UNPUBLISHED_REVIEW_ONLY",
-  "candidateLabel": "jp2027-schema6-review-draft-15",
+  "candidateLabel": "jp2027-schema6-review-draft-16",
   "proposedDataVersion": "jp2027.2-DRAFT-UNPUBLISHED",
   "published": false,
   "isCurrent": false,
@@ -24,7 +24,7 @@
       "official": [
         "https://visitmatsumoto.com/en/event/detail_3003.html"
       ],
-      "confidence": "official 2026-12-12–2027-02-14; 18:00–22:00; free; recheck before travel"
+      "confidence": "official 2026-12-12–2027-02-14; 18:00–21:30; free; recheck before travel"
     },
     {
       "area": "D1 highlights",
@@ -280,6 +280,11 @@
         "https://www.syonyudo.com/"
       ],
       "confidence": "洞窟停車場用兩個設施的日文名加上共用駐車場說明，方便問路。沒有假設獨立停車場的註冊名稱、當日開放或空位。"
+    },
+    {
+      "area": "Item 23 — 37 place guides and D1 projection closing correction",
+      "evidence": "jp2027-source-review.json#placeGuides60",
+      "confidence": "Official event listing gives 18:00–21:30. D1 optional visit remains 20:20–21:00. Manual acceptance pending."
     }
   ],
   "photoCandidate": {
@@ -328,7 +333,7 @@
     },
     {
       "issue": 23,
-      "description": "Snow Monkey fee/arrival advice corrected from GPT-6 verified packet; remaining inherited fields and comprehensive Place authoring still incomplete"
+      "description": "All 37 place guides authored in six sections. Manual acceptance and seasonal rechecks pending."
     },
     {
       "issue": 25,
@@ -353,14 +358,14 @@
     "Separate user authorization before any Supabase write/publication",
     "Step15D stays blocked"
   ],
-  "draftSha256": "03afbd92edb0c754fffb7ab95c39e3b14b001bdfc19fc261a7cfb2d32a5abfb4",
+  "draftSha256": "783acdb1dcf286732429539e71883a5c7d4acc82948a5c748b1c349b29b97946",
   "sourceReview": "jp2027-source-review.json",
   "validation": {
-    "result": "Draft 15 pending independent review",
-    "checkedAt": "2027-01-01",
-    "candidateSha256": "03afbd92edb0c754fffb7ab95c39e3b14b001bdfc19fc261a7cfb2d32a5abfb4",
-    "priorCandidateSha256": "3ae7f7ce9fd9a1e5e83d65535e562d580ed051ed165a30285900306590cb5d5c",
-    "previousFullRegression": "3700 passed for poc.56 draft 14",
+    "result": "Draft 16 pending independent review",
+    "checkedAt": "2027-01-02",
+    "candidateSha256": "783acdb1dcf286732429539e71883a5c7d4acc82948a5c748b1c349b29b97946",
+    "priorCandidateSha256": "03afbd92edb0c754fffb7ab95c39e3b14b001bdfc19fc261a7cfb2d32a5abfb4",
+    "previousFullRegression": "3710 passed for poc.59 draft 15",
     "newFullRegression": "NOT YET VERIFIED",
     "publicationApproval": false,
     "supabaseWrites": false,

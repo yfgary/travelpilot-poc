@@ -1,5 +1,5 @@
 import { waitForInitialTrip } from './tripReadiness'
-import { restoreDaylightPhoto } from './japanNativeNamesPacketData'
+import { restoreDaylightPhoto, restoreDraft15, guideReview } from './japanNativeNamesPacketData'
 import { readFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { test as base, expect } from './fixtures'
@@ -56,11 +56,12 @@ const version = () => ({ ...japanVersion(), schema_version: 6, data_version: man
 test('content evidence covers original 36 Places and qualifies prices/media without changing protected content', () => {
   expect(review.places).toHaveLength(36)
   expect(review.places.map((p: { id: string }) => p.id).sort()).toEqual(original.places.map((p: { id: string }) => p.id).sort())
+  const previous = restoreDraft15(draft)
   for (const entry of review.places) {
     const place = draft.places.find((p: { id: string }) => p.id === entry.id)
     expect(place.localName).toBe(entry.localName)
     expect(place.longDescription.split('\n\n')).toHaveLength(2)
-    expect(place.longDescription.split('\n\n')).toEqual(entry.facts)
+    expect(previous.places.find((p: { id: string }) => p.id === entry.id).longDescription.split('\n\n')).toEqual(entry.facts)
     expect(draft.sources.some((s: { url: string; entity?: { id: string } }) => entry.urls.includes(s.url) && s.entity?.id === place.id)).toBe(true)
     expect(entry.notReverified).toContain('existing fee/opening/lastEntry/closing')
   }
@@ -140,6 +141,28 @@ const placeGroups = Array.from({ length: Math.ceil(draft.places.length / placesP
   places: draft.places.slice(index * placesPerGroup, (index + 1) * placesPerGroup) as typeof draft.places,
 }))
 
+const guideFields = ['longDescription', 'whyVisit', 'history', 'localImportance', 'takeaway'] as const
+test('all 37 guides contain distinct multi-paragraph sections, practical tips and linked evidence', () => {
+  const sections = new Set<string>()
+  const previous = restoreDraft15(draft)
+  for (const [index, place] of draft.places.entries()) {
+    for (const key of guideFields) {
+      const paragraphs = place[key].split('\n\n') as string[]
+      expect(paragraphs.length).toBeGreaterThanOrEqual(2)
+      for (const p of paragraphs) {
+        expect(p.trim()).not.toMatch(/^$|本草稿|待補|TODO/)
+        expect(sections.has(p), place.id).toBe(false)
+        sections.add(p)
+      }
+    }
+    expect(new Set(place.whatToSee).size).toBeGreaterThanOrEqual(4)
+    const added = guideReview.sources.filter(s => s.entity?.id === place.id)
+    expect(place.sourceIds).toEqual([...previous.places[index].sourceIds, ...added.map(s => s.id)])
+    for (const source of added) expect(source).toMatchObject({ type: 'official', entity: { type: 'place' }, url: expect.stringMatching(/^https:\/\//) })
+  }
+  expect(draft.places).toHaveLength(37)
+})
+
 test('content groups cover all 37 Places exactly once in canonical order', () => {
   const ids = placeGroups.flatMap(group => group.places.map((place: { id: string }) => place.id))
   expect(ids).toEqual(draft.places.map((place: { id: string }) => place.id))
@@ -169,6 +192,18 @@ for (const font of ['small', 'medium', 'large']) {
         await expect(dialog.getByTestId('native-name')).toHaveText(place.localName)
         const introduction = dialog.getByTestId('place-detail-introduction')
         for (const paragraph of place.longDescription.split('\n\n')) await expect(introduction).toContainText(paragraph)
+        const sections = await dialog.locator('.place-detail-section').evaluateAll(nodes => nodes.map(node => ({
+          title: node.querySelector('h3')?.textContent,
+          lines: Array.from(node.querySelectorAll('p, li'), el => el.textContent),
+          fits: node.scrollWidth <= node.clientWidth + 1,
+        })))
+        expect(sections.slice(0, 6).map(s => s.title)).toEqual(['景點介紹', '為何值得到訪', '歷史／背景', '在地重要性', '到訪後的收穫', '值得留意'])
+        for (const [i, key] of guideFields.entries()) {
+          const lines = place[key].split('\n\n')
+          expect(sections[i].lines.slice(-lines.length)).toEqual(lines)
+        }
+        expect(sections[5].lines).toEqual(place.whatToSee)
+        expect(sections.every(section => section.fits)).toBe(true)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
         if (place.id === 'jp27-place-snow-monkey') {
           await expect(dialog).toContainText('JPY 1,000')
