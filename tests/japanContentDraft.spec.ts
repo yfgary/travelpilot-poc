@@ -32,7 +32,10 @@ test('unpublished Japan candidate validates strict Schema6 and preserves canonic
     expect(candidate.routeSummary).toBe(day.routeSummary)
     for (const item of day.timeline) {
       const next = candidate.timeline.find((x: { id: string }) => x.id === item.id)
-      for (const key of ['id', 'type', 'startTime', 'endTime', 'durationMinutes', 'timing', 'placeId', 'accommodationId', 'transportId', 'navigationTargetId', 'hardCutId', 'optional', 'bonus']) expect(next[key], `${item.id}.${key}`).toEqual(item[key])
+      for (const key of ['id', 'type', 'startTime', 'endTime', 'durationMinutes', 'timing', 'placeId', 'accommodationId', 'transportId', 'navigationTargetId', 'hardCutId', 'optional', 'bonus']) {
+        const corrected = item.id === 'jp27-tl-d1-projection' && key === 'bonus'
+        expect(next[key], `${item.id}.${key}`).toEqual(corrected ? false : item[key])
+      }
     }
     expect(candidate.timeline).toHaveLength(day.timeline.length)
   }
@@ -219,6 +222,7 @@ test('unpublished itinerary preserves D1 choice and D1/D9 exact datetime semanti
   await expect(dayOne.locator('.optionalContent')).toContainText('松本・繩手通')
   await expect(dayOne.locator('.backupContent')).toHaveCount(0)
   await expect(dayOne).toContainText('20:20')
+  await expect(dayOne.locator('[data-item-id="jp27-tl-d1-projection"] .optional-badge')).toHaveText('可選')
 })
 
 test('January itinerary has Chinese event titles and direction-specific optional D2 stops', async ({page}) => {

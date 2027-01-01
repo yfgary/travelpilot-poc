@@ -36,7 +36,7 @@ export function Timeline({ items, snapshot, onDetail, summaryStayId }: { summary
             <h4 className="entity-inline-title timeline-title"><span>{item.title}</span>{stop && <MapsAction entity={{ mapURL: stop.maps }} name={stop.name} />}</h4>
             <div className="timeline-badges"><span>{meta.icon} {meta.label}</span>
               {item.durationMinutes !== undefined && <span>◷ {formatDuration(item.durationMinutes)}</span>}
-              {(item.optional || item.bonus) && <span className="optional-badge">可選／Bonus</span>}</div>
+              {(item.optional || item.bonus) && <span className="optional-badge">{item.bonus ? '可選／Bonus' : '可選'}</span>}</div>
           </div>
           {stay && stay.id === summaryStayId && <NativeName entity={stay} />}
           {item.description && <p>{item.description}</p>}

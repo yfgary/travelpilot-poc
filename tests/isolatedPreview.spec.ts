@@ -450,3 +450,17 @@ test('shared car details appear once per driving day with visible warnings and a
     for (const leg of legs.slice(1)) await expect(day.locator(`[data-item-id="${leg.id}"]`)).not.toContainText(car.service!)
   }
 })
+
+test('driving legs include direction-specific or local rest guidance without extra scheduled stops', async ({ page }) => {
+  const tripData = snapshot as TripSnapshot
+  const rental = tripData.transport.find(t => t.type === 'car')!
+  const drives = tripData.days.flatMap(day => day.timeline).filter(t => t.transportId === rental.id && t.id !== 'jp27-tl-d2-pickup')
+  expect(drives).toHaveLength(17)
+  for (const leg of drives) expect(leg.description, leg.id).toMatch(/休息安排｜|可選休息站｜|道の駅/)
+  await trip(page, 'itinerary')
+  const day = page.locator('.itinerary-day').nth(5)
+  if (await day.getAttribute('open') === null) await day.locator('summary').first().press('Enter')
+  await expect(day.locator('[data-item-id="jp27-tl-d6-drive-shirakawa"]')).toContainText('飛驒河合 PA（下り')
+  await expect(day.locator('[data-item-id="jp27-tl-d6-return"]')).toContainText('飛驒河合 PA（上り')
+  expect(await day.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+})

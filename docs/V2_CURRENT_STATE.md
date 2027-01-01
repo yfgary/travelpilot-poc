@@ -2,6 +2,10 @@
 
 Last updated 02/01/2027 (Hong Kong)
 
+## 02/01/2027 — poc.57–59 camera playback, fares and rest stops
+
+PR #30 passed 3,700 checks at 834fc6b for .56. The combined .59 build includes the .57 camera changes, .58 Bonus and segment charges, and .59 route notes. Review draft 15 adds conditional rest information on 13 more legs. D2 and the existing D7 and D8 outbound advice remain intact. All 17 driving legs have rest guidance, excluding vehicle collection. Timings, publication flags and the normal trip remain unchanged.
+
 ## 02/01/2027 — poc.56 daily vehicle details and camera sources
 
 PR #29 merged at c406788. Pages passed 3,695 checks and five smoke tests for .55. The .56 draft groups repeated car bookings once per day and moves directory source links above the viewer. No trip data edits. At 390px, the review D6 timeline measured 2,430px with details closed, down from 3,734px.

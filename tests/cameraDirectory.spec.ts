@@ -1,3 +1,4 @@
+import { frameSandbox } from '../src/components/liveCam/framePolicy'
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import descriptor from '../preview/inputs.json' with { type: 'json' }
@@ -44,7 +45,8 @@ test('camera directory loads only the chosen media, supports retry and stops on 
   await choices.first().click()
   await expect(list.frameLocator('iframe').getByText('Controlled frame')).toBeVisible()
   await expect(list.locator('.camera-viewer > a:first-child')).toHaveAttribute('href', frame.officialURL)
-  await expect(list.locator('iframe')).toHaveAttribute('sandbox', 'allow-scripts allow-presentation')
+  await expect(list.locator('iframe')).toHaveAttribute('sandbox', 'allow-scripts allow-presentation allow-same-origin')
+  await expect(list.locator('iframe')).toHaveAttribute('referrerpolicy', 'strict-origin')
   await expect(list.getByRole('link')).toHaveAttribute('href', frame.officialURL)
   await list.getByRole('button', { name: '圖片 11' }).click()
   await expect(list.locator('iframe')).toHaveCount(0)
@@ -54,7 +56,8 @@ test('camera directory loads only the chosen media, supports retry and stops on 
   await expect(list.locator('.camera-viewer > a:first-child')).toHaveAttribute('href', image.officialURL)
   await list.getByRole('button', { name: '重新嘗試載入' }).click()
   await expect(list.locator('time')).toBeVisible()
-  await expect(list.getByRole('link')).toHaveAttribute('href', image.officialURL)
+  await expect(list.getByRole('link', {name:/來源/})).toHaveAttribute('href', image.officialURL)
+  await expect(list.getByRole('link', {name:/直接開啟原圖/})).toHaveAttribute('href', image.sourceURL)
   const still = list.locator('img')
   await expect(still).toHaveJSProperty('naturalWidth', 640)
   const retryURL = await still.getAttribute('src')
@@ -68,7 +71,7 @@ test('camera directory loads only the chosen media, supports retry and stops on 
     parsed.search = ''
     expect(parsed.href).toEqual(image.sourceURL)
   }
-  await expect(list.getByRole('link')).toHaveAttribute('href', image.officialURL)
+  await expect(list.getByRole('link', {name:/來源/})).toHaveAttribute('href', image.officialURL)
   await expect(list.locator('time')).toBeVisible()
   await page.getByRole('navigation', {name:'Live Cam 行程日期'}).getByRole('button',{name:/^D3/}).click()
   await expect(list.locator('img,iframe')).toHaveCount(0)
@@ -79,4 +82,20 @@ test('camera directory loads only the chosen media, supports retry and stops on 
   await page.goto(root + '#/trip/demo-road-trip/live')
   await expect(page.getByTestId('camera-card').first()).toBeVisible()
   await expect(list).toHaveCount(0)
+})
+
+test('only exact third-party privacy player URLs in a requested viewer get provider storage', () => {
+  const restricted = 'allow-scripts allow-presentation'
+  const provider = 'https://www.youtube-nocookie.com'
+  const app = 'https://example.org'
+  const source = provider + '/embed/abcdefghijk'
+  expect(frameSandbox(source, false, app)).toBe(restricted)
+  expect(frameSandbox(source, true, provider)).toBe(restricted)
+  for (const other of [undefined, app, source + '?next=abc', source + '/more', source.replace('https:', 'http:'),
+    source.replace('.com/', '.com.example.org/'), source.replace('.com/', '.com@evil.invalid/'), source.replace('embed', 'watch')]) {
+    expect(frameSandbox(other, true, app)).toBe(restricted)
+  }
+  for (const cam of catalogue.sources.filter(c => c.sourceType === 'embed')) {
+    expect(frameSandbox(cam.sourceURL, true, app)).toBe(restricted + ' allow-same-origin')
+  }
 })

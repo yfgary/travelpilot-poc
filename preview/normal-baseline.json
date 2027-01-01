@@ -68,9 +68,9 @@
   "src/components/itinerary/NativeName.tsx": "ef35a9d42616f679d7685e60f19901b0cf5823baf44c2ebfd87d88c3b46d22d8",
   "src/components/itinerary/PlaceDetail.tsx": "23f6632bb53222fbfb7433b8f0f02f16387d96a26afb71bc4921ce7a4e82f4af",
   "src/components/itinerary/RichText.tsx": "bbe406c05fbdc9d6ae47254ea1bfb5ab1548cb50a34175dc07e98da2092ba908",
-  "src/components/itinerary/Timeline.tsx": "7e4fb52b528716cc3ff482e57bbe55cf38adee20e9eea9c836befe9265813230",
-  "src/components/liveCam/CameraCard.tsx": "0680637251e561bf10b67d6c5ec4f3bba02f7cbcc882148506dc860fc9c93d5b",
-  "src/components/liveCam/CameraDirectory.tsx": "c1037043f41ce363e3ca8a6fe9e8033f3609ced45c883e7ac586edff69e7b0d7",
+  "src/components/itinerary/Timeline.tsx": "839ebd5729d35a619e299603c237f36ec19782eb12b5697fb59c24c1c9b5a906",
+  "src/components/liveCam/CameraCard.tsx": "72e2e13ac3bf0e1a71b2b635117d2f16f23eed36495c8de75ec8a0b39bfaccd6",
+  "src/components/liveCam/CameraDirectory.tsx": "d67c966ccdeba1cf1703e1850f4d9b82c3fdb502177fbfbf37ffa1e4ab3495fe",
   "src/components/today/ScreenAwake.tsx": "2632c7021bbb635263f1cbc55bb3c6eb7d9846f717369fb886bb8ebe799da0d2",
   "src/components/tripInfo/ChecklistDefinitions.tsx": "6d62518d2b4f355005d71919b5d3a086c752204594b10f0ec10ed8695cbe5392",
   "src/components/tripInfo/EmergencyInformation.tsx": "bf95c03cb1ee22718783fa515c7296e06895ff512810ee52ecc54d61652b50bc",
@@ -140,5 +140,6 @@
   "src/views/TripInformation.tsx": "6f99807789e21919a17e5101f59083ca3c18a10a9c8d692257731ab53e7a8842",
   "src/views/TripLayout.tsx": "9bd0256dee6f40fec44377407115e94ad0489d2e1897f21c8aea4a301648f189",
   "src/views/TripView.tsx": "8722c3dbcf6ba8be64d922a2bb6bf793d461aa4e492e265880cbed62c0542107",
-  "vite.config.ts": "ecfbae1f288e22089f609206b0df3bbe6168b1e39ea92ed0196c5538bf988608"
+  "vite.config.ts": "ecfbae1f288e22089f609206b0df3bbe6168b1e39ea92ed0196c5538bf988608",
+  "src/components/liveCam/framePolicy.ts": "f17dee71a97a2eb54339009f9b80cc1558b913b845f779b87302c7be217f033b"
 }

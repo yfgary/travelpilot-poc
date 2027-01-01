@@ -12,8 +12,34 @@ export const navigationReview = JSON.parse(readFileSync('docs/proposals/jp2027-s
   priorCandidateSha256: string; names: Record<string, string>; sources: TripSnapshot['sources']
 }
 
-export function restoreDaylightPhoto<T extends TripSnapshot>(snapshot:T):T {
+export const routeReview = JSON.parse(readFileSync('docs/proposals/jp2027-source-review.json','utf8')).review20270102 as {
+  roadSuffixes: Record<string,string>; sources: TripSnapshot['sources']
+  segmentCharges: Record<string, { currency:string; amount:number; notes:string }>
+}
+
+export function restoreDraft14<T extends TripSnapshot>(snapshot:T):T {
   const r = structuredClone(snapshot)
+  const projection = r.days[0].timeline.find(item => item.id === 'jp27-tl-d1-projection')!
+  expect(projection).toMatchObject({ optional: true, bonus: false })
+  projection.bonus = true
+  expect(Object.keys(routeReview.segmentCharges)).toHaveLength(2)
+  for (const [id, price] of Object.entries(routeReview.segmentCharges)) {
+    const flight = r.transport.find(t => t.id === id)!
+    expect(flight).toMatchObject({ type: 'flight', price })
+    delete flight.price
+  }
+  expect(r.sources.splice(-routeReview.sources.length)).toEqual(routeReview.sources)
+  for (const [id, suffix] of Object.entries(routeReview.roadSuffixes)) {
+    const item = r.days.flatMap(day => day.timeline).find(t => t.id === id)!
+    expect(item.description!.endsWith(suffix)).toBe(true)
+    item.description = item.description!.slice(0, -suffix.length)
+  }
+  expect(createHash('sha256').update(JSON.stringify(r,null,2)+'\n').digest('hex')).toBe('3ae7f7ce9fd9a1e5e83d65535e562d580ed051ed165a30285900306590cb5d5c')
+  return r
+}
+
+export function restoreDaylightPhoto<T extends TripSnapshot>(snapshot:T):T {
+  const r = restoreDraft14(snapshot)
   for (const [index, key, caption] of [
     [7, 'daio', '後備景點・大王山葵農場'],
     [6, 'takayama', '住宿城市・高山古街'],

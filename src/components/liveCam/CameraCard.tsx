@@ -1,3 +1,4 @@
+import { frameSandbox } from './framePolicy'
 import { useEffect, useRef, useState } from 'react'
 import { cameraActions, cameraPresentation, cameraPriorityLabels, type ResolvedCamera } from '../../data/liveCams'
 import { resolveMaps } from '../../data/itinerary'
@@ -51,8 +52,8 @@ export function CameraMedia({ item, requested = false }: { item: ResolvedCamera;
   return <>
     <div ref={ref} className="camera-media">
       {!online ? <p>目前離線；連線後可開啟來源查看畫面。</p> : failed ? <p>暫時未能載入畫面，請使用{linkPosition}來源連結。</p> : presentation.mode === 'embed' ?
-        <iframe key={attempt} src={presentation.source} title={cam.label} loading="lazy" allowFullScreen allow="fullscreen" sandbox="allow-scripts allow-presentation" referrerPolicy={requested ? 'strict-origin' : 'no-referrer'} onLoad={loaded} onError={() => setFailed(true)} /> : image ?
-          <img key={attempt} src={refreshURL ?? image} alt={cam.label} loading="lazy" referrerPolicy="no-referrer" onLoad={loaded} onError={() => setFailed(true)} /> :
+        <iframe key={attempt} src={presentation.source} title={cam.label} loading="lazy" allowFullScreen allow="fullscreen" sandbox={frameSandbox(presentation.source, requested, window.location.origin)} referrerPolicy={requested ? 'strict-origin' : 'no-referrer'} onLoad={loaded} onError={() => setFailed(true)} /> : image ?
+          <img key={attempt} src={refreshURL ?? image} alt={cam.label} loading="lazy" referrerPolicy={requested && attempt > 0 ? 'strict-origin' : 'no-referrer'} onLoad={loaded} onError={() => setFailed(true)} /> :
           <p>此來源請在官方／來源頁面開啟。{cam.sourceType !== 'external' && <> HTTP 來源不會在此嵌入。</>}</p>}
     </div>
     {online && !failed && presentation.mode === 'embed' && <p className="camera-note" data-testid="camera-frame-status" aria-live="polite">
