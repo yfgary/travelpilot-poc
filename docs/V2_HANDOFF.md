@@ -1,5 +1,13 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 02/01/2027 — poc.55 shared itinerary navigation and spacing
+
+PR #29 combines the .54 review galleries with .55 shared timeline improvements. Check the latest head and Pages run before reporting deployment. Test the trip scroller and title pins on a physical phone. Live Cam playback and user acceptance remain open. No production or Supabase changes.
+
+## 01/01/2027 — poc.54 daily galleries
+
+Check content/poc54-day-galleries and the first QA result for .54. Latest verified POC deployment is .53, PR #28. Gallery changes are limited to Japan review draft 14. No promotion of published data, Supabase or production change. Live Cam verification remains open.
+
 ## 01/01/2027 — poc.53 manual camera refresh
 
 PR #28 is still draft. Run 53148142541 failed on the initial .53 head. Check the latest branch SHA and its own QA before considering a POC merge. Keep #22 item 25 open for real playback and route verification.

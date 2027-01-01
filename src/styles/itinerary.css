@@ -220,3 +220,13 @@
   .timeline-event .entity-card .entity-kicker, .day-accommodation .entity-kicker { display: inline-block; margin-right: .55rem; }
   .timeline-event .entity-card .entity-inline-title, .day-accommodation .entity-inline-title { display: inline-flex; vertical-align: middle; max-width: 100%; }
 }
+
+.timeline-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .5rem; }
+.day-content .timeline-title { flex-wrap: nowrap; min-width: 0; max-width: 100%; }
+.timeline-title > span { min-width: 0; overflow-wrap: anywhere; }
+.timeline-heading .timeline-badges { gap: .25rem; }
+.timeline-heading .timeline-badges span { padding: .15rem .38rem; }
+.day-content .timeline-row { row-gap: .18rem; padding-bottom: .4rem; }
+.day-content .timeline-event { padding-block: .4rem; }
+.timeline-event .entity-card .itinerary-facts { display: flex; flex-wrap: wrap; }
+.timeline-event .entity-card .itinerary-facts > div { min-width: 0; max-width: 100%; }

@@ -14,6 +14,25 @@ export const navigationReview = JSON.parse(readFileSync('docs/proposals/jp2027-s
 
 export function restoreDaylightPhoto<T extends TripSnapshot>(snapshot:T):T {
   const r = structuredClone(snapshot)
+  for (const [index, key, caption] of [
+    [7, 'daio', '後備景點・大王山葵農場'],
+    [6, 'takayama', '住宿城市・高山古街'],
+    [1, 'shiraito', '後備景點・輕井澤白絲瀑布'],
+  ] as const) {
+    const base = r.images.find(image => image.id === 'jp27-image-' + key)!
+    const id = base.id + '-gallery'
+    expect(r.days[index].imageIds.pop()).toBe(id)
+    expect(r.images.pop()).toEqual({ ...base, id, alt: caption })
+  }
+  for (const [id, caption, previous] of [
+    ['jp27-image-shinhotaka', '新穗高雙層纜車', '新穗高纜車雪山景'],
+    ['jp27-image-takayama', '高山古街', '冬季高山古街'],
+  ]) {
+    const image = r.images.find(entry => entry.id === id)!
+    expect(image.alt).toBe(caption)
+    image.alt = previous
+  }
+  expect(createHash('sha256').update(JSON.stringify(r,null,2)+'\n').digest('hex')).toBe('b5caff01bcd03d029f4af86e932d70938b4563caa1f4ea01128379f20bd97af7')
   expect(r.images.pop()?.id).toBe('jp27-image-matsumoto-day')
   for (const target of [r.days[1], r.places.find(place => place.id === 'jp27-place-matsumoto-castle')!]) {
     expect(target.imageIds[0]).toBe('jp27-image-matsumoto-day')

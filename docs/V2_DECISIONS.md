@@ -1,5 +1,9 @@
 # TravelPilot V2 — Decision Log
 
+## 02/01/2027 — poc.55 shared itinerary navigation and spacing
+
+Use the same stop resolver in the itinerary and Today Mode. Show the primary pin beside the event title and preserve distinct place, accommodation and navigation destinations on their cards. Transport booking links remain available in trip information. A reused car booking cannot supply a route destination. Keep the 44px action area even in the compact layout.
+
 ## 01/01/2027 — poc.53 on-demand Live Cam directory
 
 Optional media records use the same camera schema with trip identity and day reference validation at the loader. The review catalogue is separate from the immutable candidate, and only the associated review trip receives it. Render a single requested resource at a time. No initial third-party media requests or automatic refresh. Requested frames use strict-origin referrers with the existing sandbox and fullscreen permission. Ordinary frames retain no-referrer. Treat a frame load as unconfirmed and keep the original source action available.
