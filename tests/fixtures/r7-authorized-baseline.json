@@ -1,7 +1,8 @@
 {
   "baseCommit": "718b19d06fa779d9a343bebc480de6ceffa7113d",
-  "reason": "Shared Today presentation for Issue #16 and poc.51 daily transport summary. All R6 protected hashes stay pinned otherwise.",
+  "reason": "Shared Today presentation for Issue #16 and poc.51 transport summary, plus poc.52 navigation and shared rental map handling. All R6 protected hashes stay pinned otherwise.",
   "hashes": {
-    "src/views/TodayMode.tsx": "cf27b80adfd45941221c0c94c48586f88425e7a69ea2771dd94d9b87369e704b"
+    "src/data/today.ts": "1bcda6d7361c6cb00c0059ae77d556871910113cdf6fe257fb733ee118789011",
+    "src/views/TodayMode.tsx": "f6d0f65d110945f7614b200a43f063880f7be35057fb5409d2029d8952401fc6"
   }
 }

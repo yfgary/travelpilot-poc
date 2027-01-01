@@ -1,5 +1,9 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 01/01/2027 — poc.52 Today navigation and time limits
+
+The user authorized .52 followed by merge of PR #27 to the POC. Verify the latest PR head, merge SHA and Pages result on GitHub. Keep Japan draft 13 isolated. No publication to Supabase, production changes or Step 15D.
+
 ## 01/01/2027 — poc.51 Today transport summary
 
 Check the ui/poc51-today-summary Draft and its first QA result before continuing. The POC base is .50 at efccaa4. Japan draft 13, published data, Supabase and production are unchanged. PR #26 approval was for that release only.

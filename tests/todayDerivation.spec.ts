@@ -108,3 +108,20 @@ test('driving notice depends only on structured car references including optiona
   day.optionalContent = [{ type: 'transport', id: snapshot.transport[0].id }]
   expect(deriveToday(snapshot, day, clock('10:30')).driving).toBe(true)
 })
+
+test('shared car map never supplies a leg destination but explicit parking and single-use maps still work', () => {
+  const snapshot = todayFixture(), day = snapshot.days[0], car = snapshot.transport[0]
+  car.type = 'car'
+  car.mapURL = 'https://maps.example.invalid/rental'
+  car.navigationTargetIds = [snapshot.navigationTargets[0].id]
+  const leg = day.timeline[0]
+  day.timeline = [leg, { ...leg, id: 'other-leg', navigationTargetId: snapshot.navigationTargets[0].id }]
+  const model = deriveToday(snapshot, day, clock('09:15'))
+  expect(model.activities[0].stop).toBeUndefined()
+  expect(model.activities[0].navigation).toBeUndefined()
+  expect(model.nextStop?.item.id).toBe('other-leg')
+  expect(model.navigationItem?.id).toBe('other-leg')
+  day.timeline = [leg]
+  snapshot.days = [day]
+  expect(resolveTodayStop(snapshot, leg)?.maps).toBe(car.mapURL)
+})

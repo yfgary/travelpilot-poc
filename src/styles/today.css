@@ -99,3 +99,18 @@
 .today-travel b { display:inline-block; font-size:.8rem; margin-right:.45rem; padding:.1rem .4rem; border-radius:6px; background:#d9ecf7; }
 .today-travel summary { padding:.65rem 0; cursor:pointer; font-weight:700; font-size:.9rem; }
 .today-highlights { display:flex; flex-wrap:wrap; gap:.35rem .85rem; color:#205f56; }
+
+.today-route { display:grid; gap:.8rem; min-width:0; align-items:start; grid-template-columns:minmax(0,1fr); }
+.today-route .today-card { padding:.9rem; }
+.today-route .today-place-type { display:inline-block; background:#ddf4e9; color:#135236; font-weight:700; padding:.2rem .6rem; border-radius:8px; }
+.today-route .today-planned-time { font-size:.95rem; color:#245479; }
+.today-route .today-next-stop h2 { font-size:1.25rem; }
+.today-route .today-navigation h2 { font-size:.96rem; }
+.today-navigation > .itinerary-action { display:flex; justify-content:center; min-height:48px; margin-top:.6rem; color:#115939; background:#edf9f2; border-color:#48926e; }
+.today-route .today-hard-cuts { border-top:4px solid #c38118; }
+.today-route .today-hard-cut { margin-top:.45rem; padding:.65rem; }
+.today-route .today-hard-cut h3 { font-size:1rem; }
+.today-route .today-hard-cut p { margin:.18rem 0; font-size:.9rem; }
+.today-route .today-hard-cut .today-kicker { font-size:1rem; font-variant-numeric:tabular-nums; color:#253e52; }
+.today-route [data-upcoming] { border-left:5px solid #be521d; }
+@media (min-width:900px) { .today-route:has(> :nth-child(2)) { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); } }

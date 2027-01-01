@@ -1,5 +1,9 @@
 # TravelPilot V2 — Decision Log
 
+## 01/01/2027 — poc.52 Today navigation and time limits
+
+In Today Mode, a car record shared across multiple travel legs cannot identify a unique destination for each leg. Use explicit targets, places or stays in those cases. Single-leg car links remain available. Keep the original wording of each time limit to distinguish departure, arrival and scheduled services. Highlight imminent limits only on the operational day.
+
 ## 01/01/2027 — V1 weather hierarchy for the shared V2 forecast
 
 The user prefers V1's weather design. Show conditions and high/low temperatures before suitability, experience, access and individual activity ratings. Align apparent temperatures and all ten daily measures across five columns. Keep days four and five visibly provisional. Use the forecast's own weather location ID for its label and the existing region weights for scoring. Keep full calendar dates, simulation labels, source and warning precedence. Narrow screens scroll within the forecast.

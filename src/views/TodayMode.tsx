@@ -13,7 +13,7 @@ import { RichText } from '../components/itinerary/RichText'
 import { deriveToday, isOperationalDay, type TodayStop } from '../data/today'
 import { calendarDate, formatTripDate } from '../data/tripDates'
 import { timelineTiming, timelineStartInstant, timelineTimeLabel, plannedDelta, tripTime } from '../data/tripTime'
-import { hardCutTime, severityLabels, transportTypes, timelineTypes, type TimelineItem } from '../data/itinerary'
+import { hardCutTime, resolveMaps, severityLabels, transportTypes, timelineTypes, type TimelineItem } from '../data/itinerary'
 import { navigationTypes } from '../data/tripInformation'
 import '../styles/itinerary.css'
 import '../styles/today.css'
@@ -37,7 +37,8 @@ export function TodayMode() {
   const date = calendarDate(now, snapshot.trip.timezone)
   const clock = <div className="today-clock" aria-live="off"><p>旅程當地時間 · {snapshot.trip.timezone}</p><time dateTime={now.toISOString()}><span>{formatTripDate(date)}</span><strong>{tripTime(now, snapshot.trip.timezone, true)}</strong></time></div>
   if (!model || !day) return <div className="today-page" data-testid="today-mode"><section className="today-card"><PageHeading title="今日模式" />{clock}</section><EmptyState title="未有行程" description="此旅程尚未加入每日行程。" /><ScreenAwake /></div>
-  const { actualToday, manual, position, nextStop, navigation, accommodation, finalStop } = model
+  const { actualToday, manual, position, nextStop, navigation, navigationItem, accommodation, finalStop } = model
+  const sameTarget = navigation && navigation.id === nextStop?.target?.id
   const travel = day.timeline.filter(item => item.type === 'travel' && !item.optional && !item.bonus)
   const transportRow = (item: TimelineItem) => {
     const mode = snapshot.transport.find(entry => entry.id === item.transportId)?.type
@@ -60,6 +61,34 @@ export function TodayMode() {
       {!actualToday && <p className="today-preview-note">正在預覽所選行程日；焦點不代表目前實際活動，不使用今日時鐘推算此日進度。</p>}
     </section>
     <ContentNavigation label="今日模式行程日期">{days.map((entry) => <button key={entry.id} className="itinerary-action" aria-pressed={entry.id === day.id} onClick={() => selectDay(entry.id)} title={entry.title}>D{entry.dayNumber}{isOperationalDay(snapshot, entry, now) && ' · 今日'}</button>)}</ContentNavigation>
+    {model.driving && <p className="today-driving">駕駛期間請由乘客操作；司機要操作手機請先安全停車。</p>}
+    {(nextStop || navigation || model.hardCuts.length > 0) && <div className="today-route">
+      {(nextStop || navigation) && <section className="today-card today-next-stop" aria-label={nextStop ? '主要導航目的地' : '泊車／入口等導航補充'}>
+        {nextStop && <>
+          <p className="today-kicker">{!actualToday ? '預覽 · 導航地點' : nextStop.item.id === position.current?.id ? '目前計劃目的地' : '下一站 · 計劃目的地'}</p>
+          {nextStop.target && <p className="today-place-type">{navigationTypes[nextStop.target.type]}</p>}
+          <p className="today-planned-time">計劃開始 · {timelineTimeLabel(nextStop.item, 'start')}</p><h2>{nextStop.name}</h2>{nextStop.localName && <p className="entity-native-name" data-testid="native-name">{nextStop.localName}</p>}<p>{nextStop.item.title}</p>
+          {(nextStop.item.optional || nextStop.item.bonus) && <p className="today-tag">可選{nextStop.item.bonus && '／Bonus'}</p>}
+          <ExternalLink href={nextStop.maps} label={`Google Maps：主要目的地 ${nextStop.name}`}>↗ Google Maps · {nextStop.target?.type === 'parking' ? '查看泊車位置' : '查看地點'}</ExternalLink>
+          <p className="today-note">Maps 為外部操作；離線可用程度視乎裝置、網絡及離線地圖設定。</p>
+        </>}
+        {navigation && <div className="today-navigation"><h2>泊車／入口等導航補充</h2>
+          {!sameTarget && <>
+            <p className="today-place-type">{navigationTypes[navigation.type]}</p>
+            {navigationItem && <p className="today-kicker">{timelineTimeLabel(navigationItem, 'start')} · {navigationItem.title}{(navigationItem.optional || navigationItem.bonus) && '（可選）'}</p>}
+            <h3>{navigation.title}</h3><NativeName entity={navigation} />
+          </>}
+          {navigation.description && <p>{navigation.description}</p>}{navigation.warning && <p className="content-warning">⚠ 注意：{navigation.warning}</p>}
+          {!sameTarget && <ExternalLink href={resolveMaps(navigation)} label={`Google Maps：${navigation.title}`}>↗ Google Maps · {navigationTypes[navigation.type]}</ExternalLink>}
+        </div>}
+      </section>}
+      {model.hardCuts.length > 0 && <section className="today-card today-hard-cuts" aria-label="行程日 Hard Cut"><h2>重要時間 · Hard Cut</h2>{model.hardCuts.map(({ cut, instant }) => {
+        const delta = instant === undefined ? undefined : (instant - minute * 60000) / 60000
+        return <article key={cut.id} data-upcoming={actualToday && delta !== undefined && delta >= 0 && delta <= 30 || undefined} className={`today-hard-cut severity-${cut.severity}`} data-cut-id={cut.id}><p className="today-kicker">⏰ {hardCutTime(cut, snapshot.trip.timezone)} · {severityLabels[cut.severity]}</p><h3>{cut.title}</h3><p>{cut.description}</p>
+          {actualToday && delta !== undefined && <p className="today-cut-state">{delta < 0 ? '原定時間已過' : delta <= 30 ? '即將到達' : '尚未到'}</p>}
+        </article>
+      })}</section>}
+    </div>}
     <section className="today-card today-day-summary"><p className="today-kicker">D{day.dayNumber} · <time dateTime={day.date}>{formatTripDate(day.date)}</time></p><h2>{day.title}</h2><p>{day.routeSummary}</p>
       {travel.length > 0 && <section className="today-travel" aria-label="交通時間表">
         <h3>交通安排 · 計劃開始時間</h3>
@@ -72,7 +101,6 @@ export function TodayMode() {
       {(day.warnings.length > 0 || day.constraints.length > 0) && <h3>注意事項</h3>}
       {day.warnings.map((warning, i) => <p className="content-warning" key={`warning-${i}`}>⚠ 注意：{warning}</p>)}{day.constraints.map((constraint, i) => <p className="content-warning" key={`constraint-${i}`}>⚑ 限制：{constraint}</p>)}
     </section>
-    {model.driving && <p className="today-driving">駕駛期間請由乘客操作；司機要操作手機請先安全停車。</p>}
     <section className="today-card today-progress" aria-label="行程進度">
       <div className="today-position"><div className="today-current"><Activity item={position.current} stop={activityStop(position.current)} label={focusLabel} /></div><div className="today-neighbours"><Activity item={position.previous} stop={activityStop(position.previous)} label="上一項" /><Activity item={position.next} stop={activityStop(position.next)} label="下一項" /></div></div>
       {actualToday && planInstant !== undefined && <p className="today-delta">{plannedDelta(planInstant, positionTime)}</p>}
@@ -84,31 +112,11 @@ export function TodayMode() {
       </div><p className="today-note">按計劃時間顯示，並非 GPS 定位或自動到達偵測。手動焦點只儲存於此裝置的瀏覽器工作階段。</p>
     </section>
     <div className="today-operational-grid">
-      {(nextStop || navigation) && <section className="today-card today-next-stop" aria-label={nextStop ? '主要導航目的地' : '泊車／入口等導航補充'}>
-        {nextStop && <>
-          <p className="today-kicker">{!actualToday ? '預覽行程主要目的地' : nextStop.item.id === position.current?.id ? '目前計劃目的地' : '後續計劃目的地'}</p>
-          <p className="today-planned-time">{timelineTimeLabel(nextStop.item, 'start')}</p><h2>{nextStop.name}</h2>{nextStop.localName && <p className="entity-native-name" data-testid="native-name">{nextStop.localName}</p>}<p>{nextStop.item.title}</p>
-          {(nextStop.item.optional || nextStop.item.bonus) && <p className="today-tag">可選{nextStop.item.bonus && '／Bonus'}</p>}
-          <ExternalLink href={nextStop.maps} label={`Google Maps：主要目的地 ${nextStop.name}`}>↗ 開啟 Google Maps</ExternalLink>
-          <p className="today-note">Maps 為外部操作；離線可用程度視乎裝置、網絡及離線地圖設定。</p>
-        </>}
-        {navigation && <div className="today-navigation"><h2>泊車／入口等導航補充</h2>
-          <p className="today-kicker">{navigationTypes[navigation.type]}</p><h3>{navigation.title}</h3><NativeName entity={navigation} />
-          {navigation.description && <p>{navigation.description}</p>}{navigation.warning && <p className="content-warning">⚠ 注意：{navigation.warning}</p>}
-          {navigation.id !== nextStop?.target?.id && <MapsAction entity={navigation} name={navigation.title} />}
-        </div>}
-      </section>}
       <TodayWeather day={day} actualToday={actualToday} now={now.getTime()} />
       {(accommodation || finalStop) && <section className="today-card today-final" aria-label="住宿及終點"><h2>{accommodation ? (actualToday ? '今日住宿／終點' : '所選日住宿／終點') : (actualToday ? '今日終點' : '所選日終點')}</h2><h3>{accommodation?.name ?? finalStop?.name}</h3>{accommodation ? <NativeName entity={accommodation} /> : finalStop?.localName && <p className="entity-native-name" data-testid="native-name">{finalStop.localName}</p>}
         {accommodation ? <>{accommodation.checkIn && <p>入住時間：{accommodation.checkIn}</p>}{accommodation.address && <p>{accommodation.address}</p>}<MapsAction entity={accommodation} name={accommodation.name} /></> : finalStop && <MapsAction entity={{ mapURL: finalStop.maps }} name={finalStop.name} />}
       </section>}
     </div>
-    {model.hardCuts.length > 0 && <section className="today-card today-hard-cuts" aria-label="行程日 Hard Cut"><h2>重要 Hard Cut</h2>{model.hardCuts.map(({ cut, instant }) => {
-      const delta = instant === undefined ? undefined : (instant - minute * 60000) / 60000
-      return <article key={cut.id} className={`today-hard-cut severity-${cut.severity}`} data-cut-id={cut.id}><p className="today-kicker">⏰ {hardCutTime(cut, snapshot.trip.timezone)} · {severityLabels[cut.severity]}</p><h3>{cut.title}</h3><p>{cut.description}</p>
-        {actualToday && delta !== undefined && <p className="today-cut-state">{delta < 0 ? '原定時間已過' : delta <= 30 ? '即將到達' : '尚未到'}</p>}
-      </article>
-    })}</section>}
     <section className="today-card today-activities" aria-label="當日活動"><h2>當日活動</h2>{model.activities.length ? <ol>{model.activities.map(({ item, stop }) => {
       const label = item.id === position.current?.id ? focusLabel : item.id === position.next?.id ? '下一項' : item.id === position.previous?.id ? '上一項' : undefined
       return <li key={item.id} data-item-id={item.id} data-exact-timing={timelineTiming(item) ? true : undefined} data-position={label ?? ''} aria-current={item.id === position.current?.id ? 'step' : undefined}>
