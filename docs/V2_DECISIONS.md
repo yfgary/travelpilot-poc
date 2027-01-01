@@ -1,5 +1,9 @@
 # TravelPilot V2 — Decision Log
 
+## 02/01/2027 — poc.56 daily vehicle details and camera sources
+
+For a car referenced by multiple travel legs, show one collapsed booking per car at its first use each day. Keep vehicle warnings visible there and keep each leg’s own warnings, timing and navigation independent. Single-use transport keeps its full card. The optional camera directory puts the external source before the viewer so a stalled frame cannot hide the fallback below it.
+
 ## 02/01/2027 — poc.55 shared itinerary navigation and spacing
 
 Use the same stop resolver in the itinerary and Today Mode. Show the primary pin beside the event title and preserve distinct place, accommodation and navigation destinations on their cards. Transport booking links remain available in trip information. A reused car booking cannot supply a route destination. Keep the 44px action area even in the compact layout.

@@ -36,8 +36,8 @@ export function CameraDirectory({ sources, dayId }: { sources: LiveCamera[]; day
           <span aria-hidden="true">{open ? '−' : '＋'}</span>
         </button>
         {open && <div className="camera-viewer">
-          <CameraMedia item={item} requested />
           <ExternalLink href={cam.officialURL ?? cam.sourceURL}>開啟{item.sourceLabel}來源 ↗</ExternalLink>
+          <CameraMedia item={item} requested />
         </div>}
       </div>
     })}

@@ -428,3 +428,25 @@ test('itinerary title pins use explicit destinations and omit unrelated rental o
   await expect(back).toBeVisible()
   await expect(back.locator('.maps-pin')).toHaveCount(0)
 })
+
+test('shared car details appear once per driving day with visible warnings and accessible notes', async ({ page }) => {
+  await trip(page, 'itinerary')
+  const data = snapshot as TripSnapshot
+  const car = data.transport.find(t => t.type === 'car')!
+  for (const index of [1, 5, 8]) {
+    const day = page.locator('.itinerary-day').nth(index)
+    if (await day.getAttribute('open') === null) await day.locator('summary').first().press('Enter')
+    const legs = data.days[index].timeline.filter(t => t.transportId === car.id)
+    expect(legs.length).toBeGreaterThan(1)
+    const details = day.locator('.shared-car-details')
+    await expect(details).toHaveCount(1)
+    await expect(day.locator(`[data-item-id="${legs[0].id}"] summary`)).toBeVisible()
+    await expect(details.locator('.transport-card')).toBeHidden()
+    for (const warning of car.warnings) await expect(day.getByText(warning)).toBeVisible()
+    await details.locator('summary').press('Enter')
+    await expect(details.locator('.transport-card')).toBeVisible()
+    await expect(details).toContainText(car.notes[0])
+    expect(await details.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    for (const leg of legs.slice(1)) await expect(day.locator(`[data-item-id="${leg.id}"]`)).not.toContainText(car.service!)
+  }
+})
