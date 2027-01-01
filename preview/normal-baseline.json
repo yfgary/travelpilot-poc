@@ -138,5 +138,6 @@
   "src/views/TripLayout.tsx": "9bd0256dee6f40fec44377407115e94ad0489d2e1897f21c8aea4a301648f189",
   "src/views/TripView.tsx": "8722c3dbcf6ba8be64d922a2bb6bf793d461aa4e492e265880cbed62c0542107",
   "vite.config.ts": "ecfbae1f288e22089f609206b0df3bbe6168b1e39ea92ed0196c5538bf988608",
-  "src/components/PocReviewEntry.tsx": "33816c4ba5dd4280e4f6ce91d856f3c1c62aae78d6c1c43f75321e50acd7299a"
+  "src/components/PocReviewEntry.tsx": "33816c4ba5dd4280e4f6ce91d856f3c1c62aae78d6c1c43f75321e50acd7299a",
+  "assets/trips/shirakawago-shinhotaka-2027/matsumoto-castle-day.jpg": "7a2da3a545449de9c6afd1038f95effda45c821b43e1a81a1af7bea13f12bac1"
 }

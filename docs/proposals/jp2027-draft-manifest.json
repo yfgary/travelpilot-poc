@@ -1,6 +1,6 @@
 {
   "status": "UNPUBLISHED_REVIEW_ONLY",
-  "candidateLabel": "jp2027-schema6-review-draft-12",
+  "candidateLabel": "jp2027-schema6-review-draft-13",
   "proposedDataVersion": "jp2027.2-DRAFT-UNPUBLISHED",
   "published": false,
   "isCurrent": false,
@@ -289,8 +289,8 @@
     "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
     "originalSource": "https://www.flickr.com/photos/tsurutayosuke/49447661767/",
     "approvedThumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%E6%9D%BE%E6%9C%AC%E5%9F%8E_-_Matsumoto_Castle_-_Flickr_-_tsuruta_yosuke.jpg/960px-%E6%9D%BE%E6%9C%AC%E5%9F%8E_-_Matsumoto_Castle_-_Flickr_-_tsuruta_yosuke.jpg",
-    "status": "BLOCKED: exact GPT-6 approved thumbnail download returned HTTP 403 on 11/10/2026 (Asia/Hong_Kong); no JPEG bytes acquired, no image record or mapping added",
-    "verification": "Source/licence/content decision supplied by GPT-6 in Issue #22; Codex attempted approved binary retrieval only, no independent source research",
+    "status": "INSTALLED_IN_UNPUBLISHED_DRAFT",
+    "verification": "Exact previously approved Wikimedia thumbnail, HTTP 200. Visually verified daytime keep, moat and mountains. Thumbnail stored without further editing.",
     "attribution": "tsuruta yosuke / Wikimedia Commons / CC BY 2.0",
     "derivativeNotice": "Approved thumbnail is resized; record any further crop/resize if bytes later become available",
     "proposedUse": "Only D2 imageIds[0] and castle Place imageIds[0]; preserve D1/projection night image and every protected asset",
@@ -299,7 +299,15 @@
       "author": "Luka Peternel",
       "license": "CC BY-SA 4.0",
       "status": "file-page licence checked; original download HTTP 403; no asset installed"
-    }
+    },
+    "previousStatus": "BLOCKED: exact GPT-6 approved thumbnail download returned HTTP 403 on 11/10/2026 (Asia/Hong_Kong); no JPEG bytes acquired, no image record or mapping added",
+    "sha256": "7a2da3a545449de9c6afd1038f95effda45c821b43e1a81a1af7bea13f12bac1",
+    "asset": "assets/trips/shirakawago-shinhotaka-2027/matsumoto-castle-day.jpg",
+    "dimensions": [
+      960,
+      640
+    ],
+    "checkedOn": "2027-01-01"
   },
   "unresolved": [
     {
@@ -316,7 +324,7 @@
     },
     {
       "issue": 22,
-      "description": "Daytime photo licence verified but original-file HTTP 403 blocks byte/visual review"
+      "description": "Daylight JPEG installed for D2 and the castle Place. Manual acceptance pending."
     },
     {
       "issue": 23,
@@ -345,14 +353,14 @@
     "Separate user authorization before any Supabase write/publication",
     "Step15D stays blocked"
   ],
-  "draftSha256": "ff459bffec70deda9b4ebdea39a35f51e6a2bd1e03b2bdc64abfac95b434cd86",
+  "draftSha256": "b5caff01bcd03d029f4af86e932d70938b4563caa1f4ea01128379f20bd97af7",
   "sourceReview": "jp2027-source-review.json",
   "validation": {
-    "result": "Draft 12 pending independent review",
+    "result": "Draft 13 pending independent review",
     "checkedAt": "2027-01-01",
-    "candidateSha256": "ff459bffec70deda9b4ebdea39a35f51e6a2bd1e03b2bdc64abfac95b434cd86",
-    "priorCandidateSha256": "fe4f2dd90a2f3cb8c182ea93e7c231b2e30718af362cb2f6e590534ce560c458",
-    "previousFullRegression": "3640 passed for poc.47, draft 11 only",
+    "candidateSha256": "b5caff01bcd03d029f4af86e932d70938b4563caa1f4ea01128379f20bd97af7",
+    "priorCandidateSha256": "ff459bffec70deda9b4ebdea39a35f51e6a2bd1e03b2bdc64abfac95b434cd86",
+    "previousFullRegression": "3650 passed for poc.48 draft 12",
     "newFullRegression": "NOT YET VERIFIED",
     "publicationApproval": false,
     "supabaseWrites": false,

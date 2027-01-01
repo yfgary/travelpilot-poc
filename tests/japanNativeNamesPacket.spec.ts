@@ -14,7 +14,7 @@ const ledger=JSON.parse(readFileSync('docs/proposals/jp2027-source-review.json',
 test('Packet9 exact native-name-only and eight bound source delta restores Packet8 SHA',()=>{
   expect(validateTripSnapshot(draft)).toMatchObject({valid:true})
   expect(createHash('sha256').update(bytes).digest('hex')).toBe(manifest.draftSha256)
-  expect(manifest).toMatchObject({candidateLabel:'jp2027-schema6-review-draft-12',published:false,isCurrent:false,authorizedForSupabaseWrite:false})
+  expect(manifest).toMatchObject({candidateLabel:'jp2027-schema6-review-draft-13',published:false,isCurrent:false,authorizedForSupabaseWrite:false})
   expect(packet.fields).toHaveLength(8)
   expect(packet.sources).toHaveLength(8)
   expect(packet.fields.filter(x=>x.kind==='navigationTarget')).toHaveLength(6)

@@ -2,6 +2,12 @@
 
 Last updated 01/01/2027 (Hong Kong)
 
+## 01/01/2027 — poc.49 daytime castle photograph
+
+The user authorized one further change followed by merging PR #25 to the POC after validation. Draft 13 adds the approved 960 × 640 JPEG for D2 and the castle Place. D1 and the projection Place retain their night photograph. Both builds carry the image locally. The isolated review alone references the new candidate. No published trip, production, service, booking or timing changes.
+
+Source and attribution are in the proposal ledger. The two asset inventories retain every existing fingerprint and add the new JPEG. Reversing the two references and one new image record recovers the exact draft 12 digest before testing earlier packets. Draft 12 passed 3,650 checks on GitHub at 91d0c18. Check the latest PR and Pages runs for draft 13 status.
+
 ## 01/01/2027 — poc.47 deployed, poc.48 unpublished Japan review
 
 [PR #24](https://github.com/yfgary/travelpilot-poc/pull/24) merged as `a258c50` and [Pages deployment](https://github.com/yfgary/travelpilot-poc/actions/runs/53011869083) passed. The normal account route and isolated review both showed poc.47. The normal route requires sign-in or a cached trip.

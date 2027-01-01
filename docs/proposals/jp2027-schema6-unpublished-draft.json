@@ -269,7 +269,7 @@
         "17:30前抵達溫泉旅館"
       ],
       "imageIds": [
-        "jp27-image-matsumoto",
+        "jp27-image-matsumoto-day",
         "jp27-image-outlet"
       ],
       "accommodationId": "jp27-stay-chikumakan",
@@ -1416,7 +1416,7 @@
       "type": "attraction",
       "summary": "現存木造國寶天守；黑色外觀、護城河與北阿爾卑斯背景係松本最具代表性的歷史景觀。",
       "imageIds": [
-        "jp27-image-matsumoto"
+        "jp27-image-matsumoto-day"
       ],
       "activityProfileIds": [
         "jp27-profile-historic-outdoor"
@@ -6244,6 +6244,14 @@
       "id": "jp27-image-matsumoto-station",
       "url": "assets/trips/shirakawago-shinhotaka-2027/matsumoto-station.jpg",
       "alt": "松本站"
+    },
+    {
+      "id": "jp27-image-matsumoto-day",
+      "url": "assets/trips/shirakawago-shinhotaka-2027/matsumoto-castle-day.jpg",
+      "alt": "日間松本城天守、護城河與遠山",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E6%9C%AC%E5%9F%8E_-_Matsumoto_Castle_-_Flickr_-_tsuruta_yosuke.jpg",
+      "attribution": "松本城 · tsuruta yosuke / Wikimedia Commons",
+      "licenseNote": "CC BY 2.0 · 960px 縮圖 · https://creativecommons.org/licenses/by/2.0/"
     }
   ],
   "sources": [

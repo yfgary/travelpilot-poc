@@ -1,3 +1,4 @@
+import { restoreDaylightPhoto } from './japanNativeNamesPacketData'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { test, expect } from './fixtures'
@@ -15,7 +16,7 @@ const ledger = JSON.parse(readFileSync('docs/proposals/jp2027-source-review.json
 test('Packet7 exact source/highlight/descriptions reconstruct Packet5 SHA with all routes/times immutable', () => {
   expect(validateTripSnapshot(draft)).toMatchObject({ valid: true })
   expect(createHash('sha256').update(bytes).digest('hex')).toBe(manifest.draftSha256)
-  expect(manifest).toMatchObject({candidateLabel:'jp2027-schema6-review-draft-12',published:false,isCurrent:false,authorizedForSupabaseWrite:false})
+  expect(manifest).toMatchObject({candidateLabel:'jp2027-schema6-review-draft-13',published:false,isCurrent:false,authorizedForSupabaseWrite:false})
   expect(packet.fields).toHaveLength(3)
   expect(packet.sources).toHaveLength(8)
   expect(packet.highlight).toMatchObject({dayId:'jp27-day-8',index:2,after:'下午直接向東返松本'})
@@ -24,7 +25,7 @@ test('Packet7 exact source/highlight/descriptions reconstruct Packet5 SHA with a
   const originalBytes = readFileSync('tests/fixtures/japan2027-schema5.json')
   expect(createHash('sha256').update(originalBytes).digest('hex')).toBe('09a0bc1a5b75e50b579fd5ec4596912026cf8311fdf262df0c14ca6e235ea57e')
   const original = JSON.parse(originalBytes.toString())
-  expect(draft.images).toEqual(original.images)
+  expect(restoreDaylightPhoto(draft).images).toEqual(original.images)
   // Packet9 adds optional sourced localName fields only. Reverse that exact
   // delta with its pinned SHA256 proof before comparing EVERY legacy target.
   expect(restoreNativeNamesPacket9(draft).navigationTargets).toEqual(original.navigationTargets)

@@ -1199,8 +1199,8 @@
     "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
     "originalSource": "https://www.flickr.com/photos/tsurutayosuke/49447661767/",
     "approvedThumbnailURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%E6%9D%BE%E6%9C%AC%E5%9F%8E_-_Matsumoto_Castle_-_Flickr_-_tsuruta_yosuke.jpg/960px-%E6%9D%BE%E6%9C%AC%E5%9F%8E_-_Matsumoto_Castle_-_Flickr_-_tsuruta_yosuke.jpg",
-    "status": "BLOCKED: exact GPT-6 approved thumbnail download returned HTTP 403 on 11/10/2026 (Asia/Hong_Kong); no JPEG bytes acquired, no image record or mapping added",
-    "verification": "Source/licence/content decision supplied by GPT-6 in Issue #22; Codex attempted approved binary retrieval only, no independent source research",
+    "status": "INSTALLED_IN_UNPUBLISHED_DRAFT",
+    "verification": "Exact previously approved Wikimedia thumbnail, HTTP 200. Visually verified daytime keep, moat and mountains. Thumbnail stored without further editing.",
     "attribution": "tsuruta yosuke / Wikimedia Commons / CC BY 2.0",
     "derivativeNotice": "Approved thumbnail is resized; record any further crop/resize if bytes later become available",
     "proposedUse": "Only D2 imageIds[0] and castle Place imageIds[0]; preserve D1/projection night image and every protected asset",
@@ -1221,7 +1221,15 @@
       "downloadResult": "Container original selected Wikimedia JPEG inaccessible due to network DNS/proxy restriction, no bytes/mime/visual approval",
       "status": "BLOCKED",
       "notChangedInDraft": true
-    }
+    },
+    "previousStatus": "BLOCKED: exact GPT-6 approved thumbnail download returned HTTP 403 on 11/10/2026 (Asia/Hong_Kong); no JPEG bytes acquired, no image record or mapping added",
+    "sha256": "7a2da3a545449de9c6afd1038f95effda45c821b43e1a81a1af7bea13f12bac1",
+    "asset": "assets/trips/shirakawago-shinhotaka-2027/matsumoto-castle-day.jpg",
+    "dimensions": [
+      960,
+      640
+    ],
+    "checkedOn": "2027-01-01"
   },
   "liveCams": {
     "existingRecords": [

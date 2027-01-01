@@ -1,4 +1,5 @@
 import { waitForInitialTrip } from './tripReadiness'
+import { restoreDaylightPhoto } from './japanNativeNamesPacketData'
 import { readFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { test as base, expect } from './fixtures'
@@ -60,7 +61,7 @@ test('content evidence covers original 36 Places and qualifies prices/media with
     expect(draft.sources.some((s: { url: string; entity?: { id: string } }) => entry.urls.includes(s.url) && s.entity?.id === place.id)).toBe(true)
     expect(entry.notReverified).toContain('existing fee/opening/lastEntry/closing')
   }
-  expect(draft.images).toEqual(original.images)
+  expect(restoreDaylightPhoto(draft).images).toEqual(original.images)
   expect(restoreOperationsPacket(draft).liveCams).toEqual(original.liveCams)
   expect(draft.navigationTargets.map(({localName, ...target}:{localName?:string;[key:string]:unknown})=>target)).toEqual(original.navigationTargets)
   for (const key of ['regions', 'weather', 'hardCuts', 'checklists']) expect(draft[key]).toEqual(original[key])
@@ -78,7 +79,14 @@ test('content evidence covers original 36 Places and qualifies prices/media with
     expect(transport.price).toMatchObject({ amount: 1430, currency: 'JPY' })
     expect(transport.price.notes).toContain('不是已付款金額或2027年1月報價')
   }
-  expect(review.daytimePhoto.status).toContain('HTTP 403')
+  expect(review.daytimePhoto.previousStatus).toContain('HTTP 403')
+  expect(review.daytimePhoto.status).toBe('INSTALLED_IN_UNPUBLISHED_DRAFT')
+  const photo = draft.images.at(-1)
+  expect(photo.url).toBe(review.daytimePhoto.asset)
+  expect(photo.sourceURL).toBe(review.daytimePhoto.filePage)
+  expect(photo.licenseNote).toContain(review.daytimePhoto.licenseURL)
+  expect(photo.attribution).toContain(review.daytimePhoto.author)
+  expect(createHash('sha256').update(readFileSync(photo.url)).digest('hex')).toBe('7a2da3a545449de9c6afd1038f95effda45c821b43e1a81a1af7bea13f12bac1')
   expect(review.liveCams.additionalCandidate.playbackVerified).toBe(false)
   expect(createHash('sha256').update(readFileSync('docs/proposals/jp2027-schema6-unpublished-draft.json')).digest('hex')).toBe(manifest.draftSha256)
   expect(readFileSync('src/data/trips.ts', 'utf8')).not.toContain('proposals')

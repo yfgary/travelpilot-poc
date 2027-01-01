@@ -12,8 +12,19 @@ export const navigationReview = JSON.parse(readFileSync('docs/proposals/jp2027-s
   priorCandidateSha256: string; names: Record<string, string>; sources: TripSnapshot['sources']
 }
 
-export function restoreJanuaryReview<T extends TripSnapshot>(snapshot:T):T {
+export function restoreDaylightPhoto<T extends TripSnapshot>(snapshot:T):T {
   const r = structuredClone(snapshot)
+  expect(r.images.pop()?.id).toBe('jp27-image-matsumoto-day')
+  for (const target of [r.days[1], r.places.find(place => place.id === 'jp27-place-matsumoto-castle')!]) {
+    expect(target.imageIds[0]).toBe('jp27-image-matsumoto-day')
+    target.imageIds[0] = 'jp27-image-matsumoto'
+  }
+  expect(createHash('sha256').update(JSON.stringify(r,null,2)+'\n').digest('hex')).toBe('ff459bffec70deda9b4ebdea39a35f51e6a2bd1e03b2bdc64abfac95b434cd86')
+  return r
+}
+
+export function restoreJanuaryReview<T extends TripSnapshot>(snapshot:T):T {
+  const r = restoreDaylightPhoto(snapshot)
   expect(navigationReview.sources).toHaveLength(7)
   expect(Object.keys(navigationReview.names)).toHaveLength(5)
   expect(r.sources.slice(-7)).toEqual(navigationReview.sources)

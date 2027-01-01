@@ -2,6 +2,10 @@
 
 **Review-only; no runtime import, publication, merge or deployment.** This candidate does not replace `jp2027.1`, update Supabase or begin Step 15D. `jp2027.2-DRAFT-UNPUBLISHED` is a review label, not a reserved or activated version.
 
+## Draft 13 — 01/01/2027
+
+The [daylight photograph](https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E6%9C%AC%E5%9F%8E_-_Matsumoto_Castle_-_Flickr_-_tsuruta_yosuke.jpg) by tsuruta yosuke is stored locally under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The approved Wikimedia 960 px thumbnail is used unchanged. Only D2 and the daytime castle Place use it. The earlier download failure below is historical. Review changes have no effect on published account data.
+
 ## January review, draft 12
 
 The isolated review uses the checked draft through preview/inputs.json. The normal site still reads account data. Draft 12 covers all 11 navigation labels, Chinese titles for the Matsumoto projection and two conditional D2 breaks. Source evidence and reversible edits are in navigationReview20270101. The cave parking text describes a shared car park, without claiming a separate official proper name. The service areas are options only when approaching from the listed direction.
