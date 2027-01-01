@@ -1,5 +1,9 @@
 # TravelPilot V2 — Decision Log
 
+## 02/01/2027 — poc.61 camera sources and fallback links
+
+Camera catalogue replacements keep the original date bindings and identify viewpoint changes in data. External panoramas require a user action and stay outside the embedded player. A separate status link can lead to a regional reference. Distinguish device load time in the trip timezone from the time printed on a source image. A slow image exposes guidance after eight seconds without cancelling the request or starting another one. No background polling or new provider permissions.
+
 ## 02/01/2027 — poc.57–59 camera playback, fares and rest stops
 
 Only explicitly requested, exact HTTPS privacy-enhanced player embeds with an 11-character ID on a different origin may use their own origin storage. Keep the generic opaque sandbox on ordinary cards and unrecognised sources. Still retries send only the referring origin. Preserve the official link alongside direct still access. No third-party proxy, automatic polling or playback claim.

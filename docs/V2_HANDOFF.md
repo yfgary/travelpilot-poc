@@ -1,5 +1,15 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 02/01/2027 — poc.61 camera sources and fallback links
+
+Confirm the PR head and Pages version before testing any new feed. On the deployed review, check each changed view against its operator page and observe advancing frames or image timestamps. Capture the result separately on mobile. Eight new video IDs keep the intended view, two Goryu views changed to the terrace and entrance, and the former west angle now links out to a panorama. The source inventory in V2_R6_LIVE_CAM_AUDIT.md remains a historical record.
+
+Operator references checked on 02/01/2027
+
+- [Karuizawa](https://www.town.karuizawa.lg.jp/page/1427.html) lists ten town pages. Camera 2, 3, 6 and 9 had changed IDs.
+- [Nagano INC](https://catv.nagano-inc.co.jp/inc/) lists the JR station feed. [Goryu](https://www.hakubagoryu.jp/live-camera/) lists the panorama, terrace, entrance, car park and gondola station. [Shinhotaka](https://shinhotaka-ropeway.jp/) links to a new stream.
+- The [national road office](https://www.cbr.mlit.go.jp/takayama/cctv/cctv_awa.html) displayed Hirayu and Nakanoyu images stamped 02/01/2027 07:28. It describes a nominal 15-minute interval with possible delays. [Shirakawa](https://shirakawa-going.jp/) provides regional traffic information. These alternatives cannot confirm the exact nine road views. The original stills and manual retry remain available.
+
 ## 02/01/2027 — poc.60 place guides for item 23
 
 Review the six sections in each Place dialog, including the backup stops and Nawate. Confirm the seasonal details again before travel. The placeGuides60 evidence entry preserves the previous fields and added sources for exact draft 15 reconstruction. Check PR validation before merge. Item 23 awaits manual acceptance. No production or Supabase update.

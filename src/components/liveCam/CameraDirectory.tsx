@@ -17,7 +17,7 @@ export function CameraDirectory({ sources, dayId }: { sources: LiveCamera[]; day
       <input type="search" aria-label="搜尋鏡頭" placeholder="搜尋地點或道路" value={query}
         onChange={event => { select(undefined); setQuery(event.target.value) }} />
       <div role="group" aria-label="影像類型">
-        {([['all','全部'],['embed','影片'],['image','圖片']] as const).map(([key, label]) =>
+        {([['all','全部'],['embed','影片'],['image','圖片'],['external','外部']] as const).map(([key, label]) =>
           <button key={key} className="itinerary-action" aria-pressed={kind === key}
             onClick={() => { select(undefined); setKind(key) }}>
             {label} {key === 'all' ? matching.length : matching.filter(cam => cam.sourceType === key).length}
@@ -31,7 +31,7 @@ export function CameraDirectory({ sources, dayId }: { sources: LiveCamera[]; day
       const open = selected === cam.id
       return <div className="camera-choice" key={cam.id}>
         <button type="button" aria-expanded={open} onClick={() => select(open ? undefined : cam.id)}>
-          <span>{cam.sourceType === 'image' ? '圖片' : '影片'}</span>
+          <span>{cam.sourceType === 'image' ? '圖片' : cam.sourceType === 'external' ? '外部' : '影片'}</span>
           <strong>{cam.label}<small>{item.days.map(day => 'D' + day.dayNumber).join(' · ')}</small></strong>
           <span aria-hidden="true">{open ? '−' : '＋'}</span>
         </button>
@@ -39,7 +39,10 @@ export function CameraDirectory({ sources, dayId }: { sources: LiveCamera[]; day
           <ExternalLink href={cam.officialURL ?? cam.sourceURL}>開啟{item.sourceLabel}來源 ↗</ExternalLink>
           {cam.sourceType === 'image' && cam.officialURL && cam.officialURL !== cam.sourceURL &&
             <ExternalLink href={cam.sourceURL} label={`直接開啟原圖：${cam.label}`}>直接開啟原圖 ↗</ExternalLink>}
-          <CameraMedia item={item} requested />
+          {cam.statusURL && cam.statusURL !== cam.officialURL && cam.statusURL !== cam.sourceURL &&
+            <ExternalLink href={cam.statusURL}>{cam.sourceType === 'image' ? '備用資訊' : '官方網站'} ↗</ExternalLink>}
+          {item.description && <p className="camera-note">{item.description}</p>}
+          {cam.sourceType !== 'external' && <CameraMedia item={item} requested timeZone={snapshot.trip.timezone} />}
         </div>}
       </div>
     })}
