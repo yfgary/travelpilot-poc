@@ -1,6 +1,10 @@
 # TravelPilot V2 — Current State
 
-Last updated 01/01/2027 (Hong Kong)
+Last updated 02/01/2027 (Hong Kong)
+
+## 02/01/2027 — poc.55 shared itinerary navigation and spacing
+
+PR #29 passed 3,690 checks on .54. The .55 update addresses Issue #22 items 4 and 11 and tightens timeline spacing. Detailed itinerary and Today Mode share destination selection. The main trip panel scrolls without a visible vertical bar. The horizontal navigation keeps its own overflow. Review draft 14 and published trip data are unchanged from .54.
 
 ## 01/01/2027 — poc.54 daily galleries
 

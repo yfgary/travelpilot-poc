@@ -121,3 +121,7 @@ p { margin: 0.5rem 0; }
 .back-button:hover { background: #0865ad; box-shadow: 0 4px 12px rgb(9 46 114 / 32%); }
 .back-button:focus-visible { outline: 3px solid var(--tp-deep); outline-offset: 3px; }
 .back-button:active { background: var(--tp-deep); box-shadow: inset 0 2px 4px rgb(0 0 0 / 24%); }
+
+/* Keep the main scroller and the horizontal trip tabs independently scrollable. */
+.content-shell:has(.trip-navigation) { scrollbar-width: none; }
+.content-shell:has(.trip-navigation)::-webkit-scrollbar { width: 0; }

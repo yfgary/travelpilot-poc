@@ -1,6 +1,7 @@
 import type { TripSnapshot } from '../../data/schema/trip'
 import type { TimelineItem } from '../../data/itinerary'
-import { formatDuration, timelineTypes } from '../../data/itinerary'
+import { formatDuration, resolveMaps, timelineTypes } from '../../data/itinerary'
+import { resolveTodayStop } from '../../data/today'
 import { timelineTiming, timelineTimeLabel } from '../../data/tripTime'
 import { AccommodationCard, HardCutCard, NavigationCard, PlaceCard, TransportCard } from './EntityCards'
 import { MapsAction } from './ContentActions'
@@ -10,6 +11,7 @@ export function Timeline({ items, snapshot, onDetail, summaryStayId }: { summary
   if (!items.length) return null
   return <section className="day-timeline" aria-label="當日時間軸"><h3>當日行程</h3><ol className="timeline-list">
     {items.map((item) => {
+      const stop = resolveTodayStop(snapshot, item)
       const place = snapshot.places.find((p) => p.id === item.placeId)
       const stay = snapshot.accommodations.find((s) => s.id === item.accommodationId)
       const transport = snapshot.transport.find((t) => t.id === item.transportId)
@@ -22,20 +24,20 @@ export function Timeline({ items, snapshot, onDetail, summaryStayId }: { summary
           <time dateTime={timing.end.dateTime}>{timelineTimeLabel(item, 'end')}</time>
         </> : <>{item.startTime && <time>{item.startTime}</time>}{item.startTime && item.endTime && <span aria-hidden="true"> – </span>}{item.endTime && <time>{item.endTime}</time>}</>}</div>
         <div className={`timeline-event${cut ? ' has-hard-cut' : ''}`}>
-          <div className="timeline-badges"><span>{meta.icon} {meta.label}</span>
-            {item.durationMinutes !== undefined && <span>◷ {formatDuration(item.durationMinutes)}</span>}
-            {(item.optional || item.bonus) && <span className="optional-badge">可選／Bonus</span>}</div>
-          {stay && stay.id === summaryStayId ? <>
-            <h4 className="entity-inline-title"><span>{item.title}</span><MapsAction entity={stay} name={stay.name} /></h4>
-            <NativeName entity={stay} />
-          </> : <h4>{item.title}</h4>}
+          <div className="timeline-heading">
+            <h4 className="entity-inline-title timeline-title"><span>{item.title}</span>{stop && <MapsAction entity={{ mapURL: stop.maps }} name={stop.name} />}</h4>
+            <div className="timeline-badges"><span>{meta.icon} {meta.label}</span>
+              {item.durationMinutes !== undefined && <span>◷ {formatDuration(item.durationMinutes)}</span>}
+              {(item.optional || item.bonus) && <span className="optional-badge">可選／Bonus</span>}</div>
+          </div>
+          {stay && stay.id === summaryStayId && <NativeName entity={stay} />}
           {item.description && <p>{item.description}</p>}
           {item.warning && <p className="content-warning">⚠ 注意：{item.warning}</p>}
           {cut && <HardCutCard cut={cut} snapshot={snapshot} />}
-          {place && <PlaceCard place={place} onDetail={onDetail} />}
-          {transport && <TransportCard transport={transport} snapshot={snapshot} />}
-          {stay && stay.id !== summaryStayId && <AccommodationCard stay={stay} compact />}
-          {target && <NavigationCard target={target} />}
+          {place && <PlaceCard showMap={resolveMaps(place) !== stop?.maps} place={place} onDetail={onDetail} />}
+          {transport && <TransportCard showMap={false} transport={transport} snapshot={snapshot} />}
+          {stay && stay.id !== summaryStayId && <AccommodationCard showMap={resolveMaps(stay) !== stop?.maps} stay={stay} compact />}
+          {target && <NavigationCard showMap={resolveMaps(target) !== stop?.maps} target={target} />}
         </div>
       </li>
     })}

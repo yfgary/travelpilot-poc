@@ -403,3 +403,28 @@ test('review galleries show nine complete sets of three local photos with accura
   }
   expect(await page.locator('main').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
 })
+
+test('itinerary title pins use explicit destinations and omit unrelated rental offices', async ({ page }) => {
+  await trip(page, 'itinerary')
+  const main = page.locator('main')
+  await expect(main).toHaveCSS('scrollbar-width', 'none')
+  await main.evaluate(el => { el.scrollTop = 300 })
+  await expect.poll(() => main.evaluate(el => el.scrollTop)).toBeGreaterThan(0)
+  await expect(page.locator('.trip-navigation')).toHaveCSS('position', 'sticky')
+  for (const [dayNumber, itemId, targetId] of [
+    [2, 'jp27-tl-d2-pickup', 'jp27-nav-times-matsumoto'],
+    [6, 'jp27-tl-d6-drive-shirakawa', 'jp27-nav-shirakawago-parking'],
+  ] as const) {
+    const day = page.locator('.itinerary-day').nth(dayNumber - 1)
+    if (await day.getAttribute('open') === null) await day.locator('summary').first().press('Enter')
+    const row = day.locator(`[data-item-id="${itemId}"]`)
+    const target = (snapshot as TripSnapshot).navigationTargets.find(entry => entry.id === targetId)!
+    await expect(row.locator('.maps-pin')).toHaveCount(1)
+    await expect(row.locator('.timeline-title a')).toHaveAttribute('href', target.mapURL!)
+    await expect(row.locator('.timeline-title .maps-pin')).toBeVisible()
+    expect(await row.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+  }
+  const back = page.locator('[data-item-id="jp27-tl-d6-return"]')
+  await expect(back).toBeVisible()
+  await expect(back.locator('.maps-pin')).toHaveCount(0)
+})
