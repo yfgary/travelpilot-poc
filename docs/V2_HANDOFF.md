@@ -1,5 +1,9 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 01/01/2027 — poc.53 manual camera refresh
+
+PR #28 is still draft. Run 53148142541 failed on the initial .53 head. Check the latest branch SHA and its own QA before considering a POC merge. Keep #22 item 25 open for real playback and route verification.
+
 ## 01/01/2027 — poc.53 on-demand Live Cam directory
 
 Review ui/poc53-live-cameras and its first QA result. Last approved merge was .52. Confirm actual cross-origin image and video playback from a permitted origin before considering Issue #22 item 25 complete. The directory uses the V1 reference dates, which require route review. Keep the existing draft, production and Supabase unchanged.

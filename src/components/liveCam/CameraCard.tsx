@@ -8,6 +8,7 @@ export function CameraMedia({ item, requested = false }: { item: ResolvedCamera;
   const presentation = cameraPresentation(cam)
   const [failed, setFailed] = useState(false)
   const [online, setOnline] = useState(navigator.onLine)
+  const [refreshURL, setRefreshURL] = useState<string>()
   const [attempt, setAttempt] = useState(0)
   const [status, setStatus] = useState<'pending' | 'loading' | 'document-loaded' | 'unconfirmed'>('pending')
   const [loadedAt, setLoadedAt] = useState<Date | null>(null)
@@ -33,13 +34,24 @@ export function CameraMedia({ item, requested = false }: { item: ResolvedCamera;
     return () => { observer.disconnect(); window.clearTimeout(timer) }
   }, [online, failed, attempt, presentation.mode])
   const image = presentation.mode === 'image' ? presentation.source : presentation.mode === 'external' ? presentation.preview : undefined
-  function retry() { setFailed(false); setStatus('pending'); setLoadedAt(null); setAttempt((value) => value + 1) }
+  function retry() {
+    // Replacing an img with the same URL may fire load from cache without a request.
+    // Leave provider query strings (including signed URLs) and source links intact.
+    if (requested && image && presentation.mode === 'image') {
+      const url = new URL(image)
+      if (!url.search) {
+        url.searchParams.set('tp_refresh', crypto.randomUUID())
+        setRefreshURL(url.href)
+      }
+    }
+    setFailed(false); setStatus('pending'); setLoadedAt(null); setAttempt(value => value + 1)
+  }
   function loaded() { setStatus('document-loaded'); if (image) setLoadedAt(new Date()) }
   return <>
     <div ref={ref} className="camera-media">
       {!online ? <p>目前離線；連線後可開啟來源查看畫面。</p> : failed ? <p>暫時未能載入畫面，請使用下方來源連結。</p> : presentation.mode === 'embed' ?
         <iframe key={attempt} src={presentation.source} title={cam.label} loading="lazy" allowFullScreen allow="fullscreen" sandbox="allow-scripts allow-presentation" referrerPolicy={requested ? 'strict-origin' : 'no-referrer'} onLoad={loaded} onError={() => setFailed(true)} /> : image ?
-          <img key={attempt} src={image} alt={cam.label} loading="lazy" referrerPolicy="no-referrer" onLoad={loaded} onError={() => setFailed(true)} /> :
+          <img key={attempt} src={refreshURL ?? image} alt={cam.label} loading="lazy" referrerPolicy="no-referrer" onLoad={loaded} onError={() => setFailed(true)} /> :
           <p>此來源請在官方／來源頁面開啟。{cam.sourceType !== 'external' && <> HTTP 來源不會在此嵌入。</>}</p>}
     </div>
     {online && !failed && presentation.mode === 'embed' && <p className="camera-note" data-testid="camera-frame-status" aria-live="polite">

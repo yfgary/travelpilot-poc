@@ -29,8 +29,11 @@ test('camera directory loads only the chosen media, supports retry and stops on 
     if (target.startsWith(root)) return route.continue()
     requests.push(target)
     if (target === frame.sourceURL) return route.fulfill({ contentType: 'text/html', body: '<p>Controlled frame</p>' })
-    if (target === image.sourceURL && requests.filter(v => v === target).length > 1)
-      return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"/>' })
+    if (target.startsWith(image.sourceURL + '?tp_refresh=')) {
+      const width = requests.length === 3 ? 640 : 800
+      return route.fulfill({ contentType: 'image/svg+xml', headers: { 'Cache-Control': 'public, max-age=3600' },
+        body: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="360"/>` })
+    }
     return route.abort()
   })
   await page.goto(url)
@@ -49,14 +52,27 @@ test('camera directory loads only the chosen media, supports retry and stops on 
   await list.getByRole('button', { name: '重新嘗試載入' }).click()
   await expect(list.locator('time')).toBeVisible()
   await expect(list.getByRole('link')).toHaveAttribute('href', image.officialURL)
+  const still = list.locator('img')
+  await expect(still).toHaveJSProperty('naturalWidth', 640)
+  const retryURL = await still.getAttribute('src')
   await list.getByRole('button', { name: '重新載入圖片' }).click()
+  await expect(still).toHaveJSProperty('naturalWidth', 800)
+  const reloadURL = await still.getAttribute('src')
+  expect(reloadURL).not.toEqual(retryURL)
+  for (const address of [retryURL, reloadURL]) {
+    const parsed = new URL(address!)
+    expect(parsed.search).toMatch(/^\?tp_refresh=[a-f0-9-]{36}$/)
+    parsed.search = ''
+    expect(parsed.href).toEqual(image.sourceURL)
+  }
+  await expect(list.getByRole('link')).toHaveAttribute('href', image.officialURL)
   await expect(list.locator('time')).toBeVisible()
   await page.getByRole('navigation', {name:'Live Cam 行程日期'}).getByRole('button',{name:/^D3/}).click()
   await expect(list.locator('img,iframe')).toHaveCount(0)
   await expect(choices).toHaveCount(4)
   await list.getByRole('searchbox').fill('小布施')
   await expect(choices).toHaveCount(1)
-  expect(requests).toEqual([frame.sourceURL, image.sourceURL, image.sourceURL, image.sourceURL])
+  expect(requests).toEqual([frame.sourceURL, image.sourceURL, retryURL, reloadURL])
   await page.goto(root + '#/trip/demo-road-trip/live')
   await expect(page.getByTestId('camera-card').first()).toBeVisible()
   await expect(list).toHaveCount(0)

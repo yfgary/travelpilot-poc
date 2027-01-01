@@ -2,6 +2,12 @@
 
 Last updated 01/01/2027 (Hong Kong)
 
+## 01/01/2027 — poc.53 manual camera refresh
+
+Run 53148142541 at 5bfde35 passed 3,680 checks and failed all five widths of the new image reload test. The browser fired load without the third image request. In a local cacheable-image reproduction two mounts of the same URL produced one server request, while distinct query values reached the server and returned different image widths. This reproduces the symptom without proving the exact CI cache mechanism.
+
+On-demand still retries and reloads use a unique URL parameter when the original has no query (all 11 catalogue stills). Keep existing queries, initial image requests, source links, embed settings and ordinary cameras unchanged. The test verifies all four requests, their order, the original host/path, distinct refresh values, and rendered widths of 640 then 800. Both builds, Pages verification and 40 focused tests passed locally across five widths. Provider freshness and actual playback remain unconfirmed.
+
 ## 01/01/2027 — poc.53 on-demand Live Cam directory
 
 PR #27 merged as 933d047 and deployed .52 after 3,675 checks and five smoke checks. For Issue #22 item 25 the .53 review adds an on-demand directory using the prior V1 audit (44 distinct references across 57 day associations, including 33 video references and 11 stills). Seven existing external pages remain. The original bindings are references only and may differ from the current driving route. No publication, mutation of draft 13, new backend, cache or service worker.
