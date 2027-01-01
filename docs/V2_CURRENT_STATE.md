@@ -2,6 +2,12 @@
 
 Last updated 01/01/2027 (Hong Kong)
 
+## 01/01/2027 — poc.53 on-demand Live Cam directory
+
+PR #27 merged as 933d047 and deployed .52 after 3,675 checks and five smoke checks. For Issue #22 item 25 the .53 review adds an on-demand directory using the prior V1 audit (44 distinct references across 57 day associations, including 33 video references and 11 stills). Seven existing external pages remain. The original bindings are references only and may differ from the current driving route. No publication, mutation of draft 13, new backend, cache or service worker.
+
+Eight still URLs returned image content via a separate retrieval tool. Three requests were inconclusive (070_0062, 070_0091, 070_0061). No capture freshness, real browser playback, embedding permission or current stream availability was established. Both builds, Pages verification and 60 focused checks passed locally at five widths. The UI tests intercept requests and prove interactions only. Issue #22 remains open.
+
 ## 01/01/2027 — poc.52 Today navigation and time limits
 
 PR #27 passed 3,665 checks at ea09836 (.51). The .52 update moves navigation and canonical time limits above the daily summary, labels separate parking links by activity, and removes shared car booking fallbacks on individual legs. No schema, trip data, service or asset changes. Initial local testing exposed a transport link regression (10 failures). After restricting the filter to shared travel legs, all 80 focused checks passed across five widths. Both builds and Pages verification passed. Verify the new PR head and Pages workflow separately.

@@ -23,3 +23,18 @@
 @media (max-width: 360px) { .camera-media { aspect-ratio: auto; min-height: 9rem; } .camera-media:has(iframe), .camera-media:has(img) { aspect-ratio: 16 / 9; min-height: 0; } }
 .camera-media-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
 .camera-aliases { padding: .4rem .65rem; margin: .5rem 0; border-left: 3px solid var(--tp-line); color: var(--tp-muted); font-size: .8rem; }
+
+.camera-directory { border:1px solid var(--tp-line); border-radius:16px; background:white; padding:.85rem; margin-bottom:1.25rem; }
+.camera-tools, .camera-tools > div { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; }
+.camera-tools input { flex:1 1 15rem; min-width:0; border:1px solid #aac3d6; border-radius:10px; padding:.6rem; font:inherit; min-height:44px; }
+.camera-tools button { min-height:44px; padding:.4rem .55rem; }
+.camera-tools [aria-pressed=true] { color:white; background:#174f7d; }
+.camera-choice { border-top:1px solid var(--tp-line); }
+.camera-choice > button { display:grid; grid-template-columns:auto minmax(0,1fr) auto; text-align:left; gap:.65rem; align-items:center; width:100%; padding:.65rem .25rem; background:white; color:#174967; border:0; font:inherit; cursor:pointer; overflow-wrap:anywhere; }
+.camera-choice > button[aria-expanded=true] { background:#edf6fc; }
+.camera-choice > button span:first-child { color:#175752; background:#def4ef; font-weight:700; border-radius:6px; font-size:.8rem; padding:.2rem .4rem; }
+.camera-choice small { display:block; color:#536a79; font-weight:400; margin-top:.15rem; }
+.camera-viewer { max-width:50rem; margin:.6rem auto; }
+.camera-viewer img { object-fit:contain; }
+.camera-viewer .camera-media { min-height:10rem; }
+.live-cam-page:has(.camera-directory) .camera-media:has(> p:only-child) { aspect-ratio:auto; min-height:0; }

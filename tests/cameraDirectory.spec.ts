@@ -1,0 +1,63 @@
+import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import descriptor from '../preview/inputs.json' with { type: 'json' }
+import catalogue from '../preview/cameras.json' with { type: 'json' }
+
+const root = 'http://127.0.0.1:4174/travelpilot-poc/review/'
+const url = root + '#/trip/' + descriptor.slug + '/live'
+test('camera inventory matches the V1 audit and keeps each distinct resource and its day associations', () => {
+  const rows = readFileSync('docs/V2_R6_LIVE_CAM_AUDIT.md', 'utf8').split('\n').filter(line => /^\| (image|youtube) ·/.test(line))
+  const snapshot = JSON.parse(readFileSync(descriptor.file, 'utf8'))
+  expect(catalogue.tripId).toBe(snapshot.trip.id)
+  expect(catalogue.sources).toHaveLength(44)
+  expect(new Set(catalogue.sources.map(cam => cam.sourceURL)).size).toBe(44)
+  expect(rows).toHaveLength(44)
+  rows.forEach((row, i) => {
+    const [, name, sourceURL, dates, officialURL] = row.split('|').map(value => value.trim())
+    expect(catalogue.sources[i]).toMatchObject({ label: name.split(' · ')[1], sourceURL, officialURL,
+      routeDayIds: dates.split(', ').map(day => snapshot.days[Number(day.slice(1)) - 1].id),
+      sourceType: name.startsWith('image') ? 'image' : 'embed' })
+  })
+})
+
+test('camera directory loads only the chosen media, supports retry and stops on day or trip change', async ({ page }) => {
+  const requests: string[] = []
+  const frame = catalogue.sources.find(cam => cam.sourceType === 'embed')!
+  const image = catalogue.sources.find(cam => cam.sourceType === 'image')!
+  await page.route('**/*', route => {
+    const target = route.request().url()
+    if (target.startsWith(root)) return route.continue()
+    requests.push(target)
+    if (target === frame.sourceURL) return route.fulfill({ contentType: 'text/html', body: '<p>Controlled frame</p>' })
+    if (target === image.sourceURL && requests.filter(v => v === target).length > 1)
+      return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"/>' })
+    return route.abort()
+  })
+  await page.goto(url)
+  const list = page.locator('.camera-directory'), choices = list.locator('.camera-choice > button')
+  await expect(choices).toHaveCount(44)
+  await expect(page.getByTestId('camera-card')).toHaveCount(7)
+  expect(requests).toEqual([])
+  await choices.first().click()
+  await expect(list.frameLocator('iframe').getByText('Controlled frame')).toBeVisible()
+  await expect(list.locator('iframe')).toHaveAttribute('sandbox', 'allow-scripts allow-presentation')
+  await expect(list.getByRole('link')).toHaveAttribute('href', frame.officialURL)
+  await list.getByRole('button', { name: '圖片 11' }).click()
+  await expect(list.locator('iframe')).toHaveCount(0)
+  await expect(choices).toHaveCount(11)
+  await choices.first().click()
+  await list.getByRole('button', { name: '重新嘗試載入' }).click()
+  await expect(list.locator('time')).toBeVisible()
+  await expect(list.getByRole('link')).toHaveAttribute('href', image.officialURL)
+  await list.getByRole('button', { name: '重新載入圖片' }).click()
+  await expect(list.locator('time')).toBeVisible()
+  await page.getByRole('navigation', {name:'Live Cam 行程日期'}).getByRole('button',{name:/^D3/}).click()
+  await expect(list.locator('img,iframe')).toHaveCount(0)
+  await expect(choices).toHaveCount(4)
+  await list.getByRole('searchbox').fill('小布施')
+  await expect(choices).toHaveCount(1)
+  expect(requests).toEqual([frame.sourceURL, image.sourceURL, image.sourceURL, image.sourceURL])
+  await page.goto(root + '#/trip/demo-road-trip/live')
+  await expect(page.getByTestId('camera-card').first()).toBeVisible()
+  await expect(list).toHaveCount(0)
+})
