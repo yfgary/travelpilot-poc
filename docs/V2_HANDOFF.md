@@ -1,5 +1,13 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 02/01/2027 — poc.57–59 camera playback, fares and rest stops
+
+Check PR #30 and its exact deployment SHA. Recheck the two players and Gifu stills on the deployed review. Player loading and successful decoding alone cannot establish live status. Record actual playback separately. The corrected review data shows the optional timed projection and separate untimed Nawate Bonus. Both flight amounts exclude the unallocated pass. The content ledger records the route evidence and earlier draft checksum. Item 23 remains outstanding.
+
+## 02/01/2027 — poc.56 daily vehicle details and camera sources
+
+Issue #22 item 25 remains open. On the deployed .55 POC in cloud Chrome, the Heiwa and Obuse bridge stills decoded at 720px wide. All nine Gifu stills showed a load error. Matsumoto Castle and Shinhotaka embeds logged writeEmbed errors and playback was unconfirmed. The other 31 videos were not individually checked. These observations do not establish source outages or image freshness. Check on a physical device before accepting playback. The .56 draft prioritises source access and keeps the frame sandbox intact.
+
 ## 02/01/2027 — poc.55 shared itinerary navigation and spacing
 
 PR #29 combines the .54 review galleries with .55 shared timeline improvements. Check the latest head and Pages run before reporting deployment. Test the trip scroller and title pins on a physical phone. Live Cam playback and user acceptance remain open. No production or Supabase changes.

@@ -245,7 +245,7 @@
           "description": "JR準時、精神好先去；延誤即Cut。",
           "durationMinutes": 40,
           "placeId": "jp27-place-matsumoto-projection",
-          "bonus": true
+          "bonus": false
         }
       ],
       "optionalContent": [
@@ -435,7 +435,7 @@
           "optional": false,
           "startTime": "09:15",
           "endTime": "10:00",
-          "description": "成人の日，刻意將Snow Monkey留D4。",
+          "description": "成人の日，刻意將Snow Monkey留D4。\n休息安排｜若由更埴沿 E18 往長野、上越，經過松代 PA（下り）可泊車、去洗手間。較遲先上高速或者行一般道路就略過，到小布施泊好車再休息。",
           "durationMinutes": 45,
           "transportId": "jp27-transport-rental-car"
         },
@@ -490,7 +490,7 @@
           "optional": false,
           "startTime": "13:40",
           "endTime": "14:20",
-          "description": "入溫泉街前按旅館指示泊車。",
+          "description": "入溫泉街前按旅館指示泊車。\n休息安排｜由中野往澀溫泉，若行國道292號經湯田中 IC 附近，可喺「道の駅 北信州やまのうち」短休。想買當地農產先核對直銷店營業時間，唔好影響旅館入住。",
           "durationMinutes": 40,
           "transportId": "jp27-transport-rental-car"
         },
@@ -592,7 +592,7 @@
           "optional": false,
           "startTime": "09:00",
           "endTime": "09:40",
-          "description": "導航冬季可用入口，不走封閉林道。",
+          "description": "導航冬季可用入口，不走封閉林道。\n休息安排｜由澀溫泉去上林入口屬短途，按一般道路規劃，冇安排高速 SA／PA。離開旅館前先去洗手間，到指定停車場再換雪地裝備。",
           "durationMinutes": 40,
           "transportId": "jp27-transport-rental-car",
           "navigationTargetId": "jp27-nav-monkey-parking"
@@ -635,7 +635,7 @@
           "optional": false,
           "startTime": "12:05",
           "endTime": "12:45",
-          "description": "前往AEON方向。",
+          "description": "前往AEON方向。\n休息安排｜若經國道292號往中野，可喺湯田中 IC 附近嘅「道の駅 北信州やまのうち」休息、補給。若導航唔經就直接去須坂午餐，毋須繞路。",
           "durationMinutes": 40,
           "transportId": "jp27-transport-rental-car"
         },
@@ -668,7 +668,7 @@
           "optional": false,
           "startTime": "17:00",
           "endTime": "17:40",
-          "description": "前往Hotel JAL City Nagano。",
+          "description": "前往Hotel JAL City Nagano。\n休息安排｜須坂去長野按市區路線規劃，冇安排高速 SA／PA。喺商場完成補給，抵達酒店泊好車再休息。",
           "durationMinutes": 40,
           "transportId": "jp27-transport-rental-car"
         },
@@ -744,7 +744,7 @@
           "optional": false,
           "startTime": "09:00",
           "endTime": "10:15",
-          "description": "冬季預鬆，遇大雪不趕。",
+          "description": "冬季預鬆，遇大雪不趕。\n休息安排｜若沿長野大町線往白馬經中條，可停「道の駅 中条」去洗手間、伸展雙腳。呢度係一般道路休息站，唔係高速 PA。若導航改道就略過。",
           "durationMinutes": 75,
           "transportId": "jp27-transport-rental-car",
           "navigationTargetId": "jp27-nav-iwatake-base"
@@ -777,7 +777,7 @@
           "optional": false,
           "startTime": "13:20",
           "endTime": "16:30",
-          "description": "冬季長途段，保留安全Buffer。\n如當日白馬往高山路線經平湯／國道158號，岐阜縣2026年10月仍公告高山市丹生川町塩屋約2.4公里因山泥傾瀉封閉，復修目標為2026年度末而非2027年1月保證重開；私家車當時可經指定高山市道短途繞道（一般參考額外約10分鐘）或按官方指引選擇其他繞道，冬季通行、時間及安全須臨行再查。県道89號冬季封閉，76號有陡坡窄彎，切勿因導航顯示較快而冒險或硬趕原定16:30。",
+          "description": "冬季長途段，保留安全Buffer。\n如當日白馬往高山路線經平湯／國道158號，岐阜縣2026年10月仍公告高山市丹生川町塩屋約2.4公里因山泥傾瀉封閉，復修目標為2026年度末而非2027年1月保證重開；私家車當時可經指定高山市道短途繞道（一般參考額外約10分鐘）或按官方指引選擇其他繞道，冬季通行、時間及安全須臨行再查。県道89號冬季封閉，76號有陡坡窄彎，切勿因導航顯示較快而冒險或硬趕原定16:30。\n休息安排｜若沿國道148號由白馬向南經神城，可先喺「道の駅 白馬」短休。若再經松本沿國道158號向西，途經「道の駅 風穴の里」可再休息。改行其他路線就另揀沿途休息點，停留時間另計。塩屋段出發前再查岐阜縣規制。",
           "durationMinutes": 190,
           "transportId": "jp27-transport-rental-car",
           "hardCutId": "jp27-cut-d5-hakuba"
@@ -860,7 +860,7 @@
           "optional": false,
           "startTime": "09:00",
           "endTime": "10:05",
-          "description": "冬季路況預鬆。",
+          "description": "冬季路況預鬆。\n休息安排｜若由飛驒清見 IC 上 E41 往白川鄉 IC，可停飛驒河合 PA（下り，金澤／新潟方向）去洗手間。飛驒白川 PA 喺出口以北，唔好為停站而錯過出口。",
           "durationMinutes": 65,
           "transportId": "jp27-transport-rental-car",
           "navigationTargetId": "jp27-nav-shirakawago-parking"
@@ -915,7 +915,7 @@
           "optional": false,
           "startTime": "14:00",
           "endTime": "15:15",
-          "description": "14:15前離開為原則。",
+          "description": "14:15前離開為原則。\n休息安排｜若由白川鄉 IC 沿 E41 返飛驒清見 IC，可停飛驒河合 PA（上り，名古屋／大阪方向）短休、去洗手間。行一般道路就唔經呢個 PA。",
           "durationMinutes": 75,
           "transportId": "jp27-transport-rental-car",
           "hardCutId": "jp27-cut-d6-shirakawa"
@@ -1032,7 +1032,7 @@
           "optional": false,
           "startTime": "14:00",
           "endTime": "15:20",
-          "description": "保留冬季Buffer。",
+          "description": "保留冬季Buffer。\n休息安排｜若返高山經田頃家，可停「道の駅 奥飛騨温泉郷上宝」休息，冬季店舖可能已收。若經平湯就唔好為呢個站折返。國道158號塩屋段仍要查當日管制同指定繞道。",
           "durationMinutes": 80,
           "transportId": "jp27-transport-rental-car",
           "hardCutId": "jp27-cut-d7-shinhotaka"
@@ -1186,7 +1186,7 @@
           "optional": false,
           "startTime": "12:50",
           "endTime": "13:30",
-          "description": "冬季山路預留Buffer。",
+          "description": "冬季山路預留Buffer。\n休息安排｜由高山市區去鐘乳洞按一般道路規劃，冇安排高速 SA／PA。出發前先補給，到鐘乳洞停車場再休息。繼續向東之前，查清楚塩屋段封路同繞道狀態。",
           "durationMinutes": 40,
           "transportId": "jp27-transport-rental-car",
           "navigationTargetId": "jp27-nav-hida-cave-parking"
@@ -1314,7 +1314,7 @@
           "optional": false,
           "startTime": "11:00",
           "endTime": "11:30",
-          "description": "Times附近油站入滿油，保留單據。",
+          "description": "Times附近油站入滿油，保留單據。\n休息安排｜松本市內短途，冇安排高速 SA／PA。離開商場前先去洗手間，預留入油同還車時間。",
           "durationMinutes": 30,
           "transportId": "jp27-transport-rental-car"
         },
@@ -1325,7 +1325,7 @@
           "optional": false,
           "startTime": "11:35",
           "endTime": "12:10",
-          "description": "目標12:10前完成還車。",
+          "description": "目標12:10前完成還車。\n休息安排｜油站至還車店屬市內短途，冇安排高速 SA／PA。還車後先喺松本站休息、買便當。",
           "durationMinutes": 35,
           "transportId": "jp27-transport-rental-car",
           "navigationTargetId": "jp27-nav-times-matsumoto",
@@ -2760,7 +2760,12 @@
       "notes": [
         "正式航班時間出發前再核對。"
       ],
-      "warnings": []
+      "warnings": [],
+      "price": {
+        "amount": 1388,
+        "currency": "HKD",
+        "notes": "兩人稅費及燃油附加費，每人 HK$694。只計此航段列明收費，未計跨行程共用套票，並非完整票價。"
+      }
     },
     {
       "id": "jp27-transport-meitetsu-out",
@@ -2921,7 +2926,12 @@
       "notes": [
         "正式航班時間出發前再核對。"
       ],
-      "warnings": []
+      "warnings": [],
+      "price": {
+        "amount": 1574,
+        "currency": "HKD",
+        "notes": "兩人稅費及燃油附加費 HK$1,164、加購行李 HK$310、選座 HK$100。只計此航段列明收費，未計跨行程共用套票，並非完整票價。"
+      }
     }
   ],
   "navigationTargets": [
@@ -7767,6 +7777,136 @@
       "entity": {
         "type": "timeline",
         "id": "jp27-tl-d2-drive-chikuma"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d3-drive-obuse-0",
+      "title": "NEXCO東日本｜松代 PA 下り",
+      "url": "https://www.driveplaza.com/sapa/1810/1810081/2/shisetsu_service.html",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d3-drive-obuse"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d3-drive-shibu-0",
+      "title": "山ノ内町｜道の駅 北信州やまのうち",
+      "url": "https://www.info-yamanouchi.net/about/michinoeki/",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d3-drive-shibu"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d4-drive-suzaka-0",
+      "title": "山ノ内町｜道の駅 北信州やまのうち",
+      "url": "https://www.info-yamanouchi.net/about/michinoeki/",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d4-drive-suzaka"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d5-drive-hakuba-0",
+      "title": "國土交通省｜道の駅 中条",
+      "url": "https://www.ktr.mlit.go.jp/nagano/institution/roadstation/HTML/inroad01-e.htm",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d5-drive-hakuba"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d5-drive-takayama-0",
+      "title": "國土交通省｜道の駅 白馬",
+      "url": "https://www.ktr.mlit.go.jp/nagano/institution/roadstation/HTML/inroad02-e.htm",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d5-drive-takayama"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d5-drive-takayama-1",
+      "title": "松本市｜風穴の里",
+      "url": "https://www.city.matsumoto.nagano.jp/soshiki/72/4345.html",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d5-drive-takayama"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d5-drive-takayama-2",
+      "title": "岐阜縣｜國道158號塩屋段復修及繞道限制",
+      "url": "https://www.pref.gifu.lg.jp/page/483822.html",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d5-drive-takayama"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d6-drive-shirakawa-0",
+      "title": "NEXCO中日本｜飛騨河合 PA 下り",
+      "url": "https://sapa.c-nexco.co.jp/sapa/guide?sapainfoid=157",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d6-drive-shirakawa"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d6-return-0",
+      "title": "NEXCO中日本｜飛騨河合 PA 上り",
+      "url": "https://sapa.c-nexco.co.jp/sapa/guide?sapainfoid=156",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d6-return"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d7-return-0",
+      "title": "營運者｜奥飛騨温泉郷上宝",
+      "url": "https://okuhida-camp.com/michinoeki/index.html",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d7-return"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d7-return-1",
+      "title": "岐阜縣｜國道158號塩屋段復修及繞道限制",
+      "url": "https://www.pref.gifu.lg.jp/page/483822.html",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d7-return"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d8-drive-cave-0",
+      "title": "飛驒高山旅遊網｜飛驒大鐘乳洞",
+      "url": "https://www.hidatakayama.or.jp/nyukawa/spot/detail_1652.html",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d8-drive-cave"
+      }
+    },
+    {
+      "id": "jp27-source-jan-d8-drive-cave-1",
+      "title": "岐阜縣｜國道158號塩屋段復修及繞道限制",
+      "url": "https://www.pref.gifu.lg.jp/page/483822.html",
+      "type": "official",
+      "entity": {
+        "type": "timeline",
+        "id": "jp27-tl-d8-drive-cave"
       }
     }
   ],

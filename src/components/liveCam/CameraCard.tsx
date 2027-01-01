@@ -1,3 +1,4 @@
+import { frameSandbox } from './framePolicy'
 import { useEffect, useRef, useState } from 'react'
 import { cameraActions, cameraPresentation, cameraPriorityLabels, type ResolvedCamera } from '../../data/liveCams'
 import { resolveMaps } from '../../data/itinerary'
@@ -46,18 +47,19 @@ export function CameraMedia({ item, requested = false }: { item: ResolvedCamera;
     }
     setFailed(false); setStatus('pending'); setLoadedAt(null); setAttempt(value => value + 1)
   }
+  const linkPosition = requested ? '上方' : '下方'
   function loaded() { setStatus('document-loaded'); if (image) setLoadedAt(new Date()) }
   return <>
     <div ref={ref} className="camera-media">
-      {!online ? <p>目前離線；連線後可開啟來源查看畫面。</p> : failed ? <p>暫時未能載入畫面，請使用下方來源連結。</p> : presentation.mode === 'embed' ?
-        <iframe key={attempt} src={presentation.source} title={cam.label} loading="lazy" allowFullScreen allow="fullscreen" sandbox="allow-scripts allow-presentation" referrerPolicy={requested ? 'strict-origin' : 'no-referrer'} onLoad={loaded} onError={() => setFailed(true)} /> : image ?
-          <img key={attempt} src={refreshURL ?? image} alt={cam.label} loading="lazy" referrerPolicy="no-referrer" onLoad={loaded} onError={() => setFailed(true)} /> :
+      {!online ? <p>目前離線；連線後可開啟來源查看畫面。</p> : failed ? <p>暫時未能載入畫面，請使用{linkPosition}來源連結。</p> : presentation.mode === 'embed' ?
+        <iframe key={attempt} src={presentation.source} title={cam.label} loading="lazy" allowFullScreen allow="fullscreen" sandbox={frameSandbox(presentation.source, requested, window.location.origin)} referrerPolicy={requested ? 'strict-origin' : 'no-referrer'} onLoad={loaded} onError={() => setFailed(true)} /> : image ?
+          <img key={attempt} src={refreshURL ?? image} alt={cam.label} loading="lazy" referrerPolicy={requested && attempt > 0 ? 'strict-origin' : 'no-referrer'} onLoad={loaded} onError={() => setFailed(true)} /> :
           <p>此來源請在官方／來源頁面開啟。{cam.sourceType !== 'external' && <> HTTP 來源不會在此嵌入。</>}</p>}
     </div>
     {online && !failed && presentation.mode === 'embed' && <p className="camera-note" data-testid="camera-frame-status" aria-live="polite">
-      {status === 'pending' ? '尚待畫面進入可見範圍；播放狀態尚未確認。' : status === 'loading' ? '正在載入來源框架；播放狀態尚未確認。' : status === 'unconfirmed' ? '未能確認來源載入；可開啟下方來源頁面查看。' : '框架載入程序已完成；實際畫面及播放狀態仍未確認。'}
+      {status === 'pending' ? '尚待畫面進入可見範圍；播放狀態尚未確認。' : status === 'loading' ? '正在載入來源框架；播放狀態尚未確認。' : status === 'unconfirmed' ? `未能確認來源載入；可開啟${linkPosition}來源頁面查看。` : '框架載入程序已完成；實際畫面及播放狀態仍未確認。'}
     </p>}
-    {presentation.mode === 'embed' && <p className="camera-note">部分來源可能拒絕嵌入；瀏覽器無法可靠判定跨網站播放器是否可用。若畫面未能顯示，請開啟下方官方／來源頁面。</p>}
+    {presentation.mode === 'embed' && <p className="camera-note">部分來源可能拒絕嵌入；瀏覽器無法可靠判定跨網站播放器是否可用。若畫面未能顯示，請開啟{linkPosition}官方／來源頁面。</p>}
     {image && <p className="camera-note">{presentation.mode === 'image' ? '靜止畫面不會自動刷新' : '此為預覽圖片，不代表即時直播'}，請留意來源的更新時間。裝置載入時間不代表拍攝或來源更新時間。</p>}
     {loadedAt && <p className="camera-note">此裝置載入時間：<time dateTime={loadedAt.toISOString()}>{new Intl.DateTimeFormat('zh-HK', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(loadedAt)}</time></p>}
     {online && (presentation.mode === 'embed' || (image && (failed || requested))) && <div className="camera-media-controls">

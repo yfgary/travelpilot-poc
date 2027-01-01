@@ -1,4 +1,4 @@
-import { restoreDaylightPhoto } from './japanNativeNamesPacketData'
+import { restoreDaylightPhoto, routeReview } from './japanNativeNamesPacketData'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { test, expect } from './fixtures'
@@ -16,7 +16,7 @@ const ledger = JSON.parse(readFileSync('docs/proposals/jp2027-source-review.json
 test('Packet7 exact source/highlight/descriptions reconstruct Packet5 SHA with all routes/times immutable', () => {
   expect(validateTripSnapshot(draft)).toMatchObject({ valid: true })
   expect(createHash('sha256').update(bytes).digest('hex')).toBe(manifest.draftSha256)
-  expect(manifest).toMatchObject({candidateLabel:'jp2027-schema6-review-draft-14',published:false,isCurrent:false,authorizedForSupabaseWrite:false})
+  expect(manifest).toMatchObject({candidateLabel:'jp2027-schema6-review-draft-15',published:false,isCurrent:false,authorizedForSupabaseWrite:false})
   expect(packet.fields).toHaveLength(3)
   expect(packet.sources).toHaveLength(8)
   expect(packet.highlight).toMatchObject({dayId:'jp27-day-8',index:2,after:'下午直接向東返松本'})
@@ -40,7 +40,7 @@ test('Packet7 exact source/highlight/descriptions reconstruct Packet5 SHA with a
   }
   // The restoration chain removes January navigation sources → Packet9 → Packet8 → Packet7 sources.
   // Derive the complete delta from their exact fixtures, not fixed counts.
-  const removedSources = [...navigationReview.sources, ...nativePacket.sources, matsumotoPacket.source, ...packet.sources]
+  const removedSources = [...routeReview.sources, ...navigationReview.sources, ...nativePacket.sources, matsumotoPacket.source, ...packet.sources]
   expect(restoreRoadSafetyPacket(draft).sources).toHaveLength(draft.sources.length - removedSources.length)
 })
 for (const view of ['itinerary','today']) for (const font of ['small','medium','large']) test('R158 safety in '+view+' '+font, async({page},info)=>{

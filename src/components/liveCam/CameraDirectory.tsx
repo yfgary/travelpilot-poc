@@ -36,8 +36,10 @@ export function CameraDirectory({ sources, dayId }: { sources: LiveCamera[]; day
           <span aria-hidden="true">{open ? '−' : '＋'}</span>
         </button>
         {open && <div className="camera-viewer">
-          <CameraMedia item={item} requested />
           <ExternalLink href={cam.officialURL ?? cam.sourceURL}>開啟{item.sourceLabel}來源 ↗</ExternalLink>
+          {cam.sourceType === 'image' && cam.officialURL && cam.officialURL !== cam.sourceURL &&
+            <ExternalLink href={cam.sourceURL} label={`直接開啟原圖：${cam.label}`}>直接開啟原圖 ↗</ExternalLink>}
+          <CameraMedia item={item} requested />
         </div>}
       </div>
     })}

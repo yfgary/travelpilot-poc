@@ -1,5 +1,15 @@
 # TravelPilot V2 — Decision Log
 
+## 02/01/2027 — poc.57–59 camera playback, fares and rest stops
+
+Only explicitly requested, exact HTTPS privacy-enhanced player embeds with an 11-character ID on a different origin may use their own origin storage. Keep the generic opaque sandbox on ordinary cards and unrecognised sources. Still retries send only the referring origin. Preserve the official link alongside direct still access. No third-party proxy, automatic polling or playback claim.
+
+The timeline respects distinct optional and Bonus flags. Use per-segment charges for two from the supplied receipt and exclude the shared pass instead of estimating an allocation. Do not publish identifying receipt data. Keep conditional rest advice in the trip descriptions with linked source records, separate from the schedule. The release test reverses draft 15 before checking the earlier packet chain.
+
+## 02/01/2027 — poc.56 daily vehicle details and camera sources
+
+For a car referenced by multiple travel legs, show one collapsed booking per car at its first use each day. Keep vehicle warnings visible there and keep each leg’s own warnings, timing and navigation independent. Single-use transport keeps its full card. The optional camera directory puts the external source before the viewer so a stalled frame cannot hide the fallback below it.
+
 ## 02/01/2027 — poc.55 shared itinerary navigation and spacing
 
 Use the same stop resolver in the itinerary and Today Mode. Show the primary pin beside the event title and preserve distinct place, accommodation and navigation destinations on their cards. Transport booking links remain available in trip information. A reused car booking cannot supply a route destination. Keep the 44px action area even in the compact layout.

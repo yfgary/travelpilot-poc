@@ -1,6 +1,6 @@
 {
   "status": "UNPUBLISHED_REVIEW_ONLY",
-  "candidateLabel": "jp2027-schema6-review-draft-14",
+  "candidateLabel": "jp2027-schema6-review-draft-15",
   "proposedDataVersion": "jp2027.2-DRAFT-UNPUBLISHED",
   "published": false,
   "isCurrent": false,
@@ -316,11 +316,11 @@
     },
     {
       "issue": 18,
-      "description": "Meitetsu and Shinano reference fares qualified; two flight fares, all six actual booking/payment amounts and2027 service/seat confirmations remain unresolved"
+      "description": "Flight segment charges for two included. Shared pass excluded. Rail reference fares do not prove payment or reservations."
     },
     {
       "issue": 20,
-      "description": "R158/municipal-detour warnings added in unpublished D5/D7/D8 and D8 Today; 2027 snow closure, safe diversion, selected ICs, alternate-route ETA and remaining legs remain unverified"
+      "description": "Each driving segment has conditional rest guidance. Actual IC choice, closures, opening and weather need day-of confirmation."
     },
     {
       "issue": 22,
@@ -353,14 +353,14 @@
     "Separate user authorization before any Supabase write/publication",
     "Step15D stays blocked"
   ],
-  "draftSha256": "3ae7f7ce9fd9a1e5e83d65535e562d580ed051ed165a30285900306590cb5d5c",
+  "draftSha256": "03afbd92edb0c754fffb7ab95c39e3b14b001bdfc19fc261a7cfb2d32a5abfb4",
   "sourceReview": "jp2027-source-review.json",
   "validation": {
-    "result": "Draft 14 pending independent review",
+    "result": "Draft 15 pending independent review",
     "checkedAt": "2027-01-01",
-    "candidateSha256": "3ae7f7ce9fd9a1e5e83d65535e562d580ed051ed165a30285900306590cb5d5c",
-    "priorCandidateSha256": "b5caff01bcd03d029f4af86e932d70938b4563caa1f4ea01128379f20bd97af7",
-    "previousFullRegression": "3685 passed for poc.53 draft 13",
+    "candidateSha256": "03afbd92edb0c754fffb7ab95c39e3b14b001bdfc19fc261a7cfb2d32a5abfb4",
+    "priorCandidateSha256": "3ae7f7ce9fd9a1e5e83d65535e562d580ed051ed165a30285900306590cb5d5c",
+    "previousFullRegression": "3700 passed for poc.56 draft 14",
     "newFullRegression": "NOT YET VERIFIED",
     "publicationApproval": false,
     "supabaseWrites": false,

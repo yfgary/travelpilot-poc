@@ -31,8 +31,11 @@ test('Packet3 exact rail fares and provenance are the only changes to Packet2 ca
   expect(createHash('sha256').update(originalBytes).digest('hex')).toBe('09a0bc1a5b75e50b579fd5ec4596912026cf8311fdf262df0c14ca6e235ea57e')
   const original = JSON.parse(originalBytes.toString())
   for (const flight of draft.transport.filter((t: { type: string }) => t.type === 'flight')) {
-    expect(flight).toEqual(original.transport.find((t: { id: string }) => t.id === flight.id))
-    expect(flight).not.toHaveProperty('price')
+    const { price, ...unchanged } = flight
+    expect(price).toMatchObject({ currency: 'HKD', amount: flight.service === 'UO680' ? 1388 : 1574 })
+    expect(price.notes).toContain('未計跨行程共用套票')
+    expect(unchanged).toEqual(original.transport.find((t: { id: string }) => t.id === flight.id))
+    expect(original.transport.find((t: { id:string }) => t.id === flight.id)).not.toHaveProperty('price')
   }
   expect(readFileSync('tests/japanRoadsidePacket.spec.ts', 'utf8')).not.toMatch(/execFileSync|child_process|git.*show/)
 })
@@ -62,6 +65,11 @@ for (const font of ['small', 'medium', 'large']) test(`Shinano references show q
     await page.screenshot({ path: info.outputPath(`shinano-${index}-${font}.png`) })
   }
   const flights = page.locator('.info-transport .transport-card').filter({ hasText: /UO680|UO685/ })
-  await expect(flights.getByTestId('transport-price-unknown')).toHaveCount(2)
+  await expect(flights.getByTestId('transport-price-unknown')).toHaveCount(0)
+  for (const [id, amount] of [['UO680','1,388'], ['UO685','1,574']]) {
+    const price = flights.filter({hasText:id}).getByTestId('transport-price')
+    await expect(price).toContainText('HKD ' + amount)
+    await expect(price).toContainText('未計跨行程共用套票')
+  }
   expect(requests.every(r => r.method === 'GET')).toBe(true)
 })

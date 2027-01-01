@@ -33,8 +33,11 @@ test('Packet4 exact seven fields and five official sources preserve all other ca
     }
   }
   for (const flight of draft.transport.filter((t: { type: string }) => t.type === 'flight')) {
-    expect(flight).toEqual(original.transport.find((t: { id: string }) => t.id === flight.id))
-    expect(flight).not.toHaveProperty('price')
+    const { price, ...unchanged } = flight
+    expect(price).toMatchObject({ currency: 'HKD', amount: flight.service === 'UO680' ? 1388 : 1574 })
+    expect(price.notes).toContain('未計跨行程共用套票')
+    expect(unchanged).toEqual(original.transport.find((t: { id: string }) => t.id === flight.id))
+    expect(original.transport.find((t: { id:string }) => t.id === flight.id)).not.toHaveProperty('price')
   }
 })
 

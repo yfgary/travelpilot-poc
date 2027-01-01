@@ -230,3 +230,9 @@
 .day-content .timeline-event { padding-block: .4rem; }
 .timeline-event .entity-card .itinerary-facts { display: flex; flex-wrap: wrap; }
 .timeline-event .entity-card .itinerary-facts > div { min-width: 0; max-width: 100%; }
+
+.shared-car-details > summary {
+  cursor: pointer; min-height: 44px; padding-block: .65rem; color: #245b80;
+  font-size: .9rem; font-weight: 700; overflow-wrap: anywhere;
+}
+.shared-car-details > summary:focus-visible { outline: 3px solid var(--tp-blue); outline-offset: 2px; }
