@@ -52,7 +52,7 @@
 .today-hard-cut { padding:.85rem; background:#fff7df; border:1px solid #e5c985; border-radius:12px; margin-top:.65rem; }
 .today-hard-cut.severity-critical { background:#fff0ee; border-color:#e1a9a2; }
 .today-hard-cut.severity-info { background:#eef7fd; border-color:#b7d2e7; }
-.today-cut-state { font-weight:700; color:#695007; }
+.today-next-countdown, .today-cut-state { font-weight:700; color:#695007; }
 .today-activities ol { list-style:none; padding:0; margin:0; }
 .today-activities li { display:grid; grid-template-columns:4.4rem minmax(0,1fr); gap:.65rem; padding:.85rem 0; border-top:1px solid #dce7ee; }
 .today-activities li:first-child { border-top:0; }

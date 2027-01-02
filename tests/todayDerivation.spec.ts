@@ -40,8 +40,8 @@ test('timezone helpers preserve local midnight, seconds and offset date across b
   expect(tripTime(instant, 'Pacific/Auckland')).toBe('12:04')
   expect(timeMinutes('23:59')).toBe(1439)
   expect(new Date(calendarInstant('2025-02-06', '12:04', 'Pacific/Auckland')).toISOString()).toBe('2025-02-05T23:04:00.000Z')
-  expect(plannedDelta(35 * 60000, 0)).toBe('距原定時間 35分鐘')
-  expect(plannedDelta(0, 20 * 60000)).toBe('原定時間已過 20分鐘')
+  expect(plannedDelta(35 * 60000, 0)).toBe('距原定時間 35 分鐘')
+  expect(plannedDelta(0, 20 * 60000)).toBe('原定時間已過 20 分鐘')
 })
 test('preview never derives activity from current clock; manual stable item focus is separate from automatic position', () => {
   const snapshot = todayFixture(), day = snapshot.days[0]

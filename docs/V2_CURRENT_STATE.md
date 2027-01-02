@@ -2,6 +2,12 @@
 
 Last updated 02/01/2027 (Hong Kong)
 
+## 02/01/2027 — poc.69–70 shared filters and countdowns
+
+Attractions combines a local search of display names, native names and regions with available place types, day and itinerary status. Reset clears all filters. Status counts follow the selected day, type and query. Today shows minutes until the next scheduled start in automatic mode only. Important times remain visible during manual browsing on the operational day. Other days have no live countdown.
+
+The POC release remains jp2027.3 (37 distinct covers, nine three-photo galleries). Its checksum matches the reconstructed snapshot in tests/japanPhotos68.spec.ts. jp2027.2 remains available. No data, schema, Production or historical preview changes. Responsive coverage includes native search, type and day intersections, reset and automatic/manual/preview transitions.
+
 ## 02/01/2027 — poc.66–68 weather and photography
 
 Weather panels start with the current summary, keep warnings and stale-data messages visible and expand on active alerts. Use the forecast toggle for full metrics. PhotoViewer is shared by galleries and place cards. Mobile supports swiping and the controls also support keyboard navigation.

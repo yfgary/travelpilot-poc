@@ -36,9 +36,9 @@ test('Step 15C keeps immutable Data Versions, trip engines, SQL, stores, auth, B
   expect(CURRENT_TRIP_SCHEMA_VERSION).toBe(6); expect(SUPPORTED_TRIP_SCHEMA_VERSIONS).toEqual([1, 2, 3, 4, 5, 6]); expect(metadata.version).toMatch(/^2\.0\.0-poc\.\d+$/)
   expect(localTrips.map((trip) => trip.dataVersion).sort()).toEqual(['demo.city.5', 'demo.road.5'])
   const paths = ['src/data/schema/trip.ts', 'src/data/demoTrips', 'src/data/trips.ts', 'src/offline', 'src/services/checklists.ts', 'src/services/checklistSync.ts', 'src/services/weather/providers', 'src/auth', 'src/app/NavigationHistory.tsx', 'src/app/TripWeather.tsx', 'src/views/TripLayout.tsx', 'src/views/Settings.tsx', 'src/views/DetailedItinerary.tsx', 'src/views/TripInformation.tsx', 'src/views/AttractionsOverview.tsx', 'src/data/weather', 'supabase', 'assets/images', 'assets/demo', '.github/workflows']
-  // POC .63–65 updates four shared navigation files. Preserve older release pins elsewhere.
+  // POC .69–70 also pins the shared filters and minute label spacing. Preserve older release pins elsewhere.
   const navigation = Object.fromEntries((['src/views/DetailedItinerary.tsx', 'src/views/TripLayout.tsx',
-    'src/views/TodayMode.tsx', 'src/app/useTodaySession.ts'] as const).map(path => [path, mobile[path]]))
+    'src/views/TodayMode.tsx', 'src/app/useTodaySession.ts', 'src/views/AttractionsOverview.tsx', 'src/data/tripTime.ts'] as const).map(path => [path, mobile[path]]))
   expect(Object.keys(r7.hashes)).toEqual(['src/data/today.ts', 'src/views/TodayMode.tsx'])
   expect(Object.keys(final28.hashes)).toEqual(['src/components/weather/TodayWeather.tsx', 'src/components/weather/WeatherPanel.tsx', 'src/components/weather/WeatherForecast.tsx', 'src/components/weather/weatherDisplay.ts', 'src/components/weather/ScoreSummary.tsx'])
   assertSourceBaseline([...paths, ...files, 'src/components/weather'], { ...baseline.hashes, ...r7.hashes, ...final28.hashes, ...navigation,

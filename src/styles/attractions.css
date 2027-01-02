@@ -45,3 +45,12 @@
 @media (max-width: 700px) {
   .attraction-sticky-selectors { margin: .4rem 0; padding: .15rem; }
 }
+
+.attraction-search { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.75rem; }
+.attraction-search :is(input,select) {
+  font:inherit; font-size:max(1rem,16px); color:inherit; background:var(--tp-surface,white);
+  min-width:0; min-height:44px; max-width:100%; border:1px solid #9ebbcf; border-radius:.7rem; padding:.45rem .65rem;
+}
+.attraction-search input { flex:1 1 16rem; }
+.attraction-search select { flex:1 1 7rem; }
+@media (max-width:600px) { .attraction-search input { flex-basis:100%; } }
