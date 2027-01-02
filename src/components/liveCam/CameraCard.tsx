@@ -68,7 +68,7 @@ export function CameraMedia({ item, requested = false, timeZone }: { item: Resol
     </p>}
     {presentation.mode === 'embed' && <p className="camera-note">部分來源可能拒絕嵌入；瀏覽器無法可靠判定跨網站播放器是否可用。若畫面未能顯示，請開啟{linkPosition}官方／來源頁面。</p>}
     {requested && image && online && !failed && !loadedAt && <p className="camera-note" role="status">
-      {status === 'unconfirmed' ? '圖片仍未收到，可以先開上方連結查閱，或者手動重新載入。' : '等候圖片載入…'}
+      {status === 'unconfirmed' ? '圖片仍未收到，可以先開上方連結查閱，或者手動重新載入。' : status === 'loading' ? '正在載入圖片…' : '等候圖片進入畫面…'}
     </p>}
     {image && <p className="camera-note">{presentation.mode === 'image' ? '靜止畫面不會自動刷新' : '此為預覽圖片，不代表即時直播'}，請留意來源的更新時間。裝置載入時間不代表拍攝或來源更新時間。</p>}
     {loadedAt && <p className="camera-note">此裝置載入時間{timeZone && `（行程時區 ${timeZone}）`}：<time dateTime={loadedAt.toISOString()}>{loadTime}</time></p>}

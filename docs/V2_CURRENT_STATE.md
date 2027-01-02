@@ -2,6 +2,10 @@
 
 Last updated 02/01/2027 (Hong Kong)
 
+## 02/01/2027 — poc.62 normal POC camera directory
+
+Normal POC Live Cam now looks up the public catalogue after the trip loads. The published Japan fixture has five existing sources plus 44 on-demand choices. Weather stays on the normal provider path. The authenticated itinerary, account cache and cloud checklists retain their published identity. No draft promotion, database write or production release.
+
 ## 02/01/2027 — poc.61 camera sources and fallback links
 
 [PR #31](https://github.com/yfgary/travelpilot-poc/pull/31) deployed .60 at 8c585e9. Its [Pages run](https://github.com/yfgary/travelpilot-poc/actions/runs/53207932278) passed 3,715 checks and five release smoke cases.

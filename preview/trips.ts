@@ -1,4 +1,4 @@
-import cameras from './cameras.json' with { type: 'json' }
+import cameras from '../catalogues/cameras.json' with { type: 'json' }
 import input from 'virtual:preview-input'
 import { localTrips } from '../src/data/trips'
 import { validateTripSnapshot } from '../src/data/schema/trip'

@@ -2,7 +2,7 @@ import { frameSandbox } from '../src/components/liveCam/framePolicy'
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import descriptor from '../preview/inputs.json' with { type: 'json' }
-import catalogue from '../preview/cameras.json' with { type: 'json' }
+import catalogue from '../catalogues/cameras.json' with { type: 'json' }
 
 const root = 'http://127.0.0.1:4174/travelpilot-poc/review/'
 const url = root + '#/trip/' + descriptor.slug + '/live'
@@ -153,9 +153,10 @@ test('official alternatives stay accessible on stalled and failed stills without
   const list = page.locator('.camera-directory')
   const open = list.locator('.camera-viewer')
   await list.getByRole('button', {name: /茶屋野（往平湯）/}).click()
-  await expect(open.getByText('等候圖片載入…')).toBeVisible()
   await open.locator('img').scrollIntoViewIfNeeded()
   await expect.poll(() => requests.length).toBe(1)
+  // Lazy image requests can start before IntersectionObserver arms the visible deadline.
+  await expect(open.getByRole('status')).toHaveText('正在載入圖片…')
   await page.clock.fastForward(9000)
   await expect(open.getByRole('status')).toContainText('圖片仍未收到')
   expect(requests).toEqual([roads[0].sourceURL])

@@ -1,5 +1,9 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 02/01/2027 — poc.62 normal POC camera directory
+
+PR #32 first CI passed 3,723 tests and failed two stalled-image assertions at 320 and 390. The old test advanced browser time after observing a request, which could precede visible timer setup. The new test waits for the visible loading state before advancing nine seconds and still checks the eight-second warning, request count and recovery. After deployment enter the normal account itinerary, choose Live Cam and verify the additional 44 choices. Actual provider playback and Gifu image freshness still require verification.
+
 ## 02/01/2027 — poc.61 camera sources and fallback links
 
 Confirm the PR head and Pages version before testing any new feed. On the deployed review, check each changed view against its operator page and observe advancing frames or image timestamps. Capture the result separately on mobile. Eight new video IDs keep the intended view, two Goryu views changed to the terrace and entrance, and the former west angle now links out to a panorama. The source inventory in V2_R6_LIVE_CAM_AUDIT.md remains a historical record.
