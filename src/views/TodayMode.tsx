@@ -68,11 +68,11 @@ export function TodayMode() {
     if (mobile) requestAnimationFrame(() => progressCard.current?.scrollIntoView({ block: 'start' }))
   }
   return <div className="today-page" data-testid="today-mode" data-selected-day={day.id} data-progress-mode={!actualToday ? 'preview' : manual ? 'manual' : 'auto'}>
+    <TripDaySelector label="今日模式行程日期" days={days} selected={day.id}
+      select={id => { chooseDay(id); selectDay(id) }} isToday={entry => isOperationalDay(snapshot, entry, now)} />
     <section className="today-card today-intro"><div><PageHeading title="今日模式" description="隨手查閱計劃、導航與重要時間。" /><p className="today-mode-label" aria-live="polite">{!actualToday ? `預覽模式${manual ? ' · 手動進度' : ''}` : manual ? '手動進度' : '今日 · 按時間自動'}</p></div>{clock}
       {!actualToday && <p className="today-preview-note">正在預覽所選行程日；焦點不代表目前實際活動，不使用今日時鐘推算此日進度。</p>}
     </section>
-    <TripDaySelector label="今日模式行程日期" days={days} selected={day.id}
-      select={id => { chooseDay(id); selectDay(id) }} isToday={entry => isOperationalDay(snapshot, entry, now)} />
     {model.driving && <p className="today-driving">駕駛期間請由乘客操作；司機要操作手機請先安全停車。</p>}
     {(nextStop || navigation || model.hardCuts.length > 0) && <div className="today-route">
       {(nextStop || navigation) && <section className="today-card today-next-stop" aria-label={nextStop ? '主要導航目的地' : '泊車／入口等導航補充'}>

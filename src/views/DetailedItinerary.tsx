@@ -40,13 +40,14 @@ export function DetailedItinerary() {
     return () => cancelAnimationFrame(frame)
   }, [firstDay])
   return <div className="itinerary-page" data-testid="detailed-itinerary">
+    {days.length > 0 && <TripDaySelector days={days} selected={selectedDay ?? initialDayId(snapshot)} label="行程日期"
+        controls={dayElementId} isToday={day => day.date === today} select={jump} />}
     <section className="panel itinerary-intro"><PageHeading title={pages.find((page) => page.id === 'itinerary')!.title} />
       <p className="itinerary-date-range"><time dateTime={trip.startDate}>{formatTripDate(trip.startDate)}</time> – <time dateTime={trip.endDate}>{formatTripDate(trip.endDate)}</time> · {days.length} 天行程</p>
       {trip.introduction && <p>{trip.introduction}</p>}
     </section>
     <WeatherPanel />
-    {days.length ? <><TripDaySelector days={days} selected={selectedDay ?? initialDayId(snapshot)} label="行程日期"
-        controls={dayElementId} isToday={day => day.date === today} select={jump} />
+    {days.length ? <>
       {days.map((day) => <DayAccordion key={day.id} day={day} snapshot={snapshot} open={openDays.has(day.id)} onToggle={(id, open) => { if (open && !openDays.has(id)) chooseDay(id); toggle(id, open) }} onDetail={setPlaceId} />)}
     </> : <EmptyState title="未有行程" description="此旅程尚未加入每日行程。" />}
     {place && <PlaceDetail key={place.id} place={place} sources={snapshot.sources} onClose={() => setPlaceId(null)} />}

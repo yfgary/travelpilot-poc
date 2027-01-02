@@ -4,6 +4,7 @@ import { mockJapan, japan } from './japanFixtures'
 import { waitForInitialTrip } from './tripReadiness'
 
 test('trip day follows itinerary, camera and progress controls without stale filters', async ({ page }, info) => {
+  await page.addInitScript(() => localStorage.setItem('travelpilot.font-size', 'large'))
   await seedAuth(page)
   await mockJapan(page)
   await page.goto('#/trip/' + japan.trip.slug + '/itinerary')
@@ -16,6 +17,7 @@ test('trip day follows itinerary, camera and progress controls without stale fil
     expect((await page.locator('.app-header').boundingBox())!.height).toBeLessThanOrEqual(52)
     expect((await page.locator('.status-dock').boundingBox())!.height).toBe(0)
   }
+  await expect(strip).toBeInViewport()
   await strip.getByRole('button', {name:'跳至 DAY 6'}).click()
   if (mobile) {
     const header = page.locator('.app-header')

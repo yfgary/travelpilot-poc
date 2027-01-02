@@ -36,14 +36,14 @@ export function LiveCam() {
   const sourceCount = allGroups.reduce((count, group) => count + group.cameras.length, 0)
   const today = calendarDate(new Date(), snapshot.trip.timezone)
   return <div className="live-cam-page" data-testid="live-cam">
+    {(snapshot.liveCams.length > 0 || Boolean(onDemandCameras?.length)) && <TripDaySelector label="Live Cam 行程日期" days={days} selected={dayId} select={chooseDay}
+        clear={() => chooseDay()} isToday={day => day.date === today} />}
     <section className="panel"><PageHeading title="Live Cam" description="按地區與行程日期查閱畫面及來源；天氣預測、即時畫面與官方狀態應分開確認。" />
       <p className="camera-note">共 {sourceCount} 個鏡頭來源{onDemandCameras?.length ? `，另有 ${onDemandCameras.length} 個可選影像來源` : null} · 狀態連結只供查閱，不代表服務或道路正在運作。</p>
       {sourceCount < snapshot.liveCams.length && <p className="camera-note">相同來源已合併，保留全部行程日期及相關場所。</p>}
     </section>
     {!onDemandCameras?.length && <WeatherPanel />}
     {!snapshot.liveCams.length && !onDemandCameras?.length ? <EmptyState title="此旅程未設定 Live Cam" description="此旅程未有鏡頭來源，仍可參考上方天氣資料。" /> : <>
-      <TripDaySelector label="Live Cam 行程日期" days={days} selected={dayId} select={chooseDay}
-        clear={() => chooseDay()} isToday={day => day.date === today} />
       {onDemandCameras?.length ? <CameraDirectory key={JSON.stringify([snapshot.trip.id, dayId])} sources={onDemandCameras} dayId={dayId} /> : null}
       {onDemandCameras?.length && groups.length ? <h2>官方頁面及路況</h2> : null}
       {groups.map((group) => {
