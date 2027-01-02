@@ -38,3 +38,6 @@
 .camera-viewer img { object-fit:contain; }
 .camera-viewer .camera-media { min-height:10rem; }
 .live-cam-page:has(.camera-directory) .camera-media:has(> p:only-child) { aspect-ratio:auto; min-height:0; }
+.camera-viewer > a { margin: 0 .4rem .45rem 0; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
+.camera-viewer .camera-note { overflow-wrap: anywhere; }
+.camera-viewer .camera-media-controls button { min-height: 44px; }

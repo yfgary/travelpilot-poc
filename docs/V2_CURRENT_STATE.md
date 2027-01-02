@@ -2,6 +2,18 @@
 
 Last updated 02/01/2027 (Hong Kong)
 
+## 02/01/2027 — poc.62 normal POC camera directory
+
+Normal POC Live Cam now looks up the public catalogue after the trip loads. The published Japan fixture has five existing sources plus 44 on-demand choices. Weather stays on the normal provider path. The authenticated itinerary, account cache and cloud checklists retain their published identity. No draft promotion, database write or production release.
+
+## 02/01/2027 — poc.61 camera sources and fallback links
+
+[PR #31](https://github.com/yfgary/travelpilot-poc/pull/31) deployed .60 at 8c585e9. Its [Pages run](https://github.com/yfgary/travelpilot-poc/actions/runs/53207932278) passed 3,715 checks and five release smoke cases.
+
+The .61 review keeps the 44 directory slots and their existing day associations. It includes 32 embeds, 11 stills and one external panorama. The 7 trip cards are unchanged. The trip snapshot, publication flags and Supabase are untouched.
+
+On .60 in cloud Chrome, 22 video controls accepted Play without proof of continued playback. Ten other entries reported unavailable and Nagano Station showed a sign-in prompt. Both Chikuma images decoded at 720px. All nine Gifu stills failed from this browser and the prefecture site returned a protocol error. This result cannot establish an outage. Item 25 remains open for live verification.
+
 ## 02/01/2027 — poc.60 place guides for item 23
 
 Review draft 16 covers all 37 places including the untimed Nawate Bonus. Each guide has five two-paragraph sections and at least four tips. The review adds 23 official source records and corrects the projection closing time to 21:30. The D1 visit stays at 20:20–21:00. Only review data changed in the app. The shared renderer, other trips, bookings and publication state are unchanged.

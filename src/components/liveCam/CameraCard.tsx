@@ -4,7 +4,7 @@ import { cameraActions, cameraPresentation, cameraPriorityLabels, type ResolvedC
 import { resolveMaps } from '../../data/itinerary'
 import { ExternalLink, MapsAction } from '../itinerary/ContentActions'
 
-export function CameraMedia({ item, requested = false }: { item: ResolvedCamera; requested?: boolean }) {
+export function CameraMedia({ item, requested = false, timeZone }: { item: ResolvedCamera; requested?: boolean; timeZone?: string }) {
   const { cam } = item
   const presentation = cameraPresentation(cam)
   const [failed, setFailed] = useState(false)
@@ -15,25 +15,29 @@ export function CameraMedia({ item, requested = false }: { item: ResolvedCamera;
   const [loadedAt, setLoadedAt] = useState<Date | null>(null)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const update = () => setOnline(navigator.onLine)
+    const update = () => {
+      setOnline(navigator.onLine)
+      if (!navigator.onLine) { setLoadedAt(null); setStatus('pending') }
+    }
     window.addEventListener('online', update); window.addEventListener('offline', update)
     return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update) }
   }, [])
   useEffect(() => {
     const node = ref.current
-    if (!node || !online || failed || presentation.mode !== 'embed') return
-    // Lazy frames below the viewport have not started loading. Only time an
+    const trackStill = requested && presentation.mode === 'image'
+    if (!node || !online || failed || (!trackStill && presentation.mode !== 'embed')) return
+    // Lazy media below the viewport have not started loading. Only time an
     // observable visible attempt; never call a timeout proof of provider failure.
     let timer: number | undefined
     const observer = new IntersectionObserver((entries) => {
       if (timer === undefined && entries.some((entry) => entry.isIntersecting)) {
         setStatus((current) => current === 'pending' ? 'loading' : current)
-        timer = window.setTimeout(() => setStatus((current) => current === 'pending' || current === 'loading' ? 'unconfirmed' : current), 15000)
+        timer = window.setTimeout(() => setStatus((current) => current === 'pending' || current === 'loading' ? 'unconfirmed' : current), trackStill ? 8000 : 15000)
       }
     }, { root: node.closest('main') })
     observer.observe(node)
     return () => { observer.disconnect(); window.clearTimeout(timer) }
-  }, [online, failed, attempt, presentation.mode])
+  }, [online, failed, attempt, presentation.mode, requested])
   const image = presentation.mode === 'image' ? presentation.source : presentation.mode === 'external' ? presentation.preview : undefined
   function retry() {
     // Replacing an img with the same URL may fire load from cache without a request.
@@ -49,6 +53,9 @@ export function CameraMedia({ item, requested = false }: { item: ResolvedCamera;
   }
   const linkPosition = requested ? '上方' : '下方'
   function loaded() { setStatus('document-loaded'); if (image) setLoadedAt(new Date()) }
+  const loadTime = loadedAt && new Intl.DateTimeFormat('zh-HK', {
+    timeZone, ...(timeZone ? { dateStyle: 'short' as const } : {}), timeStyle: 'medium', hourCycle: 'h23',
+  }).format(loadedAt)
   return <>
     <div ref={ref} className="camera-media">
       {!online ? <p>目前離線；連線後可開啟來源查看畫面。</p> : failed ? <p>暫時未能載入畫面，請使用{linkPosition}來源連結。</p> : presentation.mode === 'embed' ?
@@ -60,11 +67,15 @@ export function CameraMedia({ item, requested = false }: { item: ResolvedCamera;
       {status === 'pending' ? '尚待畫面進入可見範圍；播放狀態尚未確認。' : status === 'loading' ? '正在載入來源框架；播放狀態尚未確認。' : status === 'unconfirmed' ? `未能確認來源載入；可開啟${linkPosition}來源頁面查看。` : '框架載入程序已完成；實際畫面及播放狀態仍未確認。'}
     </p>}
     {presentation.mode === 'embed' && <p className="camera-note">部分來源可能拒絕嵌入；瀏覽器無法可靠判定跨網站播放器是否可用。若畫面未能顯示，請開啟{linkPosition}官方／來源頁面。</p>}
+    {requested && image && online && !failed && !loadedAt && <p className="camera-note" role="status">
+      {status === 'unconfirmed' ? '圖片仍未收到，可以先開上方連結查閱，或者手動重新載入。' : status === 'loading' ? '正在載入圖片…' : '等候圖片進入畫面…'}
+    </p>}
     {image && <p className="camera-note">{presentation.mode === 'image' ? '靜止畫面不會自動刷新' : '此為預覽圖片，不代表即時直播'}，請留意來源的更新時間。裝置載入時間不代表拍攝或來源更新時間。</p>}
-    {loadedAt && <p className="camera-note">此裝置載入時間：<time dateTime={loadedAt.toISOString()}>{new Intl.DateTimeFormat('zh-HK', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(loadedAt)}</time></p>}
+    {loadedAt && <p className="camera-note">此裝置載入時間{timeZone && `（行程時區 ${timeZone}）`}：<time dateTime={loadedAt.toISOString()}>{loadTime}</time></p>}
     {online && (presentation.mode === 'embed' || (image && (failed || requested))) && <div className="camera-media-controls">
       {failed ? <button className="itinerary-action" onClick={retry}>重新嘗試載入</button> : <>
         {image && requested && <button className="itinerary-action" onClick={retry}>重新載入圖片</button>}
+        {requested && presentation.mode === 'embed' && <button className="itinerary-action" onClick={retry}>重新載入播放器</button>}
         {presentation.mode === 'embed' && <button className="itinerary-action" onClick={() => setFailed(true)}>畫面未能播放</button>}
 
       </>}

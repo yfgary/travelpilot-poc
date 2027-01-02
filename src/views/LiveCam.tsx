@@ -1,5 +1,6 @@
 import { CameraDirectory } from '../components/liveCam/CameraDirectory'
 import { useMemo, useState } from 'react'
+import { validateTripSnapshot, type TripSnapshot } from '../data/schema/trip'
 import { useLoadedTrip } from '../app/TripContext'
 import { PageHeading } from '../components/PageHeading'
 import { EmptyState } from '../components/ViewState'
@@ -11,8 +12,21 @@ import { calendarDate } from '../data/tripDates'
 import '../styles/itinerary.css'
 import '../styles/liveCam.css'
 
+// Only the public camera directory is shared. Leave the loaded trip and its cache untouched.
+const catalogues = Object.values(import.meta.glob<{tripId: string; sources: unknown[]}>(
+  '../../catalogues/*.json', { eager: true, import: 'default' },
+))
+
+function directoryFor(snapshot: TripSnapshot) {
+  const entry = catalogues.find(c => c.tripId === snapshot.trip.id)
+  if (!entry || !Array.isArray(entry.sources)) return
+  const checked = validateTripSnapshot({ ...snapshot, liveCams: [...snapshot.liveCams, ...entry.sources] })
+  if (checked.valid) return checked.snapshot.liveCams.slice(snapshot.liveCams.length)
+}
+
 export function LiveCam() {
-  const { snapshot, onDemandCameras } = useLoadedTrip()
+  const { snapshot, onDemandCameras: provided } = useLoadedTrip()
+  const onDemandCameras = useMemo(() => provided ?? directoryFor(snapshot), [provided, snapshot])
   const [dayId, setDayId] = useState<string | undefined>()
   const days = useMemo(() => cameraFilterDays(onDemandCameras?.length
     ? { ...snapshot, liveCams: [...snapshot.liveCams, ...onDemandCameras] } as typeof snapshot
