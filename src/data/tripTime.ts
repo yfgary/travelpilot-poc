@@ -24,7 +24,7 @@ export function calendarInstant(date: string, time: string, timezone: string): n
 }
 export function plannedDelta(instant: number, now: number): string {
   const minutes = Math.round((instant - now) / 60000)
-  return minutes > 0 ? `距原定時間 ${minutes}分鐘` : minutes < 0 ? `原定時間已過 ${Math.abs(minutes)}分鐘` : '正值原定時間'
+  return minutes > 0 ? `距原定時間 ${minutes} 分鐘` : minutes < 0 ? `原定時間已過 ${Math.abs(minutes)} 分鐘` : '正值原定時間'
 }
 
 export function timelineStartInstant(item: TimelineItem, date: string, timezone: string): number | undefined {

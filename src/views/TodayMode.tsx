@@ -56,6 +56,9 @@ export function TodayMode() {
   const activityStop = (item: TimelineItem | null) => model.activities.find((entry) => entry.item.id === item?.id)?.stop
   const planItem = position.current && timelineStartInstant(position.current, day.date, snapshot.trip.timezone) !== undefined ? position.current : position.next
   const planInstant = planItem ? timelineStartInstant(planItem, day.date, snapshot.trip.timezone) : undefined
+  const nextStart = actualToday && !manual && position.next
+    ? timelineStartInstant(position.next, day.date, snapshot.trip.timezone) : undefined
+  const remaining = nextStart === undefined ? 0 : Math.ceil((nextStart - now.getTime()) / 60000)
   const end = position.index >= 0 && !position.next && day.timeline.length > 0
   const controls = <div className="today-controls" role="group" aria-label="行程進度控制">
         <button className="itinerary-action" disabled={position.index <= 0} onClick={() => move(-1)}>← 上一項</button>
@@ -71,7 +74,7 @@ export function TodayMode() {
     <TripDaySelector label="今日模式行程日期" days={days} selected={day.id}
       select={id => { chooseDay(id); selectDay(id) }} isToday={entry => isOperationalDay(snapshot, entry, now)} />
     <section className="today-card today-intro"><div><PageHeading title="今日模式" description="隨手查閱計劃、導航與重要時間。" /><p className="today-mode-label" aria-live="polite">{!actualToday ? `預覽模式${manual ? ' · 手動進度' : ''}` : manual ? '手動進度' : '今日 · 按時間自動'}</p></div>{clock}
-      {!actualToday && <p className="today-preview-note">正在預覽所選行程日；焦點不代表目前實際活動，不使用今日時鐘推算此日進度。</p>}
+      {!actualToday && <p className="today-preview-note">預覽其他日子時，只顯示計劃行程，進度不會自動更新。</p>}
     </section>
     {model.driving && <p className="today-driving">駕駛期間請由乘客操作；司機要操作手機請先安全停車。</p>}
     {(nextStop || navigation || model.hardCuts.length > 0) && <div className="today-route">
@@ -95,9 +98,9 @@ export function TodayMode() {
         </div>}
       </section>}
       {model.hardCuts.length > 0 && <section className="today-card today-hard-cuts" aria-label="行程日 Hard Cut"><h2>重要時間 · Hard Cut</h2>{model.hardCuts.map(({ cut, instant }) => {
-        const delta = instant === undefined ? undefined : (instant - minute * 60000) / 60000
+        const delta = instant === undefined ? undefined : (instant - now.getTime()) / 60000
         return <article key={cut.id} data-upcoming={actualToday && delta !== undefined && delta >= 0 && delta <= 30 || undefined} className={`today-hard-cut severity-${cut.severity}`} data-cut-id={cut.id}><p className="today-kicker">⏰ {hardCutTime(cut, snapshot.trip.timezone)} · {severityLabels[cut.severity]}</p><h3>{cut.title}</h3><p>{cut.description}</p>
-          {actualToday && delta !== undefined && <p className="today-cut-state">{delta < 0 ? '原定時間已過' : delta <= 30 ? '即將到達' : '尚未到'}</p>}
+          {actualToday && delta !== undefined && <p className="today-cut-state">{delta < 0 ? '原定時間已過' : delta === 0 ? '正值原定時間' : '距原定時間 ' + Math.ceil(delta) + ' 分鐘'}</p>}
         </article>
       })}</section>}
     </div>}
@@ -116,7 +119,9 @@ export function TodayMode() {
     <section ref={progressCard} className="today-card today-progress" aria-label="行程進度">
       <div className="today-position"><div className="today-current" aria-live="polite">
         {mobile && position.index >= 0 && <span className="progress-count">{position.index + 1} / {day.timeline.length}</span>}
-        <Activity compact={mobile} item={position.current} stop={activityStop(position.current)} label={focusLabel}>{mobile && controls}</Activity>
+        <Activity compact={mobile} item={position.current} stop={activityStop(position.current)} label={focusLabel}>{mobile && controls}
+          {position.next && remaining > 0 && <p className="today-next-countdown" aria-live="off">下一項預計於 {remaining} 分鐘後開始 · {timelineTimeLabel(position.next, 'start')}</p>}
+        </Activity>
       </div><div className="today-neighbours">{mobile ? <>
           <details key={position.previous?.id ?? 'none'}><summary>上一項</summary><Activity item={position.previous} stop={activityStop(position.previous)} label="上一項" /></details>
           <article className="today-activity" aria-label="下一項"><p className="today-kicker">下一項</p>

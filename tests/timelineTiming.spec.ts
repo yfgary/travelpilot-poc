@@ -143,7 +143,7 @@ test('Today UI uses exact times, preserves manual/reset/preview and caches Schem
   await expect(focus).toContainText('10:00 · Asia/Hong_Kong')
   await expect(focus).toContainText('14:30 · Asia/Tokyo')
   await expect(focus).not.toContainText('18:00')
-  await expect(page.locator('.today-delta')).toHaveText('原定時間已過 90分鐘')
+  await expect(page.locator('.today-delta')).toHaveText('原定時間已過 90 分鐘')
   await expect(page.getByTestId('trip-versions')).toContainText('Trip Schema Version：5')
   await page.getByRole('button', { name: '已到達／下一項 →' }).click()
   await expect(page.getByTestId('today-mode')).toHaveAttribute('data-progress-mode', 'manual')
