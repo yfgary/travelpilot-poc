@@ -51,7 +51,7 @@ export function PageNavigation({ tripSlug, snapshot }: { tripSlug?: string; snap
     <nav ref={ref} className={`page-navigation ${scope}-navigation`}
       aria-label={tripSlug ? '旅程頁面' : '主導覽'}>
       {visiblePages.map((page) => (
-        <NavLink key={page.id} to={pageHref(page, tripSlug)} end>
+        <NavLink key={page.id} to={pageHref(page, tripSlug)} aria-label={page.title} end>
           <PageIcon id={page.id} /><span>{page.title}</span>
         </NavLink>
       ))}

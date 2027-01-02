@@ -1,10 +1,11 @@
-import { useMemo } from 'react'
+import { useMobile } from '../app/useMobile'
+import { useMemo, useRef, type ReactNode } from 'react'
 import { useLoadedTrip } from '../app/TripContext'
 import { useTripClock } from '../app/useTripClock'
 import { useTodaySession } from '../app/useTodaySession'
 import { PageHeading } from '../components/PageHeading'
 import { EmptyState } from '../components/ViewState'
-import { ContentNavigation } from '../components/ContentNavigation'
+import { TripDaySelector } from '../components/TripDaySelector'
 import { ExternalLink, MapsAction } from '../components/itinerary/ContentActions'
 import { TodayWeather } from '../components/weather/TodayWeather'
 import { ScreenAwake } from '../components/today/ScreenAwake'
@@ -18,18 +19,22 @@ import { navigationTypes } from '../data/tripInformation'
 import '../styles/itinerary.css'
 import '../styles/today.css'
 
-function Activity({ item, stop, label }: { item: TimelineItem | null; stop?: TodayStop; label: string }) {
+function Activity({ item, stop, label, children, compact }: { children?: ReactNode; compact?: boolean; item: TimelineItem | null; stop?: TodayStop; label: string }) {
   return <article className="today-activity" aria-label={label}><p className="today-kicker">{label}</p>{item ? <>
     <p className="today-planned-time">{timelineTimeLabel(item, 'start')}{timelineTimeLabel(item, 'end') && <> – {timelineTimeLabel(item, 'end')}</>}</p>
-    <h3>{item.title}</h3><p className="today-item-type">{timelineTypes[item.type].icon} {timelineTypes[item.type].label}{item.optional && <span className="today-tag">可選</span>}{item.bonus && <span className="today-tag">Bonus</span>}</p>
-    {item.description && <p>{item.description}</p>}{item.warning && <p className="content-warning">⚠ 注意：{item.warning}</p>}
+    <h3>{item.title}</h3>{children}<p className="today-item-type">{timelineTypes[item.type].icon} {timelineTypes[item.type].label}{item.optional && <span className="today-tag">可選</span>}{item.bonus && <span className="today-tag">Bonus</span>}</p>
+    {item.description && (compact && item.description.length > 55
+      ? <details key={item.id}><summary>查看詳情</summary><p>{item.description}</p></details>
+      : <p>{item.description}</p>)}{item.warning && <p className="content-warning">⚠ 注意：{item.warning}</p>}
     {stop && <MapsAction entity={{ mapURL: stop.maps }} name={stop.name} />}
-  </> : <p className="muted">{label === '上一項' ? '未有上一項' : label === '下一項' ? '未有下一項' : '目前沒有可確定的計劃活動；可手動選擇焦點。'}</p>}</article>
+  </> : <p className="muted">{label === '上一項' ? '未有上一項' : label === '下一項' ? '未有下一項' : '目前沒有可確定的計劃活動；可手動選擇焦點。'}</p>}{!item && children}</article>
 }
 export function TodayMode() {
-  const { snapshot } = useLoadedTrip()
+  const { snapshot, selectedDay, chooseDay } = useLoadedTrip()
+  const mobile = useMobile()
+  const progressCard = useRef<HTMLElement>(null)
   const now = useTripClock(), minute = Math.floor(now.getTime() / 60000)
-  const { dayId, selectDay, progress, focusItem } = useTodaySession(snapshot, now)
+  const { dayId, selectDay, progress, focusItem } = useTodaySession(snapshot, now, selectedDay)
   const day = snapshot.days.find((day) => day.id === dayId)
   const positionTime = day?.timeline.some((item) => timelineTiming(item)) ? now.getTime() : minute * 60000
   const model = useMemo(() => day ? deriveToday(snapshot, day, new Date(positionTime), progress[day.id]) : undefined, [snapshot, day, positionTime, progress])
@@ -52,15 +57,22 @@ export function TodayMode() {
   const planItem = position.current && timelineStartInstant(position.current, day.date, snapshot.trip.timezone) !== undefined ? position.current : position.next
   const planInstant = planItem ? timelineStartInstant(planItem, day.date, snapshot.trip.timezone) : undefined
   const end = position.index >= 0 && !position.next && day.timeline.length > 0
+  const controls = <div className="today-controls" role="group" aria-label="行程進度控制">
+        <button className="itinerary-action" disabled={position.index <= 0} onClick={() => move(-1)}>← 上一項</button>
+        {(!mobile || actualToday) && <button className="itinerary-action" aria-pressed={actualToday && !manual} disabled={!actualToday} onClick={() => focusItem(day.id, null)}>按時間自動</button>}
+        <button className="itinerary-action today-advance" aria-label="已到達／下一項 →" disabled={!day.timeline.length || position.index >= day.timeline.length - 1} onClick={() => move(1)}>{mobile ? '下一項 →' : '已到達／下一項 →'}</button>
+      </div>
   function move(direction: number) {
     const index = Math.max(0, Math.min(day!.timeline.length - 1, position.index + direction))
     if (day!.timeline[index]) focusItem(day!.id, day!.timeline[index].id)
+    if (mobile) requestAnimationFrame(() => progressCard.current?.scrollIntoView({ block: 'start' }))
   }
   return <div className="today-page" data-testid="today-mode" data-selected-day={day.id} data-progress-mode={!actualToday ? 'preview' : manual ? 'manual' : 'auto'}>
     <section className="today-card today-intro"><div><PageHeading title="今日模式" description="隨手查閱計劃、導航與重要時間。" /><p className="today-mode-label" aria-live="polite">{!actualToday ? `預覽模式${manual ? ' · 手動進度' : ''}` : manual ? '手動進度' : '今日 · 按時間自動'}</p></div>{clock}
       {!actualToday && <p className="today-preview-note">正在預覽所選行程日；焦點不代表目前實際活動，不使用今日時鐘推算此日進度。</p>}
     </section>
-    <ContentNavigation label="今日模式行程日期">{days.map((entry) => <button key={entry.id} className="itinerary-action" aria-pressed={entry.id === day.id} onClick={() => selectDay(entry.id)} title={entry.title}>D{entry.dayNumber}{isOperationalDay(snapshot, entry, now) && ' · 今日'}</button>)}</ContentNavigation>
+    <TripDaySelector label="今日模式行程日期" days={days} selected={day.id}
+      select={id => { chooseDay(id); selectDay(id) }} isToday={entry => isOperationalDay(snapshot, entry, now)} />
     {model.driving && <p className="today-driving">駕駛期間請由乘客操作；司機要操作手機請先安全停車。</p>}
     {(nextStop || navigation || model.hardCuts.length > 0) && <div className="today-route">
       {(nextStop || navigation) && <section className="today-card today-next-stop" aria-label={nextStop ? '主要導航目的地' : '泊車／入口等導航補充'}>
@@ -101,15 +113,19 @@ export function TodayMode() {
       {(day.warnings.length > 0 || day.constraints.length > 0) && <h3>注意事項</h3>}
       {day.warnings.map((warning, i) => <p className="content-warning" key={`warning-${i}`}>⚠ 注意：{warning}</p>)}{day.constraints.map((constraint, i) => <p className="content-warning" key={`constraint-${i}`}>⚑ 限制：{constraint}</p>)}
     </section>
-    <section className="today-card today-progress" aria-label="行程進度">
-      <div className="today-position"><div className="today-current"><Activity item={position.current} stop={activityStop(position.current)} label={focusLabel} /></div><div className="today-neighbours"><Activity item={position.previous} stop={activityStop(position.previous)} label="上一項" /><Activity item={position.next} stop={activityStop(position.next)} label="下一項" /></div></div>
+    <section ref={progressCard} className="today-card today-progress" aria-label="行程進度">
+      <div className="today-position"><div className="today-current" aria-live="polite">
+        {mobile && position.index >= 0 && <span className="progress-count">{position.index + 1} / {day.timeline.length}</span>}
+        <Activity compact={mobile} item={position.current} stop={activityStop(position.current)} label={focusLabel}>{mobile && controls}</Activity>
+      </div><div className="today-neighbours">{mobile ? <>
+          <details key={position.previous?.id ?? 'none'}><summary>上一項</summary><Activity item={position.previous} stop={activityStop(position.previous)} label="上一項" /></details>
+          <article className="today-activity" aria-label="下一項"><p className="today-kicker">下一項</p>
+            {position.next ? <h3>{timelineTimeLabel(position.next, 'start')} · {position.next.title}</h3> : <p>未有下一項</p>}
+          </article>
+        </> : <><Activity item={position.previous} stop={activityStop(position.previous)} label="上一項" /><Activity item={position.next} stop={activityStop(position.next)} label="下一項" /></>}</div></div>
       {actualToday && planInstant !== undefined && <p className="today-delta">{plannedDelta(planInstant, positionTime)}</p>}
       {end && <p className="today-end" aria-live="polite">{actualToday ? '今日主要行程已到最後一項' : '此行程日已到最後一項'}</p>}
-      <div className="today-controls" role="group" aria-label="行程進度控制">
-        <button className="itinerary-action" disabled={position.index <= 0} onClick={() => move(-1)}>← 上一項</button>
-        <button className="itinerary-action" aria-pressed={actualToday && !manual} disabled={!actualToday} onClick={() => focusItem(day.id, null)}>按時間自動</button>
-        <button className="itinerary-action today-advance" disabled={!day.timeline.length || position.index >= day.timeline.length - 1} onClick={() => move(1)}>已到達／下一項 →</button>
-      </div><p className="today-note">按計劃時間顯示，並非 GPS 定位或自動到達偵測。手動焦點只儲存於此裝置的瀏覽器工作階段。</p>
+      {!mobile && controls}<p className="today-note">按計劃時間顯示，並非 GPS 定位或自動到達偵測。手動焦點只儲存於此裝置的瀏覽器工作階段。</p>
     </section>
     <div className="today-operational-grid">
       <TodayWeather day={day} actualToday={actualToday} now={now.getTime()} />

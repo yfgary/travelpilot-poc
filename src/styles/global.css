@@ -125,3 +125,30 @@ p { margin: 0.5rem 0; }
 /* Keep the main scroller and the horizontal trip tabs independently scrollable. */
 .content-shell:has(.trip-navigation) { scrollbar-width: none; }
 .content-shell:has(.trip-navigation)::-webkit-scrollbar { width: 0; }
+
+#mobile-connection:empty { display:none; }
+@media (max-width:700px) {
+  :root { --status-space:0px; }
+  .status-dock { border:0; }
+  .header-inner { padding:3px 8px; flex-wrap:nowrap; gap:8px; }
+  .brand { gap:6px; font-size:.95rem; }
+  .brand img { width:32px; height:32px; border-radius:9px; }
+  .brand-subtitle, .app-navigation a span { display:none; }
+  .app-navigation { margin-left:auto; flex-wrap:nowrap; gap:0; }
+  .app-navigation a { padding:0; }
+  .app-navigation svg { width:21px; height:21px; }
+  #mobile-connection .app-status { position:static; padding:0; background:none; box-shadow:none; border:0; }
+  #mobile-connection .app-status > span:last-child,
+  #mobile-connection .online + span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .header-inner:has(.offline) .brand-text { display:none; }
+  .app-header[data-compact=true]:not(:focus-within):not(:has(.offline)) { max-height:0; overflow:hidden; border:0; }
+  .content-shell .trip-navigation { gap:2px; padding:2px; margin-block:4px; background:#fafdff; }
+  .content-shell .trip-navigation a { flex:1 1 0; flex-direction:column; padding:3px 0; gap:2px; font-size:clamp(11px,3.3vw,.8rem); line-height:1.25; }
+  .trip-navigation .page-nav-icon { width:18px; height:18px; }
+  .back-to-top { width:44px; height:44px; bottom:calc(env(safe-area-inset-bottom) + 6px); right:6px; }
+  .content-shell { padding-bottom:56px; }
+}
+@media (max-width:360px) {
+  .brand-text { display:none; }
+  .content-shell .trip-navigation a { font-size:11px; }
+}

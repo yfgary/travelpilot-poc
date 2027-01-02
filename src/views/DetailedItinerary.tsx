@@ -1,5 +1,7 @@
 import { WeatherPanel } from '../components/weather/WeatherPanel'
-import { useState } from 'react'
+import { TripDaySelector } from '../components/TripDaySelector'
+import { calendarDate } from '../data/tripDates'
+import { useEffect, useState } from 'react'
 import { useLoadedTrip } from '../app/TripContext'
 import { pages } from '../app/pages'
 import { PageHeading } from '../components/PageHeading'
@@ -11,10 +13,12 @@ import { formatTripDate } from '../data/tripDates'
 import '../styles/itinerary.css'
 
 export function DetailedItinerary() {
-  const { snapshot } = useLoadedTrip()
+  const { snapshot, selectedDay, chooseDay } = useLoadedTrip()
   const { trip } = snapshot
   const days = [...snapshot.days].sort((a, b) => a.dayNumber - b.dayNumber)
-  const [openDays, setOpenDays] = useState(() => new Set([initialDayId(snapshot)].filter((id): id is string => Boolean(id))))
+  const [firstDay] = useState(selectedDay)
+  const today = calendarDate(new Date(), trip.timezone)
+  const [openDays, setOpenDays] = useState(() => new Set([firstDay ?? initialDayId(snapshot)].filter((id): id is string => Boolean(id))))
   const [placeId, setPlaceId] = useState<string | null>(null)
   const place = snapshot.places.find((place) => place.id === placeId)
   const toggle = (id: string, open: boolean) => setOpenDays((previous) => {
@@ -22,6 +26,7 @@ export function DetailedItinerary() {
     const next = new Set(previous); if (open) next.add(id); else next.delete(id); return next
   })
   function jump(id: string) {
+    chooseDay(id)
     toggle(id, true)
     requestAnimationFrame(() => {
       const element = document.getElementById(dayElementId(id))
@@ -29,18 +34,20 @@ export function DetailedItinerary() {
       element?.scrollIntoView({ block: 'start' })
     })
   }
+  useEffect(() => {
+    if (!firstDay) return
+    const frame = requestAnimationFrame(() => document.getElementById(dayElementId(firstDay))?.scrollIntoView({ block: 'start' }))
+    return () => cancelAnimationFrame(frame)
+  }, [firstDay])
   return <div className="itinerary-page" data-testid="detailed-itinerary">
     <section className="panel itinerary-intro"><PageHeading title={pages.find((page) => page.id === 'itinerary')!.title} />
       <p className="itinerary-date-range"><time dateTime={trip.startDate}>{formatTripDate(trip.startDate)}</time> – <time dateTime={trip.endDate}>{formatTripDate(trip.endDate)}</time> · {days.length} 天行程</p>
       {trip.introduction && <p>{trip.introduction}</p>}
     </section>
     <WeatherPanel />
-    {days.length ? <><nav className="day-jump" aria-label="行程日期">{days.map((day) => <button key={day.id} className="itinerary-action" aria-controls={dayElementId(day.id)}
-      aria-label={`跳至 DAY ${day.dayNumber}`} title={day.title} onClick={() => jump(day.id)}>
-        <span className="day-jump-number">D{day.dayNumber}</span>
-        <span className="day-jump-destination">{day.title}</span>
-      </button>)}</nav>
-      {days.map((day) => <DayAccordion key={day.id} day={day} snapshot={snapshot} open={openDays.has(day.id)} onToggle={toggle} onDetail={setPlaceId} />)}
+    {days.length ? <><TripDaySelector days={days} selected={selectedDay ?? initialDayId(snapshot)} label="行程日期"
+        controls={dayElementId} isToday={day => day.date === today} select={jump} />
+      {days.map((day) => <DayAccordion key={day.id} day={day} snapshot={snapshot} open={openDays.has(day.id)} onToggle={(id, open) => { if (open && !openDays.has(id)) chooseDay(id); toggle(id, open) }} onDetail={setPlaceId} />)}
     </> : <EmptyState title="未有行程" description="此旅程尚未加入每日行程。" />}
     {place && <PlaceDetail key={place.id} place={place} sources={snapshot.sources} onClose={() => setPlaceId(null)} />}
   </div>
