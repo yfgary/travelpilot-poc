@@ -173,6 +173,12 @@ test('exact timing automatic progress honors seconds rather than truncating to t
   await expect(page.locator('.today-current')).toContainText('計劃出發')
   await page.clock.runFor(2000)
   await expect(page.locator('.today-current')).not.toContainText('計劃出發')
+  if (page.viewportSize()!.width <= 700) {
+    const previous = page.locator('.today-neighbours details')
+    await expect(previous).not.toHaveAttribute('open', '')
+    await previous.locator('summary').click()
+    await expect(previous).toHaveAttribute('open', '')
+  }
   await expect(page.getByRole('article', { name: '上一項', exact: true })).toContainText('計劃出發')
 })
 test('overnight endpoint labels wrap safely with Large font at all supported widths', async ({ page }, testInfo) => {
