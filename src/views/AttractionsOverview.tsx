@@ -69,7 +69,7 @@ export function AttractionsOverview() {
         </select>}
         <button className="itinerary-action" disabled={!query && !kind && !dayId && filter === 'all'} onClick={reset}>重設篩選</button>
       </div>}
-      <p className="attraction-count" role="status">顯示 {selectedUsage.length} / {usage.length} 個景點 · 同一景點可屬多個分類</p>
+      <p className="attraction-count" aria-live="polite" aria-atomic="true">顯示 {selectedUsage.length} / {usage.length} 個景點 · 同一景點可屬多個分類</p>
       <div className="attraction-filters" role="group" aria-label="景點行程分類">{(['all', 'main', 'optional', 'backup'] as const).map((value) => <button className="itinerary-action" key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>{value === 'all' ? '全部' : usageLabels[value]} {counts[value]}</button>)}</div>
     </section>
     {availableDays.length > 0 && <div ref={selectorRef} className="attraction-sticky-selectors" data-testid="attraction-sticky-selectors">
