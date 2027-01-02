@@ -41,7 +41,8 @@ test('Step 15C keeps immutable Data Versions, trip engines, SQL, stores, auth, B
     'src/views/TodayMode.tsx', 'src/app/useTodaySession.ts'] as const).map(path => [path, mobile[path]]))
   expect(Object.keys(r7.hashes)).toEqual(['src/data/today.ts', 'src/views/TodayMode.tsx'])
   expect(Object.keys(final28.hashes)).toEqual(['src/components/weather/TodayWeather.tsx', 'src/components/weather/WeatherPanel.tsx', 'src/components/weather/WeatherForecast.tsx', 'src/components/weather/weatherDisplay.ts', 'src/components/weather/ScoreSummary.tsx'])
-  assertSourceBaseline([...paths, ...files, 'src/components/weather'], { ...baseline.hashes, ...r7.hashes, ...final28.hashes, ...navigation })
+  assertSourceBaseline([...paths, ...files, 'src/components/weather'], { ...baseline.hashes, ...r7.hashes, ...final28.hashes, ...navigation,
+    'src/components/weather/WeatherPanel.tsx': mobile['src/components/weather/WeatherPanel.tsx'] })
   expect(execFileSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8' }).trim()).toMatch(/^https:\/\/github\.com\/yfgary\/travelpilot-poc(?:\.git)?$/)
   const source = files.map((path) => readFileSync(path, 'utf8')).join('\n')
   expect(source).not.toMatch(/service_role|sb_secret_|trip_checklist_state|trip_checklist_shared|trip_sync_config/)

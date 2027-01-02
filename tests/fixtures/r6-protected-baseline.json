@@ -80,6 +80,25 @@
     "supabase/schema/v2_foundation.sql": "5a316fab04c317f20bccc03fced7733399002ba13a8edb17e4f3aef148f92309",
     "supabase/verification/step11.md": "d471220b2017ed95f3ed46480a0c1332099433555bf9a29d52b43ee8e7369995",
     ".github/workflows/preview-durability-diagnostics.yml": "9fccecd5d6051dd0fafc86e9cc01286fdd9677438815c94d844ace7564ee7b96",
-    "assets/trips/shirakawago-shinhotaka-2027/matsumoto-castle-day.jpg": "7a2da3a545449de9c6afd1038f95effda45c821b43e1a81a1af7bea13f12bac1"
+    "assets/trips/shirakawago-shinhotaka-2027/matsumoto-castle-day.jpg": "7a2da3a545449de9c6afd1038f95effda45c821b43e1a81a1af7bea13f12bac1",
+    "assets/trips/shirakawago-shinhotaka-2027/places/bear-park.jpg": "009117cf430c2cdb16cf9cf0af35a833ba8ef535013146bebc506f1ed921a02f",
+    "assets/trips/shirakawago-shinhotaka-2027/places/ganshoin.jpg": "a05cd233826cca63f183a3e4af73a5751ae4a946b48ae3fdf190b4ced09b3d18",
+    "assets/trips/shirakawago-shinhotaka-2027/places/hida-no-sato.jpg": "53d337f07e3355b4800df4fcbe3b90bb38f43403009decc3e54b240393fcafae",
+    "assets/trips/shirakawago-shinhotaka-2027/places/hida-toshogu.jpg": "ae9a53564ab4c02b8553c9412b83d0bdc22f0da7c8edf0b7e396ffa4391738a3",
+    "assets/trips/shirakawago-shinhotaka-2027/places/hie-shrine.jpg": "d598fafdc2508f8d6a652349788c9df7322eeb7f680e4d0108412534314d24c2",
+    "assets/trips/shirakawago-shinhotaka-2027/places/hirayu-no-mori.jpg": "9313934fd5cba2a6e3387119cebdd139a3fcc08371a4558887cf555100b69dea",
+    "assets/trips/shirakawago-shinhotaka-2027/places/hirayu-shrine.jpg": "0e9fc6c278b3c18226176f027473e21e0cc7836cab0fda38017780ba942f5d21",
+    "assets/trips/shirakawago-shinhotaka-2027/places/hokusai.jpg": "6e5e45fe156f6527a56a0beb6e8512e497c19f1f6d89f0dd7e6885be2f7c5fa2",
+    "assets/trips/shirakawago-shinhotaka-2027/places/kumoba.jpg": "e698c42dddf5d58e9053b5dd84de71687619dfed9943e9035a010cca558fae46",
+    "assets/trips/shirakawago-shinhotaka-2027/places/miyagawa.jpg": "8c9d0e208d4afb0f7d263976d6fc501b7798e10ca536829786b5bc3f89c1e08d",
+    "assets/trips/shirakawago-shinhotaka-2027/places/nawate.jpg": "c79e818cd5ca1bf6a799ed7e4c7d055f20f363fc18c04770692bdc07c5fc1345",
+    "assets/trips/shirakawago-shinhotaka-2027/places/oranche.jpg": "d55911a304616fb298ae78ec34e2a62c88a2709b86036d0d8ba514f3c47bbf06",
+    "assets/trips/shirakawago-shinhotaka-2027/places/santera.jpg": "d535081b2202161dde0302c28710a3307bfc4abfd6f78b57d17b5a4e7be69444",
+    "assets/trips/shirakawago-shinhotaka-2027/places/suzaka-kura.jpg": "e670ec3d47f84e77b35b1491442b0874b6dd3dcb597e5c6b513f5e63caf94115",
+    "assets/trips/shirakawago-shinhotaka-2027/places/takayama-jinya.jpg": "a177d51fd76dcfc34877cb4085f1b43cab1e89e2919c522a9bcf4843cf8f2dac",
+    "assets/trips/shirakawago-shinhotaka-2027/places/ueda-castle.jpg": "5fad5eeea571e7eaadc2ae943313fce15bf2bbe0c5b584baf21fd713d6006073",
+    "assets/trips/shirakawago-shinhotaka-2027/places/wada-house.jpg": "723fa376fad076904817136f6bd80bb5a8859d624690aa7c04bf090f8bd5f18a",
+    "assets/trips/shirakawago-shinhotaka-2027/places/yanagimachi.jpg": "318bb1106dedc76f1e8522b356b4be4a94b139afbe96fbb8b6b9f5ace07a88d1",
+    "assets/trips/shirakawago-shinhotaka-2027/places/yatai-kaikan.jpg": "6a3db6ff6499767024a70301af4b9c9a8371ad11e03eb8f639134544f32066b9"
   }
 }

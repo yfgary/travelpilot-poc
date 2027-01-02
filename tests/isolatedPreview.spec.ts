@@ -387,7 +387,7 @@ test('review galleries show nine complete sets of three local photos with accura
       const img = node as HTMLImageElement
       await img.decode()
       const { x, y, width, bottom } = img.getBoundingClientRect()
-      return { src: img.src, x, y, width, bottom, caption: img.nextElementSibling!.getBoundingClientRect().top }
+      return { src: img.src, x, y, width, bottom, caption: img.closest('figure')!.querySelector('figcaption')!.getBoundingClientRect().top }
     })))
     expect(new Set(photos.map(p => p.src)).size).toBe(3)
     expect(photos.every(p => p.src.startsWith(site + 'assets/') && p.width > 0)).toBe(true)
