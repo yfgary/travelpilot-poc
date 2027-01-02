@@ -251,3 +251,21 @@
   .trip-days .day-jump-destination { display:block; white-space:nowrap; text-overflow:ellipsis; font-size:.72rem; }
   .content-shell:has(.trip-days) { scroll-padding-top:calc(var(--tp-trip-nav-height) + 58px); }
 }
+
+.itinerary-action:has(.maps-label) { gap:.22rem; white-space:nowrap; }
+.entity-inline-title .itinerary-action:has(.maps-label) { border-radius:9px; padding-inline:.3rem; }
+.maps-label { font-size:.8rem; font-weight:700; }
+.maps-pin { flex-shrink:0; }
+.photo-open { display:block; width:100%; border:0; margin:0; padding:0; background:transparent; cursor:zoom-in; }
+.photo-open:focus-visible img { outline:3px solid #0879d1; outline-offset:-4px; }
+.photo-viewer { color:white; background:#0b2136; width:min(96vw, 1150px); max-height:94dvh; padding:12px; border:0; border-radius:14px; overflow-wrap:anywhere; }
+.photo-viewer::backdrop { background:rgb(4 17 30 / 85%); }
+.photo-viewer header, .photo-buttons { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.photo-viewer img { display:block; width:100%; max-height:64dvh; object-fit:contain; margin:.5rem auto; touch-action:pan-y pinch-zoom; }
+.photo-viewer footer { font-size:.78rem; }
+.photo-viewer a { color:white; display:inline-flex; align-items:center; min-height:44px; margin-left:.5rem; }
+@media (min-width:701px) {
+  .day-gallery .photo-open { position:absolute; inset:0; height:100%; }
+  .day-gallery figcaption { pointer-events:none; }
+  .day-gallery figcaption a { pointer-events:auto; }
+}

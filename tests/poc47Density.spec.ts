@@ -8,6 +8,8 @@ test('review itinerary keeps the weather hierarchy, real image edges and one set
   await expect(page.locator('.weather-metrics > div')).toHaveCount(9)
   await expect(forecast.locator('.weather-trend')).toHaveCount(2)
   const selected = await page.locator('.weather-region-selector [aria-pressed=true]').innerText()
+  const toggle = page.locator('.weather-toggle')
+  await toggle.click()
   await expect(forecast.first().locator('.weather-score-main')).toContainText(selected)
   await expect(forecast.first().locator('.weather-profiles span').first()).toBeVisible()
   for (const card of await forecast.all()) {

@@ -1,3 +1,4 @@
+import { PhotoViewer } from '../itinerary/PhotoViewer'
 import { useState } from 'react'
 import type { TripSnapshot } from '../../data/schema/trip'
 import type { PlaceUsage } from '../../data/attractions'
@@ -10,12 +11,15 @@ import { ExternalLink, MapsAction } from '../itinerary/ContentActions'
 
 export function AttractionCard({ usage, snapshot, onDetail }: { usage: PlaceUsage; snapshot: TripSnapshot; onDetail: (id: string) => void }) {
   const { place, statuses, days } = usage
+  const [selected, setSelected] = useState<string>()
   const [failed, setFailed] = useState<string[]>([])
-  const image = place.imageIds.filter((id) => !failed.includes(id)).map((id) => resolveContentImage(snapshot.images.find((image) => image.id === id), import.meta.env.BASE_URL)).find(Boolean)
+  const photos = place.imageIds.filter((id) => !failed.includes(id)).map((id) => resolveContentImage(snapshot.images.find((image) => image.id === id), import.meta.env.BASE_URL)).filter(item => item !== null)
+  const image = photos[0]
   return <article className="attraction-card" data-testid="attraction-card" data-place-id={place.id}>
-    {image && <figure className="attraction-image"><img src={image.url} alt={image.alt} loading="lazy" onError={() => setFailed((values) => [...values, image.id])} />
+    {image && <figure className="attraction-image"><button className="photo-open" aria-label={'放大相片：' + image.alt} onClick={() => setSelected(image.id)}><img src={image.url} alt={image.alt} loading="lazy" onError={() => setFailed((values) => [...values, image.id])} /></button>
       {(image.attribution || image.licenseNote || image.sourceURL) && <figcaption>{image.attribution}{image.licenseNote && <> · {image.licenseNote}</>}{image.sourceURL && <ExternalLink href={image.sourceURL}>圖片來源</ExternalLink>}</figcaption>}
     </figure>}
+    {selected && image && <PhotoViewer photos={photos} initial={selected} close={() => setSelected(undefined)} />}
     <div className="attraction-body"><p className="entity-kicker">{placeTypes[place.type]}</p><h3>{place.name}</h3><NativeName entity={place} />
       <div className="attraction-badges" aria-label="行程關係">{statuses.map((status) => <span className={`usage-${status}`} key={status}>{usageLabels[status]}</span>)}{days.map((day) => <span key={day.id} title={day.title}>D{day.dayNumber}</span>)}</div>
       <p>{place.summary}</p><PlaceFacts place={place} />

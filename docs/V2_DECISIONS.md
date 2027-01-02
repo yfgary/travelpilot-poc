@@ -1,5 +1,11 @@
 # TravelPilot V2 — Decision Log
 
+## 02/01/2027 — poc.66–68 weather and photography
+
+Weather panels start with the current summary, keep warnings and stale-data messages visible and expand on active alerts. Use the forecast toggle for full metrics. PhotoViewer is shared by galleries and place cards. Mobile supports swiping and the controls also support keyboard navigation.
+
+The jp2027.3 photo manifest records the 19 new local Wikimedia Commons files, authors, licences, source pages and hashes. It targets the POC account snapshot only. After Pages publishes the assets, switch from jp2027.2 in one transaction and retain the previous version. The separate historical Review fixture remains unchanged. Use tests/japanPhotos68.spec.ts to reconstruct the candidate and verify the checksum, 37 covers and nine galleries.
+
 ## 02/01/2027 — poc.63–65 mobile navigation
 
 The mobile header carries the connection indicator. Settings retains the version. TripLayout owns explicit day selection across itinerary, camera filters and Today until the trip changes. Camera All clears that selection. Today keeps manual item progress in the existing session store. Mobile controls sit inside the current activity, with automatic timing available only for the active day. Desktop retains its progress layout. Test with mobileTripNavigation.spec.ts. No changes to the trip payload, account, sync, schema or camera catalogue.

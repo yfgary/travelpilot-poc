@@ -5,6 +5,7 @@ import { openToday } from './todayFixtures'
 test('five forecast days use desktop width while small screens retain horizontal scrolling', async ({ page }) => {
   await page.route('https://api.open-meteo.com/**', (route) => route.fulfill({ json: openMeteoResponse('2025-02-05') }))
   await page.goto('#/trip/demo-road-trip/info')
+  await page.getByRole('button', { name: '詳細天氣及五日預測' }).click()
   const forecast = page.getByRole('region', { name: '未來5日預測，可橫向捲動' })
   const days = forecast.locator('.weather-forecast-day')
   await expect(days).toHaveCount(5)

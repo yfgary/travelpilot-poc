@@ -1,0 +1,260 @@
+{
+  "parent": "jp2027.2",
+  "version": "jp2027.3",
+  "checksum": "ec8304b10d83343569a650cceda0e4868bfdd7606e3a455364b159c194a591d7",
+  "dayId": "jp27-day-6",
+  "gallery": [
+    "jp27-image-banner",
+    "jp27-image-place-wada-house",
+    "jp27-image-shirakawago-view"
+  ],
+  "changes": [
+    {
+      "placeId": "jp27-place-wada-house",
+      "image": {
+        "alt": "白川鄉和田家雪景",
+        "attribution": "そらみみ / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Residence_of_Wada_Family_in_snow.JPG",
+        "licenseNote": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "id": "jp27-image-place-wada-house",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/wada-house.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Residence_of_Wada_Family_in_snow.JPG/960px-Residence_of_Wada_Family_in_snow.JPG",
+      "sha256": "723fa376fad076904817136f6bd80bb5a8859d624690aa7c04bf090f8bd5f18a"
+    },
+    {
+      "placeId": "jp27-place-hokusai",
+      "image": {
+        "alt": "小布施北齋館外觀",
+        "attribution": "キャンター / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Hokusai_Museum.jpg",
+        "licenseNote": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "id": "jp27-image-place-hokusai",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/hokusai.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Hokusai_Museum.jpg/960px-Hokusai_Museum.jpg",
+      "sha256": "6e5e45fe156f6527a56a0beb6e8512e497c19f1f6d89f0dd7e6885be2f7c5fa2"
+    },
+    {
+      "placeId": "jp27-place-oranche",
+      "image": {
+        "alt": "JA 中野市 Oranche 直銷店入口",
+        "attribution": "黒崎一男 / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:%E3%82%AA%E3%83%A9%E3%83%B3%E3%83%81%E3%82%A7.jpg",
+        "licenseNote": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "id": "jp27-image-place-oranche",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/oranche.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/%E3%82%AA%E3%83%A9%E3%83%B3%E3%83%81%E3%82%A7.jpg/960px-%E3%82%AA%E3%83%A9%E3%83%B3%E3%83%81%E3%82%A7.jpg",
+      "sha256": "d55911a304616fb298ae78ec34e2a62c88a2709b86036d0d8ba514f3c47bbf06"
+    },
+    {
+      "placeId": "jp27-place-ganshoin",
+      "image": {
+        "alt": "小布施岩松院本堂",
+        "attribution": "Tawashi2006 / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Ganshoin_Hondo_01.jpg",
+        "licenseNote": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/",
+        "id": "jp27-image-place-ganshoin",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/ganshoin.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Ganshoin_Hondo_01.jpg/960px-Ganshoin_Hondo_01.jpg",
+      "sha256": "a05cd233826cca63f183a3e4af73a5751ae4a946b48ae3fdf190b4ced09b3d18"
+    },
+    {
+      "placeId": "jp27-place-suzaka-kura",
+      "image": {
+        "alt": "須坂藏之町・橫町通",
+        "attribution": "Asturio Cantabrio / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Suzaka_Yokomachi_Street_ac.jpg",
+        "licenseNote": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "id": "jp27-image-place-suzaka-kura",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/suzaka-kura.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Suzaka_Yokomachi_Street_ac.jpg/960px-Suzaka_Yokomachi_Street_ac.jpg",
+      "sha256": "e670ec3d47f84e77b35b1491442b0874b6dd3dcb597e5c6b513f5e63caf94115"
+    },
+    {
+      "placeId": "jp27-place-hida-no-sato",
+      "image": {
+        "alt": "飛驒之里冬季夜間點燈",
+        "attribution": "Raita Futo / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Hida_Folk_Village_(48519368397).jpg",
+        "licenseNote": "CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/",
+        "id": "jp27-image-place-hida-no-sato",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/hida-no-sato.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Hida_Folk_Village_%2848519368397%29.jpg/960px-Hida_Folk_Village_%2848519368397%29.jpg ; rewritten summary of https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Hida_Folk_Village_(48519368397).jpg/960px-Hida_Folk_Village_(48519368397).jpg",
+      "sha256": "53d337f07e3355b4800df4fcbe3b90bb38f43403009decc3e54b240393fcafae"
+    },
+    {
+      "placeId": "jp27-place-yatai-kaikan",
+      "image": {
+        "alt": "高山祭屋台會館展出嘅布袋台",
+        "attribution": "Daderot / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Hotei-tai,_Hachiman_shrine_-_Takayama_Festival_Float_Exhibition_Hall_-_Takayama,_Gifu,_Japan_-_DSC06559.jpg",
+        "licenseNote": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "id": "jp27-image-place-yatai-kaikan",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/yatai-kaikan.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Hotei-tai%2C_Hachiman_shrine_-_Takayama_Festival_Float_Exhibition_Hall_-_Takayama%2C_Gifu%2C_Japan_-_DSC06559.jpg/500px-Hotei-tai%2C_Hachiman_shrine_-_Takayama_Festival_Float_Exhibition_Hall_-_Takayama%2C_Gifu%2C_Japan_-_DSC06559.jpg ; rewritten summary of https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Hotei-tai,_Hachiman_shrine_-_Takayama_Festival_Float_Exhibition_Hall_-_Takayama,_Gifu,_Japan_-_DSC06559.jpg/500px-Hotei-tai,_Hachiman_shrine_-_Takayama_Festival_Float_Exhibition_Hall_-_Takayama,_Gifu,_Japan_-_DSC06559.jpg",
+      "sha256": "6a3db6ff6499767024a70301af4b9c9a8371ad11e03eb8f639134544f32066b9"
+    },
+    {
+      "placeId": "jp27-place-hirayu-no-mori",
+      "image": {
+        "alt": "平湯之森入口地標「森之燈塔」同足湯",
+        "attribution": "663highland / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Hirayu_onsen01n3872.jpg",
+        "licenseNote": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/",
+        "id": "jp27-image-place-hirayu-no-mori",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/hirayu-no-mori.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Hirayu_onsen01n3872.jpg/500px-Hirayu_onsen01n3872.jpg",
+      "sha256": "9313934fd5cba2a6e3387119cebdd139a3fcc08371a4558887cf555100b69dea"
+    },
+    {
+      "placeId": "jp27-place-bear-park",
+      "image": {
+        "alt": "奧飛驒熊牧場嘅亞洲黑熊",
+        "attribution": "KQuhen / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Okuhida_Bear_Park_Asian_black_bear_01.jpg",
+        "licenseNote": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "id": "jp27-image-place-bear-park",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/bear-park.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Okuhida_Bear_Park_Asian_black_bear_01.jpg/500px-Okuhida_Bear_Park_Asian_black_bear_01.jpg",
+      "sha256": "009117cf430c2cdb16cf9cf0af35a833ba8ef535013146bebc506f1ed921a02f"
+    },
+    {
+      "placeId": "jp27-place-kumoba",
+      "image": {
+        "alt": "輕井澤雲場池秋景",
+        "attribution": "Shink / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Kumoba-ike,_-30_Oct._2012_a.jpg",
+        "licenseNote": "CC BY 2.1 jp · https://creativecommons.org/licenses/by/2.1/jp/",
+        "id": "jp27-image-place-kumoba",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/kumoba.jpg"
+      },
+      "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Kumoba-ike%2C_-30_Oct._2012_a.jpg/960px-Kumoba-ike%2C_-30_Oct._2012_a.jpg ; rewritten summary of https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Kumoba-ike,_-30_Oct._2012_a.jpg/960px-Kumoba-ike,_-30_Oct._2012_a.jpg",
+      "sha256": "e698c42dddf5d58e9053b5dd84de71687619dfed9943e9035a010cca558fae46"
+    },
+    {
+      "placeId": "jp27-place-ueda-castle",
+      "image": {
+        "alt": "上田城跡公園大手門望向眞田神社嘅雪景",
+        "attribution": "Yuya Sekiguchi / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%89%8B%E9%96%80%E3%81%AE%E5%90%91%E3%81%93%E3%81%86_Beyond_the_Gate_(8359544249).jpg",
+        "licenseNote": "CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/",
+        "id": "jp27-image-place-ueda-castle",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/ueda-castle.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/%E5%A4%A7%E6%89%8B%E9%96%80%E3%81%AE%E5%90%91%E3%81%93%E3%81%86_Beyond_the_Gate_%288359544249%29.jpg/960px-%E5%A4%A7%E6%89%8B%E9%96%80%E3%81%AE%E5%90%91%E3%81%93%E3%81%86_Beyond_the_Gate_%288359544249%29.jpg ; rewritten summary of https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/%E5%A4%A7%E6%89%8B%E9%96%80%E3%81%AE%E5%90%91%E3%81%93%E3%81%86_Beyond_the_Gate_(8359544249).jpg/960px-%E5%A4%A7%E6%89%8B%E9%96%80%E3%81%AE%E5%90%91%E3%81%93%E3%81%86_Beyond_the_Gate_(8359544249).jpg",
+      "sha256": "5fad5eeea571e7eaadc2ae943313fce15bf2bbe0c5b584baf21fd713d6006073"
+    },
+    {
+      "placeId": "jp27-place-yanagimachi",
+      "image": {
+        "alt": "上田柳町街景",
+        "attribution": "Suikotei / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Yanagimachi_(Ueda,_Nagano)_02.jpg",
+        "licenseNote": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "id": "jp27-image-place-yanagimachi",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/yanagimachi.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Yanagimachi_%28Ueda%2C_Nagano%29_02.jpg/960px-Yanagimachi_%28Ueda%2C_Nagano%29_02.jpg ; rewritten summary of https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Yanagimachi_(Ueda,_Nagano)_02.jpg/960px-Yanagimachi_(Ueda,_Nagano)_02.jpg",
+      "sha256": "318bb1106dedc76f1e8522b356b4be4a94b139afbe96fbb8b6b9f5ace07a88d1"
+    },
+    {
+      "placeId": "jp27-place-hie-shrine",
+      "image": {
+        "alt": "高山市日枝神社拜殿",
+        "attribution": "nnh / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Takayama-Hie-jinja_haiden.jpeg",
+        "licenseNote": "Public domain",
+        "id": "jp27-image-place-hie-shrine",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/hie-shrine.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Takayama-Hie-jinja_haiden.jpeg/960px-Takayama-Hie-jinja_haiden.jpeg",
+      "sha256": "d598fafdc2508f8d6a652349788c9df7322eeb7f680e4d0108412534314d24c2"
+    },
+    {
+      "placeId": "jp27-place-hida-toshogu",
+      "image": {
+        "alt": "高山飛驒東照宮石階及鳥居",
+        "attribution": "Opqr / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Hida_tosyogu.jpg",
+        "licenseNote": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "id": "jp27-image-place-hida-toshogu",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/hida-toshogu.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Hida_tosyogu.jpg/960px-Hida_tosyogu.jpg",
+      "sha256": "ae9a53564ab4c02b8553c9412b83d0bdc22f0da7c8edf0b7e396ffa4391738a3"
+    },
+    {
+      "placeId": "jp27-place-hirayu-shrine",
+      "image": {
+        "alt": "平湯神社雪景",
+        "attribution": "Mathias Erhart / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Hirayu_shrine_in_Okuhida_Jan_2,_2015.jpg",
+        "licenseNote": "CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/",
+        "id": "jp27-image-place-hirayu-shrine",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/hirayu-shrine.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Hirayu_shrine_in_Okuhida_Jan_2%2C_2015.jpg/960px-Hirayu_shrine_in_Okuhida_Jan_2%2C_2015.jpg ; rewritten summary of https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Hirayu_shrine_in_Okuhida_Jan_2,_2015.jpg/960px-Hirayu_shrine_in_Okuhida_Jan_2,_2015.jpg",
+      "sha256": "0e9fc6c278b3c18226176f027473e21e0cc7836cab0fda38017780ba942f5d21"
+    },
+    {
+      "placeId": "jp27-place-nawate",
+      "image": {
+        "alt": "松本繩手通商店街",
+        "attribution": "z tanuki / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Nawate_shopping_street_,_%E7%B8%84%E6%89%8B%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97_-_panoramio_(3).jpg",
+        "licenseNote": "CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/",
+        "id": "jp27-image-place-nawate",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/nawate.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Nawate_shopping_street_%2C_%E7%B8%84%E6%89%8B%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97_-_panoramio_%283%29.jpg/960px-Nawate_shopping_street_%2C_%E7%B8%84%E6%89%8B%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97_-_panoramio_%283%29.jpg ; rewritten summary of https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Nawate_shopping_street_,_%E7%B8%84%E6%89%8B%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97_-_panoramio_(3).jpg/960px-Nawate_shopping_street_,_%E7%B8%84%E6%89%8B%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97_-_panoramio_(3).jpg",
+      "sha256": "c79e818cd5ca1bf6a799ed7e4c7d055f20f363fc18c04770692bdc07c5fc1345"
+    },
+    {
+      "placeId": "jp27-place-miyagawa",
+      "image": {
+        "alt": "高山宮川朝市攤檔",
+        "attribution": "bryan... / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Hida-Takayama_Miyagawa_Morning_Market_(15668520238).jpg",
+        "licenseNote": "CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/",
+        "id": "jp27-image-place-miyagawa",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/miyagawa.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hida-Takayama_Miyagawa_Morning_Market_%2815668520238%29.jpg/960px-Hida-Takayama_Miyagawa_Morning_Market_%2815668520238%29.jpg ; rewritten summary of https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hida-Takayama_Miyagawa_Morning_Market_(15668520238).jpg/960px-Hida-Takayama_Miyagawa_Morning_Market_(15668520238).jpg",
+      "sha256": "8c9d0e208d4afb0f7d263976d6fc501b7798e10ca536829786b5bc3f89c1e08d"
+    },
+    {
+      "placeId": "jp27-place-takayama-jinya",
+      "image": {
+        "alt": "高山陣屋雪中正門",
+        "attribution": "そらみみ / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Entrance_of_Takayama_Jinya_House_in_a_snowy_day_2.JPG",
+        "licenseNote": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "id": "jp27-image-place-takayama-jinya",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/takayama-jinya.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Entrance_of_Takayama_Jinya_House_in_a_snowy_day_2.JPG/960px-Entrance_of_Takayama_Jinya_House_in_a_snowy_day_2.JPG",
+      "sha256": "a177d51fd76dcfc34877cb4085f1b43cab1e89e2919c522a9bcf4843cf8f2dac"
+    },
+    {
+      "placeId": "jp27-place-santera",
+      "image": {
+        "alt": "三寺參拜沿途・飛驒古川圓光寺後方瀨戶川雪景",
+        "attribution": "そらみみ / Wikimedia Commons",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Setogawa_River_flowing_behind_Enkoji_Temple_in_Fukukawa,_Hida,_Gifu_3.JPG",
+        "licenseNote": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "id": "jp27-image-place-santera",
+        "url": "assets/trips/shirakawago-shinhotaka-2027/places/santera.jpg"
+      },
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Setogawa_River_flowing_behind_Enkoji_Temple_in_Fukukawa%2C_Hida%2C_Gifu_3.JPG/960px-Setogawa_River_flowing_behind_Enkoji_Temple_in_Fukukawa%2C_Hida%2C_Gifu_3.JPG ; rewritten summary of https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Setogawa_River_flowing_behind_Enkoji_Temple_in_Fukukawa,_Hida,_Gifu_3.JPG/960px-Setogawa_River_flowing_behind_Enkoji_Temple_in_Fukukawa,_Hida,_Gifu_3.JPG",
+      "sha256": "d535081b2202161dde0302c28710a3307bfc4abfd6f78b57d17b5a4e7be69444"
+    }
+  ]
+}

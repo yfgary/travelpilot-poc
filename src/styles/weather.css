@@ -122,3 +122,22 @@
   .weather-panel { padding: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .weather-panel * { scroll-behavior: auto; transition: none; } }
+
+.weather-toggle {
+  display:flex; align-items:center; justify-content:center; gap:.55rem; width:100%; min-height:44px;
+  border:0; border-top:1px solid #cfe0ed; background:transparent; color:#095e91;
+  cursor:pointer; margin-top:.35rem; font-weight:700; font-size:.9rem;
+}
+.weather-toggle:hover { background:#eaf4fa; }
+.weather-panel[data-expanded=false] .weather-live { padding-bottom:0; }
+.weather-panel[data-expanded=false] .weather-live :is(.weather-profiles,.weather-score-split) { display:none; }
+.weather-panel .weather-brief { color:#194e74; font-weight:600; }
+.weather-panel .weather-heading h2 { font-size:1.02rem; }
+@media (max-width:700px) {
+  .weather-panel .weather-temperature { font-size:1.45rem; }
+  .weather-panel .weather-symbol { font-size:1.7rem; }
+  .weather-panel .weather-observation > div { display:flex; align-items:center; gap:.15rem .6rem; flex-wrap:wrap; }
+  .weather-panel .weather-region-selector { padding-block:.25rem; }
+  .weather-panel .weather-live { padding-inline:.55rem; }
+  .weather-panel .weather-update { display:flex; flex-wrap:wrap; gap:.15rem .7rem; }
+}
