@@ -14,15 +14,31 @@ export function AppHeader() {
     setCompact(false)
     const main = document.getElementById('main-content')
     if (!mobile || !main || !location.pathname.startsWith('/trip/')) return
-    let last = 0
-    function update() {
-      const y = main!.scrollTop
-      if (y < 80 || y < last - 12) setCompact(false)
-      else if (y > last + 12 && y > 150) setCompact(true)
-      if (Math.abs(y - last) > 12) last = y
+    // Focus, accordion jumps and automatic progress scrolling must not hide app navigation.
+    let touchY = 0
+    const move = (delta: number) => {
+      if (delta < 0) setCompact(false)
+      else if (main.scrollTop + delta > 120 && main.scrollHeight > main.clientHeight + 120) setCompact(true)
     }
-    main.addEventListener('scroll', update, { passive: true })
-    return () => main.removeEventListener('scroll', update)
+    const start = (event: TouchEvent) => { touchY = event.touches[0].clientY }
+    const swipe = (event: TouchEvent) => {
+      if (event.touches.length !== 1) return
+      const y = event.touches[0].clientY
+      if (Math.abs(touchY - y) < 12) return
+      move(touchY - y)
+      touchY = y
+    }
+    const wheel = (event: WheelEvent) => {
+      if (!event.ctrlKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) move(event.deltaY)
+    }
+    const revealAtTop = () => { if (main.scrollTop < 40) setCompact(false) }
+    const controller = new AbortController()
+    const options = { passive: true, signal: controller.signal }
+    main.addEventListener('touchstart', start, options)
+    main.addEventListener('touchmove', swipe, options)
+    main.addEventListener('wheel', wheel, options)
+    main.addEventListener('scroll', revealAtTop, options)
+    return () => controller.abort()
   }, [mobile, location.pathname])
   return (
     <header className="app-header" data-compact={compact}>

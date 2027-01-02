@@ -246,7 +246,7 @@
 .content-shell .itinerary-day { scroll-margin-top:0; }
 @media (max-width:700px) {
   .trip-days { gap:4px; padding:3px 1px; margin:0 0 6px; scrollbar-width:none; border-radius:8px; }
-  .trip-days button { width:6.6rem; min-height:46px; padding:3px 6px; gap:1px; }
+  .trip-days button { width:max-content; min-width:5rem; max-width:10rem; min-height:46px; padding:3px 6px; gap:1px; }
   .trip-days .all-days { width:auto; }
   .trip-days .day-jump-destination { display:block; white-space:nowrap; text-overflow:ellipsis; font-size:.72rem; }
   .content-shell:has(.trip-days) { scroll-padding-top:calc(var(--tp-trip-nav-height) + 58px); }

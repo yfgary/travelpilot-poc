@@ -8,7 +8,12 @@ export function BackToTop() {
   useEffect(() => {
     const scroller = document.getElementById('main-content')
     if (!scroller) return
-    const update = () => setVisible(scroller.scrollTop > 320)
+    const update = () => {
+      const controls = scroller.querySelector('.today-controls')?.getBoundingClientRect()
+      const overlaps = controls && controls.bottom >= scroller.getBoundingClientRect().bottom - 54
+        && controls.top <= scroller.getBoundingClientRect().bottom
+      setVisible(scroller.scrollTop > 320 && !overlaps)
+    }
     scroller.addEventListener('scroll', update, { passive: true })
     update()
     return () => scroller.removeEventListener('scroll', update)

@@ -17,6 +17,17 @@ test('trip day follows itinerary, camera and progress controls without stale fil
     expect((await page.locator('.status-dock').boundingBox())!.height).toBe(0)
   }
   await strip.getByRole('button', {name:'跳至 DAY 6'}).click()
+  if (mobile) {
+    const header = page.locator('.app-header')
+    await expect(header).toHaveAttribute('data-compact', 'false')
+    await page.mouse.move(150, 350)
+    await page.mouse.wheel(0, 360)
+    await expect(header).toHaveAttribute('data-compact', 'true')
+    await expect(header).toHaveCSS('height', '0px')
+    await page.mouse.wheel(0, -90)
+    await expect(header).toHaveAttribute('data-compact', 'false')
+    await expect(header.getByRole('link', { name: '設定' })).toBeInViewport()
+  }
   for (const label of ['Live Cam', '今日模式', '詳細行程']) {
     await tabs.getByRole('link', {name:label}).click()
     await expect(strip).toHaveAttribute('aria-label', label === '詳細行程' ? '行程日期' : label === 'Live Cam' ? 'Live Cam 行程日期' : '今日模式行程日期')
