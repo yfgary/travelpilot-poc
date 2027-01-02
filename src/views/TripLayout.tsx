@@ -21,12 +21,14 @@ export function TripLayout() {
   const { manager } = useChecklistSync()
   const userId = session?.user.id ?? null
   const initializing = phase === 'initializing'
+  const [selectedDay, chooseDay] = useState<string>()
   const [loaded, setLoaded] = useState<{ slug: string; userId: string | null; result: TripLoadResult } | null>(null)
   useEffect(() => {
     if (initializing) return
     let active = true
     const controller = new AbortController()
     const timeout = window.setTimeout(() => controller.abort(), 15000)
+    chooseDay(undefined)
     setLoaded(null)
     void loadTrip(tripSlug, { userId, signal: controller.signal, online: navigator.onLine }).then((result) => {
       if (active) setLoaded({ slug: tripSlug, userId, result })
@@ -45,7 +47,7 @@ export function TripLayout() {
       {result.source === 'cache' && <p className="muted">正在使用此裝置已儲存的旅程資料。</p>}
     </section>
     <PageNavigation tripSlug={trip.slug} snapshot={result.snapshot} />
-    <TripWeatherProvider key={`${trip.id}:${result.dataVersion}`} snapshot={result.snapshot}><Outlet context={result} /></TripWeatherProvider>
+    <TripWeatherProvider key={`${trip.id}:${result.dataVersion}`} snapshot={result.snapshot}><Outlet context={{ ...result, selectedDay, chooseDay }} /></TripWeatherProvider>
     <footer className="trip-technical" aria-label="旅程技術詳情">
       <p className="trip-identifier">旅程識別碼：<code>{trip.slug}</code></p>
       <p className="trip-identifier" data-testid="trip-versions">Trip Data Version：{result.dataVersion} · Trip Schema Version：{result.schemaVersion}</p>

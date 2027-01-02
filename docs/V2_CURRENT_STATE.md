@@ -2,6 +2,10 @@
 
 Last updated 02/01/2027 (Hong Kong)
 
+## 02/01/2027 — poc.63–65 mobile navigation
+
+The mobile header carries the connection indicator. Settings retains the version. TripLayout owns explicit day selection across itinerary, camera filters and Today until the trip changes. Camera All clears that selection. Today keeps manual item progress in the existing session store. Mobile controls sit inside the current activity, with automatic timing available only for the active day. Desktop retains its progress layout. Test with mobileTripNavigation.spec.ts. No changes to the trip payload, account, sync, schema or camera catalogue.
+
 ## 02/01/2027 — poc.62 normal POC camera directory
 
 Normal POC Live Cam now looks up the public catalogue after the trip loads. The published Japan fixture has five existing sources plus 44 on-demand choices. Weather stays on the normal provider path. The authenticated itinerary, account cache and cloud checklists retain their published identity. No draft promotion, database write or production release.

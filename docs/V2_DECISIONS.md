@@ -1,5 +1,9 @@
 # TravelPilot V2 — Decision Log
 
+## 02/01/2027 — poc.63–65 mobile navigation
+
+The mobile header carries the connection indicator. Settings retains the version. TripLayout owns explicit day selection across itinerary, camera filters and Today until the trip changes. Camera All clears that selection. Today keeps manual item progress in the existing session store. Mobile controls sit inside the current activity, with automatic timing available only for the active day. Desktop retains its progress layout. Test with mobileTripNavigation.spec.ts. No changes to the trip payload, account, sync, schema or camera catalogue.
+
 ## 02/01/2027 — poc.62 normal POC camera directory
 
 Share only public camera catalogues between normal POC and review. Match by trip ID and validate with the loaded snapshot before display. Ignore incompatible supplemental data and preserve the original sources. Keep the normal weather provider independent of camera availability. Camera selection remains opt-in. Review data, storage and cloud boundaries are unchanged.

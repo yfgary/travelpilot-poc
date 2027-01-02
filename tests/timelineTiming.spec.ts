@@ -152,7 +152,9 @@ test('Today UI uses exact times, preserves manual/reset/preview and caches Schem
   await expect(focus).toContainText('計劃出發')
   await page.getByRole('navigation', { name: '今日模式行程日期' }).getByRole('button', { name: 'D2', exact: true }).click()
   await expect(page.getByTestId('today-mode')).toHaveAttribute('data-progress-mode', 'preview')
-  await expect(page.getByRole('button', { name: '按時間自動', exact: true })).toBeDisabled()
+  const autoButton = page.getByRole('button', { name: '按時間自動', exact: true })
+  if (page.viewportSize()!.width <= 700) await expect(autoButton).toHaveCount(0)
+  else await expect(autoButton).toBeDisabled()
   const before = await cacheContents(page)
   expect(before.versions).toContainEqual(expect.objectContaining({ schemaVersion: 5, dataVersion: 'today.test.1', payload: snapshot }))
   await page.addInitScript(() => { localStorage.clear(); Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => false }) })
@@ -171,6 +173,12 @@ test('exact timing automatic progress honors seconds rather than truncating to t
   await expect(page.locator('.today-current')).toContainText('計劃出發')
   await page.clock.runFor(2000)
   await expect(page.locator('.today-current')).not.toContainText('計劃出發')
+  if (page.viewportSize()!.width <= 700) {
+    const previous = page.locator('.today-neighbours details')
+    await expect(previous).not.toHaveAttribute('open', '')
+    await previous.locator('summary').click()
+    await expect(previous).toHaveAttribute('open', '')
+  }
   await expect(page.getByRole('article', { name: '上一項', exact: true })).toContainText('計劃出發')
 })
 test('overnight endpoint labels wrap safely with Large font at all supported widths', async ({ page }, testInfo) => {

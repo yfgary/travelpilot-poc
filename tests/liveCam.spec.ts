@@ -50,7 +50,7 @@ test('road cameras group geographically with canonical labels, subgroups, descri
 })
 test('day filters include only associated days and multi-day camera appears exactly once per view', async ({ page }) => {
   await page.goto('#/trip/demo-road-trip/live')
-  await expect(dayNav(page).getByRole('button')).toHaveText(['全部', ...cameraFilterDays(roadContent).map((day) => `D${day.dayNumber}`)])
+  await expect(dayNav(page).locator('.day-jump-number')).toHaveText(['全部', ...cameraFilterDays(roadContent).map((day) => `D${day.dayNumber}`)])
   for (const day of roadContent.days) {
     const control = dayNav(page).getByRole('button', { name: `D${day.dayNumber}`, exact: true })
     await control.click(); await expect(control).toHaveAttribute('aria-pressed', 'true')
@@ -74,7 +74,7 @@ test('place-only camera resolves its canonical region and global camera has no f
 test('unrelated days are absent from filters; globally useful camera remains in All', async ({ page }) => {
   const snapshot = structuredClone(roadContent); snapshot.liveCams = [snapshot.liveCams[0], snapshot.liveCams[2]]
   await openContent(page, snapshot, 'live')
-  await expect(dayNav(page).getByRole('button')).toHaveText(['全部', 'D2', 'D3'])
+  await expect(dayNav(page).locator('.day-jump-number')).toHaveText(['全部', 'D2', 'D3'])
   await expect(cardById(page, 'road-global-cam')).toBeVisible()
 })
 test('current-day hint uses trip timezone and does not automatically hide other cameras', async ({ page }) => {
@@ -163,7 +163,7 @@ for (const original of [legacyRoad, schema2Road as TripSnapshot, schema3Road as 
   await page.goto(`#/trip/${snapshot.trip.slug}/live`)
   await expect(page.getByTestId('trip-source')).toContainText('cache'); await expect(page.getByTestId('trip-versions')).toContainText(`Trip Schema Version：${original.schemaVersion}`)
   await expect(cards(page)).toHaveCount(original.liveCams.length)
-  await expect(dayNav(page).getByRole('button')).toHaveText(['全部', 'D2'])
+  await expect(dayNav(page).locator('.day-jump-number')).toHaveText(['全部', 'D2'])
   await dayNav(page).getByRole('button', { name: 'D2', exact: true }).click(); await expect(cards(page)).toHaveCount(1)
   await expect(cards(page)).toContainText('D2'); await expect(page.getByTestId('weather-panel')).toBeVisible()
   await page.reload(); await expect(cards(page)).toHaveCount(1)

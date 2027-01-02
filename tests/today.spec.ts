@@ -54,7 +54,7 @@ for (const remembered of ['valid', 'invalid', 'none'] as const) test(`outside tr
   await openToday(page, snapshot, '2026-10-09T06:00:00Z')
   await expect(view(page)).toHaveAttribute('data-selected-day', snapshot.days[remembered === 'valid' ? 3 : 2].id)
   await expect(view(page)).toHaveAttribute('data-progress-mode', 'preview')
-  await expect(dayNav(page).getByRole('button')).toHaveText(['D3', 'D4', 'D9', 'D12'])
+  await expect(dayNav(page).locator('.day-jump-number')).toHaveText(['D3', 'D4', 'D9', 'D12'])
 })
 test('manual next/previous/reset works, includes untimed items, and persists only within trip/day session', async ({ page }) => {
   const snapshot = await openToday(page)
@@ -100,6 +100,7 @@ for (const [time, current, previous, next, end] of [
 ] as const) test(`planned operational position at ${time} remains truthful`, async ({ page }) => {
   await openToday(page, todayFixture(), `2025-02-05T${time}:00Z`)
   if (current) await expect(focus(page)).toContainText(current); else await expect(focus(page)).toContainText('目前沒有可確定的計劃活動')
+  if (page.viewportSize()!.width <= 700) await page.locator('.today-neighbours summary').click()
   const previousCard = page.getByRole('article', { name: '上一項', exact: true }), nextCard = page.getByRole('article', { name: '下一項', exact: true })
   await expect(previousCard).toContainText(previous ?? '未有上一項'); await expect(nextCard).toContainText(next ?? '未有下一項')
   await expect(page.locator('.today-end')).toHaveCount(end ? 1 : 0)

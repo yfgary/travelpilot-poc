@@ -35,8 +35,13 @@ for (const [route, title] of pages) {
     await expect(status).toContainText(`App Version v${packageMetadata.version}`)
     const box = await status.boundingBox()
     const viewport = page.viewportSize()!
-    expect(box!.x).toBeLessThan(20)
-    expect(box!.y + box!.height).toBeGreaterThan(viewport.height - 20)
+    if (viewport.width <= 700) {
+      expect(box!.y + box!.height).toBeLessThanOrEqual(52)
+      await expect(page.locator('#mobile-connection .online')).toBeVisible()
+    } else {
+      expect(box!.x).toBeLessThan(20)
+      expect(box!.y + box!.height).toBeGreaterThan(viewport.height - 20)
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     expect(errors).toEqual([])
   })

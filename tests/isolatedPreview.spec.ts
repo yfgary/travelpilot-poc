@@ -63,7 +63,8 @@ async function layout(page: Page) {
   expect(notice!.y).toBeGreaterThanOrEqual(0)
   expect(header!.y).toBeGreaterThanOrEqual(notice!.y + notice!.height - 1)
   expect(main!.height).toBeGreaterThan(100)
-  expect(main!.y + main!.height).toBeLessThanOrEqual(status!.y + 1)
+  if (page.viewportSize()!.width <= 700) expect(status!.y + status!.height).toBeLessThanOrEqual(main!.y + 1)
+  else expect(main!.y + main!.height).toBeLessThanOrEqual(status!.y + 1)
   await expect(page.locator('.app-status')).toBeVisible()
 }
 
@@ -280,7 +281,9 @@ test('device-clock Today manual controls and warm offline local checklist remain
   await page.getByRole('navigation', { name: '今日模式行程日期' }).getByRole('button', { name: `D${last.dayNumber}`, exact: true }).click()
   await expect(page.getByTestId('today-mode')).toHaveAttribute('data-selected-day', last.id)
   await expect(page.getByTestId('today-mode')).toHaveAttribute('data-progress-mode', 'preview')
-  await expect(page.getByRole('button', { name: '按時間自動', exact: true })).toBeDisabled()
+  const autoButton = page.getByRole('button', { name: '按時間自動', exact: true })
+  if (page.viewportSize()!.width <= 700) await expect(autoButton).toHaveCount(0)
+  else await expect(autoButton).toBeDisabled()
   await page.getByRole('button', { name: '已到達／下一項 →', exact: true }).click()
   await expect(page.getByTestId('today-mode')).toHaveAttribute('data-progress-mode', 'preview')
   await context.setOffline(true)

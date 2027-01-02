@@ -8,9 +8,9 @@ export const todayProgressKey = (tripId: string, dayId: string) => `travelpilot.
 function read(key: string) { try { return sessionStorage.getItem(key) } catch { return null } }
 function write(key: string, value: string | null) { try { if (value === null) sessionStorage.removeItem(key); else sessionStorage.setItem(key, value) } catch { /* React state remains usable when session storage is blocked. */ } }
 // TripLayout's keyed boundary provides trip/version isolation; item IDs survive reordering.
-export function useTodaySession(snapshot: TripSnapshot, now: Date) {
+export function useTodaySession(snapshot: TripSnapshot, now: Date, selectedDay?: string) {
   const [remembered] = useState(() => read(todayPreviewKey(snapshot.trip.id)))
-  const [selection, setSelection] = useState(() => ({ id: selectTodayDay(snapshot, now, remembered)?.id, manual: false }))
+  const [selection, setSelection] = useState(() => ({ id: selectedDay ?? selectTodayDay(snapshot, now, remembered)?.id, manual: Boolean(selectedDay) }))
   // Re-evaluate exact operational selection on the existing clock; explicit day previews stay put.
   const followsExactTiming = snapshot.schemaVersion >= 5 && snapshot.days.some((day) => day.timeline.some((item) => timelineTiming(item)))
   const dayId = followsExactTiming && !selection.manual ? selectTodayDay(snapshot, now, remembered)?.id : selection.id

@@ -1,5 +1,9 @@
 # TravelPilot V2 — Conversation / Session Handoff
 
+## 02/01/2027 — poc.63–65 mobile navigation
+
+The mobile header carries the connection indicator. Settings retains the version. TripLayout owns explicit day selection across itinerary, camera filters and Today until the trip changes. Camera All clears that selection. Today keeps manual item progress in the existing session store. Mobile controls sit inside the current activity, with automatic timing available only for the active day. Desktop retains its progress layout. Test with mobileTripNavigation.spec.ts. No changes to the trip payload, account, sync, schema or camera catalogue.
+
 ## 02/01/2027 — poc.62 normal POC camera directory
 
 PR #32 first CI passed 3,723 tests and failed two stalled-image assertions at 320 and 390. The old test advanced browser time after observing a request, which could precede visible timer setup. The new test waits for the visible loading state before advancing nine seconds and still checks the eight-second warning, request count and recovery. After deployment enter the normal account itinerary, choose Live Cam and verify the additional 44 choices. Actual provider playback and Gifu image freshness still require verification.
